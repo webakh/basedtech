@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="BasedTech — каталог смартфонов">
+<meta property="og:description" content="60 смартфонов с подробными характеристиками, ценами в рублях и сравнением моделей.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="BasedTech — каталог смартфонов с фото, подробными характеристиками, примерными ценами и сравнением моделей.">
+<title>BasedTech — каталог смартфонов</title>
+<link rel="icon" type="image/svg+xml" href="btp-project-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+(function(){var d=document.documentElement;d.classList.add("js");
+try{var t=localStorage.getItem("basedtech-theme")||"auto";
+if(t==="auto")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
+d.setAttribute("data-theme",t);
+if(localStorage.getItem("basedtech-glass")==="off")d.classList.add("no-glass");
+var m=document.querySelector('meta[name="theme-color"]');
+if(m)m.setAttribute("content",{light:"#e9eff9",amoled:"#000000",aurora:"#0b0716"}[t]||"#080b12");
+}catch(e){d.setAttribute("data-theme","dark")}
+if(window.chrome&&!/iPhone|iPad|iPod/.test(navigator.userAgent))d.classList.add("lg-refract");
+})();
+</script>
+<style>
+:root{
+ --bg:#080b12;--panel:#101722;--panel2:#151f2e;
+ --text:#f4f7ff;--muted:#8998ad;--blue:#78adff;
+ --purple:#aa8bff;--green:#6fe3b4;--border:#ffffff14;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent;
+ font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body.locked{overflow:hidden;position:fixed;left:0;right:0;width:100%}
+button,input,select{font:inherit;touch-action:manipulation}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.container{width:min(1200px,92%);margin:auto}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:#080b12e6;
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:22px;font-weight:900;letter-spacing:-1px;white-space:nowrap}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:25px}
+nav a{font-size:13px;color:var(--muted);transition:.2s}
+nav a:hover{color:white}
+.nav-actions{display:flex;gap:8px}
+.icon-btn{position:relative;background:var(--panel);border:1px solid var(--border);
+ color:white;border-radius:11px;padding:9px 13px;font-size:14px;display:flex;gap:6px;align-items:center}
+.icon-btn:hover{border-color:#79aaff88}
+.icon-btn .count{font-size:11px;color:var(--muted)}
+.dot{position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;
+ background:#ff6b8f;box-shadow:0 0 0 2px var(--bg);display:none}
+.dot.on{display:block}
+
+/* Hero */
+.hero{padding:86px 0 64px;text-align:center;
+ background:radial-gradient(ellipse at 50% 0%,#426bd13b,transparent 65%)}
+.eyebrow{font-size:10px;color:var(--blue);font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.version-pill{display:inline-flex;gap:8px;align-items:center;background:#ffffff0d;
+ border:1px solid var(--border);border-radius:30px;padding:7px 14px;font-size:12px;
+ color:#cfe0ff;margin-bottom:22px;border-color:#79aaff44}
+.version-pill b{background:linear-gradient(100deg,#7cbaff,#ae91ff);color:#08101c;
+ border-radius:20px;padding:2px 8px;font-size:11px}
+.hero h1{font-size:clamp(40px,8vw,84px);letter-spacing:-4px;line-height:1.05;margin:18px 0}
+.gradient{background:linear-gradient(100deg,#78bdff,#b28aff,#75e0db);
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;margin:auto;color:var(--muted);line-height:1.8;font-size:14px}
+.primary{border:0;border-radius:12px;padding:15px 23px;
+ background:linear-gradient(100deg,#7cbaff,#ae91ff);color:#08101c;font-weight:800;
+ margin-top:28px;transition:.2s}
+.primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px #719fff35}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px auto 40px}
+.stat{padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:16px}
+.stat strong{font-size:26px;display:block}
+.stat span{font-size:11px;color:var(--muted);display:block;margin-top:6px}
+
+/* Catalog */
+.section{padding:50px 0}
+.heading{margin-bottom:25px}
+.heading h2{font-size:clamp(26px,4vw,38px);letter-spacing:-1.5px;margin:8px 0}
+.heading p{font-size:13px;color:var(--muted);line-height:1.7}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:13px}
+.search,.select{background:var(--panel);color:white;border:1px solid var(--border);
+ border-radius:11px;padding:13px;outline:none;min-width:0}
+.search{flex:1;min-width:200px}
+.select{min-width:150px}
+.select option{background:#101722}
+.search:focus,.select:focus{border-color:var(--blue)}
+.search::placeholder{color:#78869b}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.filter{background:var(--panel);border:1px solid var(--border);color:var(--muted);
+ padding:10px 14px;border-radius:10px;font-size:12px;transition:.15s}
+.filter.active,.filter:hover{background:#243a5d;color:white;border-color:#79aaff}
+.result-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0}
+.result-line{color:var(--muted);font-size:12px}
+.reset{background:none;border:0;color:var(--blue);font-size:12px;padding:4px}
+.reset:hover{text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+
+.card{background:linear-gradient(145deg,#151e2b,#0e141e);border:1px solid var(--border);
+ border-radius:20px;overflow:hidden;transition:.23s;min-width:0;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);border-color:#79aaff66;box-shadow:0 18px 40px #0007}
+.visual{position:relative;height:230px;display:flex;align-items:center;justify-content:center;
+ overflow:hidden;margin:10px;border-radius:15px;cursor:pointer;
+ background:radial-gradient(circle at 50% 40%,#ffffff,#e4eaf3 75%)}
+.visual.mid{background:radial-gradient(circle at 50% 40%,#ffffff,#dcefeb 75%)}
+.visual.budget{background:radial-gradient(circle at 50% 40%,#ffffff,#f1ecdc 75%)}
+.visual.flagship{background:radial-gradient(circle at 50% 40%,#ffffff,#e5e1f6 75%)}
+.device-photo{height:190px;width:auto;max-width:80%;object-fit:contain;
+ mix-blend-mode:multiply;transition:transform .3s}
+.card:hover .device-photo{transform:scale(1.06)}
+.tag{position:absolute;top:12px;left:12px;padding:6px 10px;border-radius:20px;
+ background:#0e1522d9;color:#dce8ff;font-size:10px;font-weight:600;z-index:2}
+.heart{position:absolute;right:11px;top:10px;width:36px;height:36px;border-radius:50%;
+ border:0;background:#0e1522d9;color:white;font-size:18px;z-index:2;line-height:1}
+.heart.saved{color:#ff779e}
+.compare-check{position:absolute;right:11px;bottom:11px;z-index:2;font-size:11px;color:white;
+ background:#0e1522d9;padding:7px 10px;border-radius:9px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.compare-check input{accent-color:#83b5ff;margin:0}
+.year{position:absolute;left:12px;bottom:12px;z-index:2;font-size:10px;color:#3b4a60;font-weight:700}
+.info{padding:6px 17px 17px;display:flex;flex-direction:column;flex:1}
+.brand{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);font-weight:800}
+.info h3{font-size:18px;margin:7px 0}
+.desc{color:var(--muted);font-size:12px;line-height:1.65;min-height:40px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}
+.chip{font-size:10px;color:#d0daeb;background:#ffffff09;border:1px solid var(--border);
+ border-radius:7px;padding:6px 8px}
+.card-bottom{margin-top:auto;border-top:1px solid var(--border);padding-top:13px;
+ display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-size:18px;font-weight:800;letter-spacing:-.5px}
+.price small{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:0;margin-bottom:2px}
+.details{background:#6c9fff1c;color:#a8caff;border:0;border-radius:9px;padding:10px 12px;
+ font-size:11px;font-weight:700}
+.details:hover{background:#6c9fff38}
+.empty{display:none;text-align:center;padding:50px;color:var(--muted)}
+
+.compare-bar{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);
+ width:min(1200px,92vw);z-index:8;display:none;align-items:center;
+ justify-content:space-between;gap:12px;background:#1a2b43f2;border:1px solid #8db7ff55;
+ padding:12px 15px;border-radius:14px;margin:0;box-shadow:0 8px 35px #0008;
+ backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+.compare-bar.visible{display:flex}
+.compare-bar span{font-size:12px}
+.compare-actions{display:flex;gap:8px}
+.compare-action{background:#8bbaff;color:#07101d;border:0;padding:10px 13px;border-radius:9px;
+ font-weight:800;font-size:11px}
+.compare-action.ghost{background:#ffffff14;color:white}
+.compare-action:disabled{opacity:.4;cursor:not-allowed}
+
+.about{background:linear-gradient(130deg,#142139,#19152b);border:1px solid var(--border);
+ padding:32px;border-radius:20px}
+.about h2{margin:10px 0}
+.about p{color:var(--muted);line-height:1.9;font-size:13px;max-width:780px}
+footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:11px}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+
+/* Modal */
+.modal{display:none;position:fixed;inset:0;z-index:30;background:#000b;
+ backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+ align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.modal-box{width:min(680px,100%);max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:#121b29;
+ border:1px solid var(--border);border-radius:20px;padding:25px;position:relative;
+ animation:pop .2s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.close{position:sticky;float:right;top:0;margin:-8px -8px 0 0;background:#ffffff15;color:white;
+ border:0;border-radius:9px;width:35px;height:35px;z-index:2}
+.modal-head{display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:center}
+.modal-photo{background:radial-gradient(circle at 50% 40%,#fff,#e4eaf3 75%);border-radius:16px;
+ height:210px;display:flex;align-items:center;justify-content:center}
+.modal-photo img{height:180px;max-width:85%;object-fit:contain;mix-blend-mode:multiply}
+.modal-box h2{margin:8px 0;letter-spacing:-.5px}
+.modal-box p{color:var(--muted);font-size:13px;line-height:1.8}
+.modal-price{font-size:24px;font-weight:800;margin-top:6px}
+.modal-price small{font-size:11px;color:var(--muted);font-weight:500}
+.spec-group{margin-top:18px;font-size:10px;letter-spacing:2px;text-transform:uppercase;
+ color:var(--blue);font-weight:800}
+.spec-table{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:13px}
+.spec-table td{padding:11px 9px;border-bottom:1px solid var(--border);vertical-align:top}
+.spec-table td:first-child{color:var(--muted);width:38%}
+.note{font-size:11px!important}
+.compare-table{width:100%;border-collapse:collapse;font-size:12px;min-width:460px}
+.compare-table th,.compare-table td{padding:11px 9px;border-bottom:1px solid var(--border);
+ text-align:left;vertical-align:top}
+.compare-table th{color:#a9caff}
+.compare-table th img{display:block;height:110px;margin-bottom:8px;border-radius:10px;
+ background:#eef2f8;padding:6px;mix-blend-mode:normal}
+.compare-table td:first-child{color:var(--muted)}
+.compare-table td.win{color:var(--green);font-weight:700}
+.compare-wrap{overflow-x:auto}
+
+/* Changelog */
+.changelog{list-style:none;padding:0;margin:16px 0}
+.changelog li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);
+ font-size:13px;line-height:1.6;color:#d6e0ef}
+.changelog li i{font-style:normal;font-size:18px;width:26px;flex-shrink:0;text-align:center}
+.changelog li b{color:white}
+
+/* Toast */
+.toast{position:fixed;bottom:23px;left:50%;z-index:50;transform:translate(-50%,20px);
+ opacity:0;pointer-events:none;background:#263c59;color:white;border:1px solid #ffffff25;
+ padding:12px 18px;border-radius:12px;font-size:12px;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Push notification */
+.push{position:fixed;top:84px;right:18px;z-index:40;width:min(360px,calc(100% - 24px));
+ background:#18243a;border:1px solid #8db7ff55;border-radius:18px;padding:15px 15px 14px;
+ box-shadow:0 20px 50px #000a;display:flex;gap:12px;
+ transform:translateX(120%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.push.show{transform:none;opacity:1}
+.push-icon{width:42px;height:42px;border-radius:12px;flex-shrink:0;display:flex;
+ align-items:center;justify-content:center;font-size:20px;
+ background:linear-gradient(135deg,#7cbaff,#ae91ff)}
+.push-body{flex:1;min-width:0}
+.push-app{font-size:10px;color:var(--muted);display:flex;justify-content:space-between}
+.push-title{font-weight:800;font-size:14px;margin:3px 0}
+.push-text{font-size:12px;color:#c5d2e6;line-height:1.5}
+.push-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.push-actions button{border:0;border-radius:8px;padding:8px 11px;font-size:11px;font-weight:700}
+.push-actions .go{background:#8bbaff;color:#07101d}
+.push-actions .later{background:#ffffff14;color:white}
+.push-x{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--muted);font-size:14px}
+
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){
+ .nav{height:auto;min-height:56px;flex-wrap:wrap;gap:8px 10px;padding:8px 0}
+ nav{display:flex;order:3;width:100%;justify-content:center;gap:18px}
+ nav a{font-size:12px}
+ .logo{font-size:17px}
+ .nav-actions{gap:6px;margin-left:auto}
+ .icon-btn{padding:8px 10px;font-size:13px;min-height:38px}
+ #accountLabel{display:none}
+ .hero{padding:56px 0 42px}.hero h1{letter-spacing:-2px}
+ .section{padding:40px 0}.grid{grid-template-columns:1fr}
+ .stats{gap:8px}.stat{padding:14px 12px}.stat strong{font-size:21px}
+ .about{padding:22px}.toolbar .select{flex:1}
+ .modal{padding:10px}
+ .modal-box{padding:18px;max-height:92vh;max-height:92dvh}
+ .modal-head{grid-template-columns:1fr}.modal-photo{height:190px}
+ .compare-table{font-size:10.5px;min-width:0;table-layout:fixed;width:100%}
+ .compare-table th,.compare-table td{padding:8px 5px;overflow-wrap:break-word}
+ .compare-table th{word-break:normal;overflow-wrap:normal}
+ .compare-table th:first-child,.compare-table td:first-child{width:38%}
+ .compare-table th{font-size:10px;padding:8px 4px}
+ .compare-table td{padding:8px 4px}
+ .compare-table th img{height:64px;padding:4px}
+ .compare-table th{font-size:10.5px}
+ .compare-bar{flex-direction:column;align-items:stretch;gap:10px}
+ .compare-bar span{font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+ .compare-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);width:100%}
+ .compare-action{min-height:44px;font-size:12px}
+ body.push-visible .compare-bar{bottom:calc(230px + env(safe-area-inset-bottom, 0px))}
+ .push{top:auto;bottom:calc(68px + env(safe-area-inset-bottom, 0px));left:12px;right:12px;width:auto}
+ .heart{width:40px;height:40px;font-size:19px}
+ .compare-check{padding:9px 12px;font-size:12px}
+ .details{padding:12px 14px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.account-form{display:grid;gap:13px;margin-top:18px}
+.account-form label{display:grid;gap:7px;color:var(--muted);font-size:13px}
+.account-form input{width:100%;padding:12px 13px;border:1px solid var(--border);border-radius:11px;background:var(--panel2);color:var(--text)}
+.account-switch{margin-top:14px;background:none;border:0;color:var(--blue);font-weight:700}
+.account-note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
+#accountButton{white-space:nowrap}
+
+/* ================= 4.0: темы, Liquid Glass, анимации ================= */
+:root{
+ color-scheme:dark;
+ --solid:#101722;--opt-bg:#101722;
+ --hdr:rgba(10,14,22,.5);
+ --glass:rgba(255,255,255,.055);
+ --glass-strong:rgba(20,30,46,.5);
+ --glass-brd:rgba(255,255,255,.15);
+ --glass-hi:rgba(255,255,255,.4);
+ --glass-lo:rgba(255,255,255,.07);
+ --shadow:0 12px 44px rgba(0,0,0,.38);
+ --text-soft:#d6e0ef;--chip-text:#d0daeb;
+ --accent-soft:rgba(108,159,255,.16);--accent-text:#a8caff;
+ --active-bg:rgba(70,110,180,.5);
+ --overlay:rgba(2,5,12,.42);
+ --blob1:rgba(70,115,255,.5);--blob2:rgba(165,105,255,.42);--blob3:rgba(50,210,190,.3);
+}
+html[data-theme="light"]{
+ color-scheme:light;
+ --bg:#e9eff9;--panel:rgba(255,255,255,.7);--panel2:#f3f6fb;
+ --text:#0d1424;--muted:#56637b;--blue:#2563eb;--purple:#7c4dff;--green:#0b8f62;
+ --border:rgba(13,20,36,.12);
+ --solid:#f4f7fc;--opt-bg:#ffffff;
+ --hdr:rgba(240,245,252,.55);
+ --glass:rgba(255,255,255,.5);--glass-strong:rgba(255,255,255,.58);
+ --glass-brd:rgba(255,255,255,.85);--glass-hi:rgba(255,255,255,1);--glass-lo:rgba(255,255,255,.45);
+ --shadow:0 12px 44px rgba(40,70,130,.2);
+ --text-soft:#2a364d;--chip-text:#34425c;
+ --accent-soft:rgba(37,99,235,.1);--accent-text:#1d4fd7;--active-bg:rgba(37,99,235,.16);
+ --overlay:rgba(190,205,235,.42);
+ --blob1:rgba(90,140,255,.5);--blob2:rgba(190,140,255,.45);--blob3:rgba(70,220,200,.38);
+}
+html[data-theme="amoled"]{
+ --bg:#000;--panel:rgba(255,255,255,.045);--panel2:#0b0b0d;
+ --muted:#8a94a6;--border:rgba(255,255,255,.1);
+ --solid:#0a0a0c;--opt-bg:#0a0a0c;
+ --hdr:rgba(0,0,0,.55);
+ --glass:rgba(255,255,255,.045);--glass-strong:rgba(14,14,18,.55);
+ --glass-brd:rgba(255,255,255,.13);
+ --blob1:rgba(60,100,230,.32);--blob2:rgba(140,90,240,.26);--blob3:rgba(40,190,170,.2);
+ --overlay:rgba(0,0,0,.55);
+}
+html[data-theme="aurora"]{
+ --bg:#0b0716;--panel:rgba(255,255,255,.06);--panel2:#150f26;
+ --blue:#c3a2ff;--purple:#ff8fd0;--green:#7cf0c8;--muted:#a79bc2;--border:rgba(255,255,255,.12);
+ --solid:#150f26;--opt-bg:#150f26;
+ --hdr:rgba(14,8,28,.5);
+ --glass-strong:rgba(34,20,64,.5);
+ --accent-text:#d9c4ff;--accent-soft:rgba(195,162,255,.16);--active-bg:rgba(150,100,230,.5);
+ --blob1:rgba(170,90,255,.55);--blob2:rgba(255,90,170,.4);--blob3:rgba(60,170,255,.36);
+ --overlay:rgba(8,3,20,.5);
+}
+html[data-theme="aurora"] .gradient{background-image:linear-gradient(100deg,#c3a2ff,#ff8fd0,#7cc8ff,#c3a2ff)}
+html[data-theme="aurora"] .primary,html[data-theme="aurora"] .version-pill b{background-image:linear-gradient(100deg,#c3a2ff,#ff8fd0)}
+
+/* фон: плавающие цветные пятна, сквозь которые «стекло» преломляет свет */
+body::before,body::after,html::after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%}
+body::before{width:62vmax;height:62vmax;left:-16vmax;top:-20vmax;
+ background:radial-gradient(circle,var(--blob1),transparent 66%);animation:drift1 26s ease-in-out infinite alternate}
+body::after{width:56vmax;height:56vmax;right:-18vmax;bottom:-22vmax;
+ background:radial-gradient(circle,var(--blob2),transparent 66%);animation:drift2 32s ease-in-out infinite alternate}
+html::after{width:42vmax;height:42vmax;left:38vw;top:30vh;
+ background:radial-gradient(circle,var(--blob3),transparent 66%);animation:drift3 38s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(14vmax,12vmax) scale(1.18)}}
+@keyframes drift2{to{transform:translate(-16vmax,-10vmax) scale(1.12)}}
+@keyframes drift3{from{transform:translate(-10vmax,-6vmax) scale(.9)}to{transform:translate(12vmax,9vmax) scale(1.2)}}
+
+/* Liquid Glass: полупрозрачность + блик по краю + размытие фона */
+header{background:var(--hdr);transition:box-shadow .3s}
+header.scrolled{box-shadow:var(--shadow)}
+.card,.stat,.about,.icon-btn,.search,.select,.filter,.chip,.version-pill,.account-form input,.close{
+ background-color:var(--glass);
+ background-image:linear-gradient(135deg,var(--glass-lo),transparent 55%);
+ border-color:var(--glass-brd);
+ box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 var(--glass-lo);
+}
+.card:hover{box-shadow:inset 0 1px 0 var(--glass-hi),0 18px 44px rgba(0,0,0,.3),0 0 0 1px #79aaff55}
+.about{background-image:linear-gradient(130deg,var(--accent-soft),transparent 70%)}
+.modal-box,.push,.compare-bar,.toast{
+ background-color:var(--glass-strong);
+ background-image:linear-gradient(135deg,var(--glass-lo),transparent 50%);
+ border-color:var(--glass-brd);
+ box-shadow:var(--shadow),inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-lo);
+}
+header,.compare-bar,.modal-box,.push,.toast,.stat,.icon-btn,.version-pill{
+ -webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8)}
+.modal{background:var(--overlay);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+/* настоящее преломление (SVG-фильтр) — только Chromium; Safari/Firefox не умеют */
+html.lg-refract header,html.lg-refract .compare-bar,html.lg-refract .modal-box,html.lg-refract .push,
+html.lg-refract .toast,html.lg-refract .icon-btn,html.lg-refract .version-pill{
+ backdrop-filter:blur(7px) url(#lg-refract) saturate(1.9)}
+html.no-glass *,html.no-glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.no-glass header,html.no-glass .modal-box,html.no-glass .push,html.no-glass .compare-bar,html.no-glass .toast{background-color:var(--solid)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ header,.modal-box,.push,.compare-bar,.toast{background-color:var(--solid)}}
+
+/* цвета под темы */
+.icon-btn,.search,.select,.close,.compare-action.ghost,.push-actions .later,.account-form input{color:var(--text)}
+.select option{background:var(--opt-bg);color:var(--text)}
+.chip{color:var(--chip-text)}
+.filter.active,.filter:hover{background-color:var(--active-bg);color:var(--text);border-color:var(--blue)}
+.details{background:var(--accent-soft);color:var(--accent-text)}
+.changelog li{color:var(--text-soft)}.changelog li b{color:var(--text)}
+.push-text{color:var(--text-soft)}.compare-table th{color:var(--accent-text)}
+nav a:hover{color:var(--text)}
+.toast{color:var(--text)}
+.compare-bar span{color:var(--text)}
+
+/* анимации */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.96)}}
+@keyframes heartPop{0%{transform:scale(.6)}55%{transform:scale(1.4)}100%{transform:scale(1)}}
+@keyframes modalIn{from{opacity:0;transform:translateY(26px) scale(.94)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes shine{to{background-position:200% 0}}
+@keyframes sweep{0%,60%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.version-pill,.hero .eyebrow,.hero h1,.hero p,.hero .primary{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) backwards}
+.version-pill{animation-delay:.05s}.hero .eyebrow{animation-delay:.15s}.hero h1{animation-delay:.25s}
+.hero p{animation-delay:.4s}.hero .primary{animation-delay:.55s}
+.gradient{background-image:linear-gradient(100deg,#78bdff,#b28aff,#75e0db,#78bdff);background-size:200% auto;animation:shine 7s linear infinite}
+.primary{position:relative;overflow:hidden}
+.primary::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);
+ transform:translateX(-130%);animation:sweep 5s ease-in-out infinite 2s}
+.card-enter{animation:cardIn .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
+.heart.pop{animation:heartPop .5s cubic-bezier(.2,1.6,.4,1)}
+.modal.open{animation:fadeIn .25s ease}
+.modal-box{animation:modalIn .45s cubic-bezier(.2,1.1,.3,1)}
+.icon-btn,.filter,.details,.compare-action,.primary{transition:transform .15s,background-color .2s,border-color .2s,box-shadow .2s}
+.icon-btn:active,.filter:active,.details:active,.compare-action:active,.primary:active,.heart:active{transform:scale(.94)}
+.icon-btn:hover{transform:translateY(-2px)}
+html.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+html.js .reveal.in{opacity:1;transform:none}
+html.theme-anim,html.theme-anim *{transition:background-color .45s ease,color .45s ease,border-color .45s ease,box-shadow .45s ease!important}
+
+/* окно выбора темы */
+.theme-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin:16px 0}
+.theme-opt{border:1px solid var(--glass-brd);background:var(--glass);color:var(--text);border-radius:14px;
+ padding:10px;display:grid;gap:8px;text-align:left;font-size:12px;font-weight:700;transition:transform .15s,box-shadow .2s}
+.theme-opt:hover{transform:translateY(-2px)}
+.theme-opt.active{box-shadow:0 0 0 2px var(--blue)}
+.theme-sw{height:54px;border-radius:9px;border:1px solid rgba(128,128,128,.35)}
+.switch-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--border);font-size:13px}
+.switch-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px;line-height:1.5}
+.switch-row input{width:22px;height:22px;accent-color:var(--blue);flex-shrink:0}
+
+/* 4.0: полировка интерфейса */
+[id]{scroll-margin-top:84px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+.visual{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 8px 22px rgba(0,0,0,.18)}
+.card{border-radius:22px}
+.card .info h3{letter-spacing:-.4px}
+.price{font-size:19px}
+.details{padding:11px 14px;border-radius:11px}
+.heading h2{letter-spacing:-1.8px}
+.stat{text-align:center}
+.stat strong{font-size:28px;letter-spacing:-1px}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;left:50%;top:10%;width:min(720px,90vw);height:320px;transform:translateX(-50%);
+ background:radial-gradient(closest-side,var(--accent-soft),transparent);filter:blur(30px);z-index:-1;pointer-events:none}
+.result-row{padding:0 2px}
+.compare-table th img{background:#fff}
+@media(max-width:580px){.stat strong{font-size:22px}.card{border-radius:20px}}
+
+/* 4.0: правки интерфейса под хостинг без плашки Manus */
+.compare-bar{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+body:has(.compare-bar.visible) .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="2" seed="7" result="noise"/>
+  <feGaussianBlur in="noise" stdDeviation="2.2" result="soft"/>
+  <feDisplacementMap in="SourceGraphic" in2="soft" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+</svg>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="logo">Based<span>Tech</span></a>
+  <nav>
+   <a href="#home">Главная</a>
+   <a href="#catalog">Каталог</a>
+   <a href="#about">О проекте</a>
+  </nav>
+  <div class="nav-actions">
+   <button class="icon-btn" id="themeButton" title="Тема оформления" aria-label="Тема оформления">🎨</button>
+   <button class="icon-btn" id="accountButton" title="Войти в аккаунт" aria-label="Аккаунт">♙ <span id="accountLabel">Войти</span></button>
+   <button class="icon-btn" id="updatesButton" title="Что нового" aria-label="Что нового">🔔<span class="dot" id="updatesDot"></span></button>
+   <button class="icon-btn" id="favButton" title="Избранное" aria-label="Избранное">♡ <span class="count" id="favCount">0</span></button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <button class="version-pill" id="versionPill"><b>4.0</b> Вышло обновление — смотреть, что нового →</button>
+  <div class="eyebrow">Technology • Innovation • Future</div>
+  <h1>Смартфоны.<br><span class="gradient">Без границ.</span></h1>
+  <p>BasedTech — каталог смартфонов с фото, подробными характеристиками
+  и примерными ценами. Сравнивай модели и находи ту, что подходит именно тебе.</p>
+  <button class="primary" id="goCatalog">Исследовать каталог →</button>
+ </div>
+</section>
+
+<div class="container stats reveal">
+ <div class="stat"><strong id="statPhones">0</strong><span>Смартфонов в каталоге</span></div>
+ <div class="stat"><strong id="statBrands">0</strong><span>Производителей</span></div>
+ <div class="stat"><strong>3</strong><span>Ценовых сегмента</span></div>
+ <div class="stat"><strong id="statPrice">—</strong><span>Диапазон цен</span></div>
+</div>
+
+<section class="section container" id="catalog">
+ <div class="heading reveal">
+  <div class="eyebrow">Explore devices</div>
+  <h2>Каталог смартфонов.</h2>
+  <p>От доступных устройств до технологических флагманов. Нажми на фото или «Подробнее», чтобы увидеть все характеристики.</p>
+ </div>
+
+ <div class="toolbar">
+  <input class="search" id="search" type="search"
+   placeholder="⌕  Поиск модели, бренда или процессора..." aria-label="Поиск смартфонов">
+  <select class="select" id="brandSelect" aria-label="Фильтр по бренду">
+   <option value="all">Все бренды</option>
+  </select>
+  <select class="select" id="priceSelect" aria-label="Фильтр по цене">
+   <option value="all">Любая цена</option>
+   <option value="0-20000">до 20 000 ₽</option>
+   <option value="20000-50000">20 000 – 50 000 ₽</option>
+   <option value="50000-100000">50 000 – 100 000 ₽</option>
+   <option value="100000-9999999">от 100 000 ₽</option>
+  </select>
+  <select class="select" id="sortSelect" aria-label="Сортировка">
+   <option value="default">По умолчанию</option>
+   <option value="price-asc">Сначала дешевле</option>
+   <option value="price-desc">Сначала дороже</option>
+   <option value="new">Сначала новые</option>
+   <option value="battery">По батарее</option>
+   <option value="name">По названию</option>
+   <option value="brand">По бренду</option>
+  </select>
+ </div>
+
+ <div class="filters" id="segmentFilters">
+  <button class="filter active" data-segment="all">Все модели</button>
+  <button class="filter" data-segment="budget">Бюджетные</button>
+  <button class="filter" data-segment="mid">Средний класс</button>
+  <button class="filter" data-segment="flagship">Флагманы</button>
+ </div>
+
+ <div class="filters" id="quickFilters">
+  <button class="filter active" data-category="all">Все</button>
+  <button class="filter" data-category="apple">Apple</button>
+  <button class="filter" data-category="android">Android</button>
+  <button class="filter" data-category="favorites">♥ Избранное</button>
+ </div>
+
+ <div class="result-row">
+  <div class="result-line" id="resultLine"></div>
+  <button class="reset" id="resetFilters">Сбросить фильтры</button>
+ </div>
+ <div class="grid" id="phoneGrid"></div>
+ <div class="empty" id="empty">
+  <div style="font-size:40px">⌕</div>
+  <h3>Ничего не найдено</h3>
+  <p>Попробуй изменить запрос или фильтры.</p>
+ </div>
+
+ <div class="compare-bar" id="compareBar">
+  <span id="compareText">Выбрано: 0 из 2</span>
+  <div class="compare-actions">
+   <button class="compare-action ghost" id="compareClear">Очистить</button>
+   <button class="compare-action" id="compareButton" disabled>Сравнить</button>
+  </div>
+ </div>
+</section>
+
+<section class="section container" id="about">
+ <div class="about reveal">
+  <div class="eyebrow">About BasedTech</div>
+  <h2>Мир смартфонов в одном месте.</h2>
+  <p>BasedTech — независимый учебный проект о смартфонах, мобильных технологиях
+  и производителях электроники. Мы собрали устройства разных ценовых категорий,
+  чтобы изучать их характеристики и сравнивать возможности.</p>
+  <p>Характеристики приведены для распространённых версий устройств — в зависимости
+  от региона и конфигурации параметры могут отличаться. Цены примерные (в рублях,
+  за базовую версию) и служат только для ориентира: актуальную стоимость уточняйте у продавцов.</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container footer-row">
+  <div class="logo">Based<span>Tech</span></div>
+  <div>© 2026 BasedTech · версия 4.0 · Учебный технологический проект.</div>
+ </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box">
+  <button class="close" id="closeModal" aria-label="Закрыть">✕</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
+<div class="push" id="push" role="alert" aria-live="assertive">
+ <button class="push-x" id="pushClose" aria-label="Закрыть уведомление">✕</button>
+ <div class="push-icon">🚀</div>
+ <div class="push-body">
+  <div class="push-app"><span>BasedTech</span><span>сейчас</span></div>
+  <div class="push-title">Вышло обновление 4.0</div>
+  <div class="push-text">Темы, Liquid Glass, новые анимации и 26 новых смартфонов.</div>
+  <div class="push-actions">
+   <button class="go" id="pushOpen">Что нового</button>
+   <button class="later" id="pushLater">Позже</button>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="app.js?v=4.0.0" defer></script>
+</body>
+</html>
