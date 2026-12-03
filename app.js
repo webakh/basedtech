@@ -383,6 +383,7 @@ function getList(){
    &&tokens.every(t=>text.includes(t));
  });
  const sorters={
+  "default":(a,b)=>a.brand.localeCompare(b.brand,"ru",{sensitivity:"base"})||a.name.localeCompare(b.name,"ru",{sensitivity:"base"}),
   "price-asc":(a,b)=>a.price-b.price,
   "price-desc":(a,b)=>b.price-a.price,
   "new":(a,b)=>b.year-a.year||b.price-a.price,
