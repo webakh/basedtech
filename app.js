@@ -277,6 +277,8 @@ const phones=[
 const segmentNames={budget:"Бюджетный",mid:"Средний класс",flagship:"Флагман"};
 
 const changelog=[
+ ["🔤","<b>Каталог по брендам.</b> Модели одного бренда собраны вместе, а список отсортирован по алфавиту."],
+ ["📸","<b>Фотографии моделей.</b> Добавлены фотографии для новых моделей, которые раньше отображались рендерами."],
  ["🎨","<b>Темы оформления.</b> Тёмная, светлая, AMOLED, «Аврора» и автоматический режим — кнопка 🎨 в шапке."],
  ["🫧","<b>Liquid Glass.</b> Полупрозрачные панели с размытием и бликами; в Chrome и Edge — ещё и преломление. Эффект можно отключить в настройках темы."],
  ["✨","<b>Новые анимации.</b> Плавное появление карточек, счётчики, пружинные окна, живой фон."],
@@ -586,8 +588,8 @@ function showChangelog(){
  markUpdateSeen();
  openModal(`
   <div class="eyebrow">Что нового</div>
-  <h2 id="modalTitle">BasedTech 4.0</h2>
-  <p>Большое обновление: темы, Liquid Glass, анимации и 26 новых смартфонов.</p>
+  <h2 id="modalTitle">BasedTech 4.1</h2>
+  <p>В версии 4.1 модели каталога собраны по брендам и отсортированы по алфавиту; для новых моделей добавлены фотографии.</p>
   <ul class="changelog">${changelog.map(([i,t])=>`<li><i>${i}</i><span>${t}</span></li>`).join("")}</ul>
   <button class="primary" id="changelogOk" style="margin-top:8px">Отлично, к каталогу →</button>
  `);
@@ -615,9 +617,9 @@ function showPush(){
  // системное уведомление, если пользователь уже разрешил их для сайта
  try{
   if("Notification" in window&&Notification.permission==="granted"){
-   const n=new Notification("Вышло обновление BasedTech 4.0",{
-    body:"Темы, Liquid Glass, новые анимации и 26 новых смартфонов.",
-    tag:"basedtech-4.0"});
+   const n=new Notification("Вышло обновление BasedTech 4.1",{
+    body:"Каталог по брендам и алфавиту, фотографии новых моделей.",
+    tag:"basedtech-4.1"});
    n.onclick=()=>{window.focus();showChangelog();n.close()};
   }
  }catch(e){}
