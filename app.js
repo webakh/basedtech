@@ -1,6 +1,6 @@
 "use strict";
 
-const APP_VERSION="4.0.0";
+const APP_VERSION="4.0.1";
 
 /*
   BASEDTECH DATABASE
@@ -325,7 +325,7 @@ function phoneArt(p){
 
 /* Реальные фото, которые скачаны в папку img/phones.
    Ключ — id модели, значение — имя файла (с правильным расширением). */
-const realPhotos={1:"assets/phone-1-fccf425b653f.webp",2:"assets/phone-2-091c12472711.webp",3:"assets/phone-3-4062eb09154c.webp",4:"assets/phone-4-96d72ad11622.webp",5:"assets/phone-5-9e7389b35d08.webp",6:"assets/phone-6-8438bfe7cde8.webp",7:"assets/phone-7-eb365dbbb660.webp",8:"assets/phone-8-0a8d02665182.webp",9:"assets/phone-9-56416dcbc20b.webp",10:"assets/phone-10-670606a1355f.webp",11:"assets/phone-11-1b49936230a6.webp",12:"assets/phone-12-956169b81ffa.webp",13:"assets/phone-13-0fa79332e8c3.webp",14:"assets/phone-14-480daff664e6.webp",15:"assets/phone-15-4e342e9cbed8.webp",16:"assets/phone-16-56babf6a4217.webp",17:"assets/phone-17-22cd088e7e9a.webp",18:"assets/phone-18-b6b5eb665e53.webp",19:"assets/phone-19-5c5a4f9b92df.webp",20:"assets/phone-20-2ea8ef25fbfe.webp",21:"assets/phone-21-b66266fa72d9.webp",22:"assets/phone-22-d353bd17719c.webp",23:"assets/phone-23-31b1666157a2.webp",24:"assets/phone-24-4ca1db4085e3.webp",25:"assets/phone-25-f4162947f6ac.webp",26:"assets/phone-26-64cd91e3eaa0.webp",27:"assets/phone-27-fd1f6109dbf4.webp",28:"assets/phone-28-46b22d0571ce.webp",29:"assets/phone-29-3dfc99bb556f.webp",30:"assets/phone-30-60f94663ec36.webp",31:"assets/phone-31-dc808ab96339.webp",32:"assets/phone-32-490c01cfc10f.webp",33:"assets/phone-33-d7483647a104.webp",34:"assets/phone-34-618ac4944869.webp"};
+const realPhotos={1:"assets/phone-1-fccf425b653f.webp",2:"assets/phone-2-091c12472711.webp",3:"assets/phone-3-4062eb09154c.webp",4:"assets/phone-4-96d72ad11622.webp",5:"assets/phone-5-9e7389b35d08.webp",6:"assets/phone-6-8438bfe7cde8.webp",7:"assets/phone-7-eb365dbbb660.webp",8:"assets/phone-8-0a8d02665182.webp",9:"assets/phone-9-56416dcbc20b.webp",10:"assets/phone-10-670606a1355f.webp",11:"assets/phone-11-1b49936230a6.webp",12:"assets/phone-12-956169b81ffa.webp",13:"assets/phone-13-0fa79332e8c3.webp",14:"assets/phone-14-480daff664e6.webp",15:"assets/phone-15-4e342e9cbed8.webp",16:"assets/phone-16-56babf6a4217.webp",17:"assets/phone-17-22cd088e7e9a.webp",18:"assets/phone-18-b6b5eb665e53.webp",19:"assets/phone-19-5c5a4f9b92df.webp",20:"assets/phone-20-2ea8ef25fbfe.webp",21:"assets/phone-21-b66266fa72d9.webp",22:"assets/phone-22-d353bd17719c.webp",23:"assets/phone-23-31b1666157a2.webp",24:"assets/phone-24-4ca1db4085e3.webp",25:"assets/phone-25-f4162947f6ac.webp",26:"assets/phone-26-64cd91e3eaa0.webp",27:"assets/phone-27-fd1f6109dbf4.webp",28:"assets/phone-28-46b22d0571ce.webp",29:"assets/phone-29-3dfc99bb556f.webp",30:"assets/phone-30-60f94663ec36.webp",31:"assets/phone-31-dc808ab96339.webp",32:"assets/phone-32-490c01cfc10f.webp",33:"assets/phone-33-d7483647a104.webp",34:"assets/phone-34-618ac4944869.webp",35:"assets/phone-35-7d37ac7affc4.webp",36:"assets/phone-36-8d20e5582d91.webp",37:"assets/phone-37-4cc22d171ff3.webp",38:"assets/phone-38-b339c4455594.webp",39:"assets/phone-39-65f5c536f7e3.webp",40:"assets/phone-40-5c4f9dfce262.webp",41:"assets/phone-41-1fc2b4b29dd9.webp",42:"assets/phone-42-61a3b90a7004.webp",43:"assets/phone-43-a5f118c287ea.webp",44:"assets/phone-44-2ba5afdedde9.webp",45:"assets/phone-45-30c0f36f3421.webp",46:"assets/phone-46-6df5206ceca1.webp",47:"assets/phone-47-bb432af928da.webp",48:"assets/phone-48-97bc169bf330.webp",49:"assets/phone-49-1fdeab4044af.webp",50:"assets/phone-50-f0edf044efa2.webp",51:"assets/phone-51-ea88ecc9c4b4.webp",52:"assets/phone-52-45c3158e4946.webp",53:"assets/phone-53-a20d03aead20.webp",54:"assets/phone-54-a86d36ee2d00.webp",55:"assets/phone-55-44204030d42e.webp",56:"assets/phone-56-c174874b7614.webp",57:"assets/phone-57-8f1619eec0ae.webp",58:"assets/phone-58-370ec42f3548.webp",59:"assets/phone-59-6c068756c194.webp",60:"assets/phone-60-f320fbe69170.webp"};
 const imgSrc=p=>realPhotos[p.id]?realPhotos[p.id]:phoneArt(p);
 function imgTag(p,cls){
  return `<img class="${cls}" src="${imgSrc(p)}" alt="${p.name}" loading="lazy" decoding="async"
@@ -383,6 +383,7 @@ function getList(){
    &&tokens.every(t=>text.includes(t));
  });
  const sorters={
+  "default":(a,b)=>a.brand.localeCompare(b.brand,"ru",{sensitivity:"base"})||a.name.localeCompare(b.name,"ru",{sensitivity:"base"}),
   "price-asc":(a,b)=>a.price-b.price,
   "price-desc":(a,b)=>b.price-a.price,
   "new":(a,b)=>b.year-a.year||b.price-a.price,
