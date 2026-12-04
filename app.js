@@ -1,6 +1,6 @@
 "use strict";
 
-const APP_VERSION="4.0";
+const APP_VERSION="4.0.1";
 
 /*
   BASEDTECH DATABASE
@@ -277,6 +277,7 @@ const phones=[
 const segmentNames={budget:"Бюджетный",mid:"Средний класс",flagship:"Флагман"};
 
 const changelog=[
+ ["🛠️","<b>Исправление багов.</b> Исправлена сортировка моделей по ёмкости аккумулятора, в том числе с диапазоном значений."],
  ["🔤","<b>Новый формат списка.</b> Все модели сгруппированы по брендам, а внутри брендов список отсортирован по алфавиту."],
  ["📸","<b>Фотографии моделей.</b> Добавлены фотографии для новых моделей, которые раньше отображались рендерами."],
  ["🎨","<b>Темы оформления.</b> Тёмная, светлая, AMOLED, «Аврора» и автоматический режим — кнопка 🎨 в шапке."],
@@ -299,6 +300,7 @@ let favorites=[],selectedCompare=[],lastFocus=null;
 const shortChip=c=>String(c).split(" (")[0];
 const fmtPrice=n=>"≈ "+n.toLocaleString("ru-RU").replace(/,/g," ")+" ₽";
 const num=s=>{const m=String(s).replace(/\s/g,"").match(/\d+/);return m?Number(m[0]):0};
+const batteryCapacity=p=>{const values=[...String(p.battery).matchAll(/\d+/g)].map(m=>Number(m[0]));return values.length?Math.max(...values):0};
 
 /* Иллюстрация телефона — для моделей без реального фото и как запасной вариант */
 function phoneArt(p){
@@ -389,7 +391,7 @@ function getList(){
   "price-asc":(a,b)=>a.price-b.price,
   "price-desc":(a,b)=>b.price-a.price,
   "new":(a,b)=>b.year-a.year||b.price-a.price,
-  "battery":(a,b)=>num(b.battery)-num(a.battery),
+  "battery":(a,b)=>batteryCapacity(b)-batteryCapacity(a),
   "name":(a,b)=>a.name.localeCompare(b.name),
   "brand":(a,b)=>a.brand.localeCompare(b.brand)||a.price-b.price
  };
@@ -617,9 +619,9 @@ function showPush(){
  // системное уведомление, если пользователь уже разрешил их для сайта
  try{
   if("Notification" in window&&Notification.permission==="granted"){
-   const n=new Notification("Вышло обновление BasedTech 4.0",{
-    body:"Новый формат списка по брендам и фотографии моделей.",
-    tag:"basedtech-4.0"});
+   const n=new Notification("Вышло обновление BasedTech 4.0.1",{
+    body:"Исправление багов.",
+    tag:"basedtech-4.0.1"});
    n.onclick=()=>{window.focus();showChangelog();n.close()};
   }
  }catch(e){}
