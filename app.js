@@ -590,7 +590,7 @@ function showChangelog(){
  markUpdateSeen();
  openModal(`
   <div class="eyebrow">Что нового</div>
-  <h2 id="modalTitle">BasedTech 4.0</h2>
+  <h2 id="modalTitle">BasedTech 4.0.1</h2>
   <p>Обновлён формат списка моделей и добавлены фотографии для новых моделей.</p>
   <ul class="changelog">${changelog.map(([i,t])=>`<li><i>${i}</i><span>${t}</span></li>`).join("")}</ul>
   <button class="primary" id="changelogOk" style="margin-top:8px">Отлично, к каталогу →</button>
