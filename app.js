@@ -462,6 +462,8 @@ function toggleFavorite(id){
 
 let scrollLockY=0;
 function lockScroll(){
+ /* уже заблокировано (окно перерисовывается) — не перезаписываем позицию, иначе при закрытии страница прыгнет наверх */
+ if(document.body.classList.contains("locked"))return;
  scrollLockY=window.scrollY||window.pageYOffset||0;
  document.body.style.top=(-scrollLockY)+"px";
  document.body.classList.add("locked");
@@ -477,7 +479,8 @@ function unlockScroll(){
  de.style.scrollBehavior=prev;
 }
 function openModal(html){
- lastFocus=document.activeElement;
+ /* фокус запоминаем только при первом открытии: элементы внутри окна при перерисовке удаляются */
+ if(!modal.classList.contains("open"))lastFocus=document.activeElement;
  modalContent.innerHTML=html;
  lockScroll();
  modal.classList.add("open");
@@ -488,7 +491,8 @@ function closeModal(){
  if(!modal.classList.contains("open"))return;
  modal.classList.remove("open");
  unlockScroll();
- if(lastFocus&&lastFocus.focus)lastFocus.focus();
+ /* preventScroll: иначе из-за scroll-margin-top страница сдвигается при каждом закрытии окна */
+ if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
 }
 
 function openDetails(id){
@@ -564,8 +568,9 @@ function comparePhones(){
   const val=key==="price"?fmtPrice(p.price):p[key];
   let win=false;
   if(better[key]){
-   const x=key==="hz"?Math.max(...(String(p[key]).match(/\d+/g)||[0]).map(Number)):num(p[key]);
-   const y=key==="hz"?Math.max(...(String(o[key]).match(/\d+/g)||[0]).map(Number)):num(o[key]);
+   const val2num=q=>key==="hz"?Math.max(...(String(q[key]).match(/\d+/g)||[0]).map(Number))
+    :key==="battery"?batteryCapacity(q):num(q[key]);
+   const x=val2num(p),y=val2num(o);
    if(x&&y&&x!==y)win=better[key]==="low"?x<y:x>y;
   }
   return `<td class="${win?"win":""}">${val}</td>`;
@@ -813,7 +818,7 @@ function applyTheme(t,animate=true){
 function openThemePicker(){
  const cur=storedTheme(),glassOn=!document.documentElement.classList.contains("no-glass");
  openModal(`
-  <h2>Оформление</h2>
+  <h2 id="modalTitle">Оформление</h2>
   <p>Выбери тему. Она сохранится на этом устройстве.</p>
   <div class="theme-grid">${THEMES.map(t=>`
    <button class="theme-opt ${t.id===cur?"active":""}" data-theme-pick="${t.id}">
@@ -869,13 +874,3 @@ matchMedia("(prefers-color-scheme: light)").addEventListener?.("change",()=>{if(
  });
 })();
 
-/* Ловушка фокуса: Tab/Shift+Tab ходят только по элементам открытого окна */
-document.addEventListener("keydown",e=>{
- if(e.key!=="Tab"||!modal.classList.contains("open"))return;
- const f=[...modal.querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(el=>!el.disabled&&el.offsetParent!==null);
- if(!f.length)return;
- const first=f[0],last=f[f.length-1];
- if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
- else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
- else if(!modal.contains(document.activeElement)){e.preventDefault();first.focus()}
-});
