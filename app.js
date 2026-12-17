@@ -348,6 +348,62 @@ const shortChip=c=>String(c).split(" (")[0];
 const fmtPrice=n=>"≈ "+n.toLocaleString("ru-RU").replace(/,/g," ")+" ₽";
 const num=s=>{const m=String(s).replace(/\s/g,"").match(/\d+/);return m?Number(m[0]):0};
 const batteryCapacity=p=>{const values=[...String(p.battery).matchAll(/\d+/g)].map(m=>Number(m[0]));return values.length?Math.max(...values):0};
+const maxNum=s=>Math.max(0,...(String(s).replace(/(\d)\s(\d)/g,"$1$2").match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>parseFloat(x.replace(",","."))));
+const screenSize=p=>parseFloat(String(p.screen).replace(",","."))||0;
+const maxHz=p=>Math.max(0,...(String(p.hz).match(/\d+/g)||[]).map(Number));
+const chargeW=p=>{const m=String(p.charge).match(/(\d+)\s*Вт/g);return m?Math.max(...m.map(x=>parseInt(x,10))):0};
+const hasWireless=p=>!/^(нет|не поддерживается)/i.test(String(p.wireless).trim());
+const isFoldable=p=>/Fold|Flip|Razr|Magic V\d|Mate X/i.test(p.name);
+
+/* ===== Работа в РФ и СНГ =====
+   OFFICIAL_RU — бренды с официальными поставками и гарантией в России (декабрь 2026).
+   chinaOnly — модели, которые продаются только в китайской версии: нет сервисов Google,
+   может не быть диапазона LTE B20. Остальные модели продаются в глобальной версии
+   и поддерживают LTE-диапазоны операторов России и СНГ (B1/B3/B7/B8/B20). */
+const OFFICIAL_RU=new Set(["Samsung","Xiaomi","Redmi","POCO","Honor","Huawei","Vivo","realme","Tecno","Infinix"]);
+const chinaOnly={};
+const noGoogle=p=>p.brand==="Huawei";
+const CIS=[
+ {code:"by",flag:"🇧🇾",name:"Беларусь",note:"Обязательной регистрации IMEI нет."},
+ {code:"kz",flag:"🇰🇿",name:"Казахстан",note:"Ввезённый телефон нужно зарегистрировать по IMEI (верификация с марта 2025). Бесплатно — до 2 устройств в год из стран ЕАЭС."},
+ {code:"uz",flag:"🇺🇿",name:"Узбекистан",note:"Нужна регистрация IMEI в UzIMEI. С иностранной SIM-картой в роуминге — не нужна."},
+ {code:"kg",flag:"🇰🇬",name:"Кыргызстан",note:"Регистрация IMEI обязательна с 25 июня 2024, бесплатно — до 2 устройств в год."},
+ {code:"tj",flag:"🇹🇯",name:"Таджикистан",note:"Действует своя система регистрации IMEI (с 2023 года)."},
+ {code:"am",flag:"🇦🇲",name:"Армения",note:"Пока без регистрации IMEI; обязательную регистрацию планируют с 1 января 2027."},
+ {code:"az",flag:"🇦🇿",name:"Азербайджан",note:"Ввезённый для себя телефон регистрируют по IMEI через mygov.az."}
+];
+function regionInfo(p){
+ const cn=!!chinaOnly[p.id];
+ const ru=cn?"limited":OFFICIAL_RU.has(p.brand)?"official":"import";
+ return {cn,ru,cis:cn?"limited":"ok"};
+}
+
+/* Дополнительные фильтры каталога */
+const FEATURES={
+ compact:{label:"Компактные до 6,3″",test:p=>screenSize(p)>0&&screenSize(p)<=6.3&&!isFoldable(p)},
+ big:{label:"Экран от 6,7″",test:p=>screenSize(p)>=6.7},
+ battery:{label:"🔋 От 6000 мА·ч",test:p=>batteryCapacity(p)>=6000},
+ fast:{label:"⚡ Зарядка от 65 Вт",test:p=>chargeW(p)>=65},
+ wireless:{label:"Беспроводная зарядка",test:hasWireless},
+ hz:{label:"Экран от 120 Гц",test:p=>maxHz(p)>=120},
+ ip68:{label:"Защита IP68",test:p=>/IP68/.test(p.ip)},
+ fold:{label:"Складные",test:isFoldable},
+ fresh:{label:"Новинки 2026",test:p=>p.year>=2026},
+ ru:{label:"🇷🇺 Официально в РФ",test:p=>regionInfo(p).ru==="official"},
+ global:{label:"Глобальная версия",test:p=>!regionInfo(p).cn}
+};
+let featureFilters=new Set();
+
+/* Оценка производительности по процессору: 10 — топ текущего поколения */
+function perfScore(p){
+ const c=p.chip;
+ if(/A(19|20) Pro|8 Elite|Dimensity 9[45]\d\d|Dimensity 96\d\d|Tensor G[5-9]|Exynos 2[56]\d\d|Kirin 90[3-9]\d/i.test(c))return 10;
+ if(/A1[89]\b|A18 Pro|A19\b|A20\b|8 Gen [2-5]|Dimensity 9[0-3]\d\d|Dimensity 8[4-9]\d\d|8s Gen [34]|Exynos 2400|Tensor G4|Kirin 90[12]\d/i.test(c))return 8;
+ if(/Dimensity 8[0-3]\d\d|7\+ Gen|7s? Gen 4|Exynos 15[5-9]\d|Tensor/i.test(c))return 6.5;
+ if(/7s? Gen [1-3]|Dimensity 7[2-9]\d\d|Exynos 1[45]\d\d|Helio G99|Kirin 8/i.test(c))return 5;
+ if(/Dimensity [67]\d\d\d|Snapdragon [46]|Exynos 13|Helio G9|Kirin/i.test(c))return 3.5;
+ return {flagship:8,mid:5,budget:2.5}[p.segment]||3;
+}
 
 /* Иллюстрация телефона — для моделей без реального фото и как запасной вариант */
 function phoneArt(p){
@@ -431,6 +487,7 @@ function getList(){
    &&(categoryFilter==="all"||p.category===categoryFilter)
    &&(!favoritesOnly||favorites.includes(p.id))
    &&p.price>=pMin&&p.price<pMax
+   &&[...featureFilters].every(f=>FEATURES[f].test(p))
    &&tokens.every(t=>text.includes(t));
  });
  const sorters={
@@ -476,6 +533,7 @@ function render(){
      <span class="chip">🔋 ${p.battery}</span>
      <span class="chip">⚡ ${p.charge}</span>
     </div>
+    ${regionBadges(p)}
     <div class="card-bottom">
      <div class="price"><small>Примерная цена</small>${fmtPrice(p.price)}</div>
      <button class="details" data-details="${p.id}">Подробнее →</button>
@@ -491,6 +549,7 @@ function render(){
  $("emptyTitle").textContent=noFavorites?"В избранном пока пусто":"Ничего не найдено";
  $("emptyText").textContent=noFavorites?"Нажми ♡ на карточке, чтобы сохранить модель.":"Попробуй изменить запрос или фильтры.";
  $("resultLine").textContent=`Показано ${list.length} из ${phones.length} моделей`;
+ $("featureCount").textContent=featureFilters.size||"";
  $("favCount").textContent=favorites.length;
  $("favButton").firstChild.textContent=favorites.length?"♥ ":"♡ ";
  updateCompareBar();
@@ -542,6 +601,7 @@ function closeModal(){
  if(!modal.classList.contains("open"))return;
  modal.classList.remove("open");
  unlockScroll();
+ setHash("");
  /* preventScroll: иначе из-за scroll-margin-top страница сдвигается при каждом закрытии окна */
  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
 }
@@ -549,6 +609,7 @@ function closeModal(){
 function openDetails(id){
  const p=phones.find(x=>x.id===id);
  if(!p)return;
+ setHash("phone="+p.id);
  const groups=[
   ["Основное",[["Год выхода",p.year],["Операционная система",p.os],["Процессор",p.chip],["Память",p.memory]]],
   ["Экран",[["Дисплей",p.screen],["Частота обновления",p.hz]]],
@@ -577,6 +638,9 @@ function openDetails(id){
    <div class="spec-group">${title}</div>
    <table class="spec-table">${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
   `).join("")}
+  <div class="spec-group">Работа в России и СНГ</div>
+  ${regionBadges(p)}
+  ${shareBox("phone="+p.id,"Ссылка на эту модель")}
   <p class="note">${hasReal?"":"Изображение — иллюстрация. "}Характеристики могут отличаться в зависимости от региона и конфигурации. Цена ориентировочная.</p>
  `);
 }
@@ -607,16 +671,17 @@ function toggleCompare(id,checked){
 function comparePhones(){
  if(selectedCompare.length!==2)return;
  const [a,b]=selectedCompare.map(id=>phones.find(p=>p.id===id));
+ setHash("compare="+a.id+","+b.id);
  // для этих параметров подсвечиваем лучшее значение
  const better={price:"low",battery:"high",charge:"high",hz:"high",year:"high"};
  const rows=[
   ["Цена","price"],["Год выхода","year"],["Процессор","chip"],["Дисплей","screen"],["Частота","hz"],
   ["Камеры","camera"],["Видео","video"],["Селфи-камера","selfie"],["Батарея","battery"],
   ["Зарядка","charge"],["Беспроводная","wireless"],["Защита","ip"],["Вес","weight"],
-  ["Толщина","thick"],["Система","os"],["Память","memory"]
+  ["Толщина","thick"],["Система","os"],["Память","memory"],["В России","ru"],["В СНГ","cis"]
  ];
  const cell=(p,o,key)=>{
-  const val=key==="price"?fmtPrice(p.price):p[key];
+  const val=key==="price"?fmtPrice(p.price):key==="ru"?RU_LABEL[regionInfo(p).ru]:key==="cis"?(regionInfo(p).cn?"С ограничениями (китайская версия)":"Работает во всех странах СНГ"):p[key];
   let win=false;
   if(better[key]){
    const val2num=q=>key==="hz"?Math.max(...(String(q[key]).match(/\d+/g)||[0]).map(Number))
@@ -638,6 +703,7 @@ function comparePhones(){
     </tbody>
    </table>
   </div>
+  ${shareBox("compare="+a.id+","+b.id,"Ссылка на это сравнение")}
   <p class="note">Зелёным отмечено лучшее значение. Сравнение характеристик не является рейтингом или рекомендацией к покупке.</p>
  `);
 }
@@ -824,6 +890,7 @@ document.querySelectorAll("[data-category]").forEach(btn=>
 
 $("resetFilters").addEventListener("click",()=>{
  search.value="";brandSelect.value="all";priceSelect.value="all";sortSelect.value="default";
+ featureFilters.clear();document.querySelectorAll("[data-feature]").forEach(x=>x.classList.remove("active"));
  setSegment("all");setCategory("all");render();
 });
 
@@ -850,8 +917,189 @@ document.addEventListener("keydown",e=>{
 $("compareButton").addEventListener("click",comparePhones);
 $("compareClear").addEventListener("click",()=>{selectedCompare=[];render()});
 
+/* ================= 4.2: РФ/СНГ, ссылки, подбор, фильтры ================= */
+const RU_LABEL={official:"Официально продаётся",import:"Работает (параллельный импорт)",limited:"С ограничениями (китайская версия)"};
+function regionBadges(p){
+ const r=regionInfo(p);
+ const ru=r.ru==="limited"?`<button class="region-badge warn" data-region="ru" data-rid="${p.id}" title="Подробнее о работе в России">⚠ РФ: китайская версия</button>`
+  :`<button class="region-badge ok" data-region="ru" data-rid="${p.id}" title="Подробнее о работе в России">✓ Работает в РФ${r.ru==="official"?" · официально":""}</button>`;
+ const cis=r.cn?`<button class="region-badge warn" data-region="cis" data-rid="${p.id}" title="Страны СНГ">⚠ СНГ: с ограничениями</button>`
+  :`<button class="region-badge ok" data-region="cis" data-rid="${p.id}" title="В каких странах СНГ работает">✓ Работает в СНГ · ${CIS.length}</button>`;
+ return `<div class="region-row">${ru}${cis}</div>`;
+}
+function regionModal(id,kind){
+ const p=phones.find(x=>x.id===id);if(!p)return;
+ const r=regionInfo(p);
+ const caveats=[];
+ if(r.cn)caveats.push("Модель продаётся только в китайской версии: нет сервисов Google и магазина Google Play (ставятся вручную или используются RuStore/APK), русский язык может быть неполным, а LTE-диапазона B20 может не быть — на окраинах и за городом связь будет хуже.");
+ if(noGoogle(p))caveats.push("У Huawei нет сервисов Google: приложения ставятся из AppGallery, RuStore или APK.");
+ const pay=p.brand==="Apple"?"Apple Pay в России не работает: платить телефоном можно через QR-коды и стикеры банков.":"Оплата телефоном в России — через Mir Pay или SberPay, если в модели есть NFC.";
+ const backBtn=`<button class="compare-action ghost" data-back-details="${p.id}" style="margin-top:14px">← К модели</button>`;
+ if(kind==="ru"){
+  openModal(`
+   <div class="eyebrow">Работает в РФ</div>
+   <h2 id="modalTitle">${p.name} в России</h2>
+   <table class="spec-table">
+    <tr><td>Статус</td><td>${RU_LABEL[r.ru]}</td></tr>
+    <tr><td>Связь</td><td>${r.cn?"2G/3G/4G работают, но LTE B20 может отсутствовать":"Поддерживаются LTE-диапазоны российских операторов (B3, B7, B20) и 5G там, где он есть"}</td></tr>
+    <tr><td>Гарантия</td><td>${r.ru==="official"?"Официальная гарантия производителя в России":"Гарантия продавца; сервис — через независимые мастерские"}</td></tr>
+    <tr><td>Оплата</td><td>${pay}</td></tr>
+    <tr><td>Регистрация IMEI</td><td>Пока не требуется. Обязательную регистрацию обсуждают с 1 апреля 2027.</td></tr>
+   </table>
+   ${caveats.map(c=>`<p class="region-caveat">⚠ ${c}</p>`).join("")}
+   ${backBtn}`);
+  return;
+ }
+ openModal(`
+  <div class="eyebrow">Работает в СНГ</div>
+  <h2 id="modalTitle">${p.name} в странах СНГ</h2>
+  <p>${r.cn?"Китайская версия работает в сетях стран СНГ с ограничениями: нет сервисов Google, может не быть LTE B20.":"Глобальная версия поддерживает LTE-диапазоны операторов всех стран СНГ."} Ниже — что нужно знать в каждой стране.</p>
+  <ul class="cis-list">${CIS.map(c=>`
+   <li><span class="cis-flag">${c.flag}</span><div><b>${c.name}</b> <span class="cis-status ${r.cn?"warn":"ok"}">${r.cn?"с ограничениями":"работает"}</span><small>${c.note}</small></div></li>`).join("")}
+  </ul>
+  ${caveats.map(c=>`<p class="region-caveat">⚠ ${c}</p>`).join("")}
+  <p class="note">Правила регистрации IMEI — по данным на декабрь 2026, перед поездкой уточняйте у оператора.</p>
+  ${backBtn}`);
+}
+
+/* Ссылки на модель и сравнение: #phone=ID и #compare=ID,ID */
+function setHash(h){
+ const want=h?"#"+h:"";
+ if(location.hash===want)return;
+ try{history.replaceState(null,"",location.pathname+location.search+want)}catch(e){}
+}
+function shareBox(h,label){
+ const url=location.href.split("#")[0]+"#"+h;
+ return `<div class="share-box"><span>${label}</span><div class="share-row">
+  <input readonly value="${url}" aria-label="${label}" onclick="this.select()">
+  <button class="compare-action" data-copy="${url}">Скопировать</button></div></div>`;
+}
+async function copyLink(url,btn){
+ let ok=false;
+ try{await navigator.clipboard.writeText(url);ok=true}catch(e){
+  const inp=btn.parentElement.querySelector("input");
+  if(inp){inp.select();try{ok=document.execCommand("copy")}catch(_){}}
+ }
+ toast(ok?"Ссылка скопирована":"Выдели ссылку и скопируй вручную");
+ if(ok){btn.textContent="✓ Готово";setTimeout(()=>btn.textContent="Скопировать",1600)}
+}
+function openFromHash(){
+ const h=decodeURIComponent(location.hash.slice(1));
+ let m;
+ if((m=h.match(/^compare=(\d+),(\d+)$/))){
+  const ids=[+m[1],+m[2]].filter(id=>phones.some(p=>p.id===id));
+  if(ids.length===2&&ids[0]!==ids[1]){selectedCompare=ids;render();comparePhones()}
+ }else if((m=h.match(/^phone=(\d+)$/)))openDetails(+m[1]);
+ else if(h==="pick")openPicker();
+}
+
+/* Дополнительные фильтры */
+(function(){
+ const box=$("featureFilters");
+ box.innerHTML=Object.entries(FEATURES).map(([k,f])=>`<button class="filter" data-feature="${k}" aria-pressed="false">${f.label}</button>`).join("");
+ box.addEventListener("click",e=>{
+  const b=e.target.closest("[data-feature]");if(!b)return;
+  const k=b.dataset.feature;
+  featureFilters.has(k)?featureFilters.delete(k):featureFilters.add(k);
+  b.classList.toggle("active",featureFilters.has(k));
+  b.setAttribute("aria-pressed",featureFilters.has(k));
+  render();
+ });
+})();
+
+/* Подбор телефона */
+const PRIORITIES={
+ camera:{label:"📷 Камера",score:p=>Math.min(10,{flagship:6.5,mid:4.5,budget:2.5}[p.segment]+(/телевик|перископ|телеобъектив|\d[,.]?\d?x\b|\dx /i.test(p.camera+" "+p.extra)?2:0)+(/8K/.test(p.video)?.7:0)+(/Leica|Hasselblad|ZEISS|Pro/i.test(p.extra+p.name)?.5:0)+(p.year>=2026?.3:0)),why:"сильная камера"},
+ battery:{label:"🔋 Автономность",score:p=>Math.max(0,Math.min(10,(batteryCapacity(p)-3500)/400)),why:p=>"батарея "+p.battery},
+ perf:{label:"🎮 Игры и скорость",score:p=>perfScore(p)*.85+(maxHz(p)>=144?1.5:maxHz(p)>=120?.8:0),why:p=>shortChip(p.chip)},
+ compact:{label:"🤏 Компактность",score:p=>{const s=screenSize(p);return isFoldable(p)?5:s<=6.1?10:s<=6.3?8.5:s<=6.5?5:s<=6.7?3:1.5},why:p=>"экран "+String(p.screen).split(" ")[0]},
+ charge:{label:"⚡ Быстрая зарядка",score:p=>Math.min(10,chargeW(p)/10)+(hasWireless(p)?1:0),why:p=>"зарядка "+chargeW(p)+" Вт"},
+ tough:{label:"🛡 Защита",score:p=>(/IP69/.test(p.ip)?9:/IP68/.test(p.ip)?8:/IP6[4-7]/.test(p.ip)?5:/IP5/.test(p.ip)?3:1)+(/MIL/.test(p.ip+p.extra)?1:0),why:p=>"защита "+p.ip}
+};
+const BUDGETS=[[15000,"до 15 000 ₽"],[25000,"до 25 000 ₽"],[40000,"до 40 000 ₽"],[60000,"до 60 000 ₽"],[90000,"до 90 000 ₽"],[130000,"до 130 000 ₽"],[Infinity,"Не важно"]];
+let pickState={budget:40000,os:"any",prio:["camera","battery"],official:false};
+function openPicker(){
+ setHash("pick");
+ const st=pickState;
+ openModal(`
+  <div class="eyebrow">Подбор телефона</div>
+  <h2 id="modalTitle">Подберём смартфон</h2>
+  <p>Ответь на три вопроса — покажем лучшие модели из каталога.</p>
+  <div class="pick-q">1. Бюджет</div>
+  <div class="filters">${BUDGETS.map(([v,l])=>`<button class="filter ${st.budget===v?"active":""}" data-pick-budget="${v}">${l}</button>`).join("")}</div>
+  <div class="pick-q">2. Система</div>
+  <div class="filters">${[["any","Любая"],["android","Android"],["apple","iOS (iPhone)"]].map(([v,l])=>`<button class="filter ${st.os===v?"active":""}" data-pick-os="${v}">${l}</button>`).join("")}</div>
+  <div class="pick-q">3. Что важнее всего? <small>(до трёх)</small></div>
+  <div class="filters">${Object.entries(PRIORITIES).map(([k,v])=>`<button class="filter ${st.prio.includes(k)?"active":""}" data-pick-prio="${k}">${v.label}</button>`).join("")}</div>
+  <label class="switch-row"><span>Только с официальной гарантией в РФ<small>Без параллельного импорта и китайских версий</small></span>
+   <input type="checkbox" id="pickOfficial" ${st.official?"checked":""}></label>
+  <div id="pickResults">${pickResultsHtml()}</div>
+ `);
+}
+function pickResults(){
+ const st=pickState;
+ const prio=st.prio.length?st.prio:["perf"];
+ return phones.filter(p=>p.price<=st.budget&&(st.os==="any"||p.category===st.os)&&(!st.official||regionInfo(p).ru==="official"))
+  .map(p=>{
+   const parts=prio.map((k,i)=>({k,v:PRIORITIES[k].score(p)*(i===0?1.3:1)}));
+   let total=parts.reduce((a,x)=>a+x.v,0)/prio.reduce((a,k,i)=>a+(i===0?1.3:1),0);
+   total+=(p.year-2024)*.25;                       // свежие модели чуть выше
+   if(st.budget!==Infinity)total+=Math.min(p.price/st.budget,1)*.6; // бюджет используется полностью
+   return {p,total,best:parts.sort((a,b)=>b.v-a.v)};
+  }).sort((a,b)=>b.total-a.total).slice(0,6);
+}
+function pickResultsHtml(){
+ const res=pickResults();
+ if(!res.length)return `<p class="pick-empty">В этом бюджете ничего не нашлось — попробуй увеличить бюджет или снять ограничения.</p>`;
+ const max=res[0].total;
+ return `<div class="pick-q">Лучше всего подходят</div><ol class="pick-list">${res.map(({p,total,best})=>{
+  const why=best.slice(0,2).map(x=>{const w=PRIORITIES[x.k].why;return typeof w==="function"?w(p):w}).join(" · ");
+  return `<li><button class="pick-item" data-pick-open="${p.id}">
+   ${imgTag(p,"pick-img")}
+   <span class="pick-info"><b>${p.name}</b><small>${why}</small>
+    <span class="pick-bar"><i style="width:${Math.round(total/max*100)}%"></i></span></span>
+   <span class="pick-price">${fmtPrice(p.price)}</span></button></li>`}).join("")}</ol>
+  ${res.length>1?`<button class="compare-action" id="pickCompare" data-a="${res[0].p.id}" data-b="${res[1].p.id}">Сравнить первые два →</button>`:""}
+  ${shareBox("pick","Ссылка на подбор")}`;
+}
+modalContent.addEventListener("click",e=>{
+ const t=e.target;
+ const copy=t.closest("[data-copy]");if(copy){copyLink(copy.dataset.copy,copy);return}
+ const reg=t.closest("[data-region]");if(reg){regionModal(Number(reg.dataset.rid),reg.dataset.region);return}
+ const back=t.closest("[data-back-details]");if(back){openDetails(Number(back.dataset.backDetails));return}
+ const b=t.closest("[data-pick-budget]"),o=t.closest("[data-pick-os]"),pr=t.closest("[data-pick-prio]");
+ if(b||o||pr){
+  if(b)pickState.budget=Number(b.dataset.pickBudget)||Infinity;
+  if(o)pickState.os=o.dataset.pickOs;
+  if(pr){const k=pr.dataset.pickPrio,l=pickState.prio;
+   if(l.includes(k))pickState.prio=l.filter(x=>x!==k);
+   else{if(l.length>=3){toast("Можно выбрать до трёх пунктов");return}l.push(k)}}
+  const group=(b||o||pr).parentElement;
+  group.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",
+   b?Number(x.dataset.pickBudget)===pickState.budget
+   :o?x.dataset.pickOs===pickState.os:pickState.prio.includes(x.dataset.pickPrio)));
+  $("pickResults").innerHTML=pickResultsHtml();
+  return;
+ }
+ const op=t.closest("[data-pick-open]");if(op){openDetails(Number(op.dataset.pickOpen));return}
+ if(t.id==="pickCompare"){selectedCompare=[Number(t.dataset.a),Number(t.dataset.b)];render();comparePhones()}
+});
+modalContent.addEventListener("change",e=>{
+ if(e.target.id!=="pickOfficial")return;
+ pickState.official=e.target.checked;
+ $("pickResults").innerHTML=pickResultsHtml();
+});
+grid.addEventListener("click",e=>{
+ const reg=e.target.closest("[data-region]");
+ if(reg){e.stopPropagation();regionModal(Number(reg.dataset.rid),reg.dataset.region)}
+},true);
+$("pickButton").addEventListener("click",openPicker);
+$("pickHero").addEventListener("click",openPicker);
+window.addEventListener("hashchange",openFromHash);
+
 initStats();
 render();
+openFromHash();
 
 
 /* ================= 4.0: темы, стекло, анимации ================= */
