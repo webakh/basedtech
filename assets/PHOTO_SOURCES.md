@@ -85,3 +85,33 @@
 | 113 | OnePlus 15R | [image](https://fdn2.gsmarena.com/vv/bigpic/oneplus-15r.jpg) |
 | 114 | Galaxy S25 Edge | [image](https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s25-edge.jpg) |
 | 115 | Honor 400 Pro | [image](https://fdn2.gsmarena.com/vv/bigpic/honor-400-pro.jpg) |
+
+### 4.2 (декабрь 2026)
+
+Рендеры GSMArena (`fdn2.gsmarena.com/vv/bigpic/`), увеличены ×2, белый фон удалён.
+
+| ID | Модель | Источник |
+|---:|---|---|
+| 116 | iPhone 16 Pro | apple-iphone-16-pro.jpg |
+| 117 | iPhone 16 Pro Max | apple-iphone-16-pro-max.jpg |
+| 118 | iPhone 15 | apple-iphone-15.jpg |
+| 119 | Galaxy S25+ | samsung-galaxy-s25-plus-sm-s936.jpg |
+| 120 | Galaxy S24 FE | samsung-galaxy-s24-fe-r1.jpg |
+| 121 | Xiaomi 15T Pro | xiaomi-15t-pro.jpg |
+| 122 | POCO F7 | xiaomi-poco-f7.jpg |
+| 123 | Redmi Note 14 | xiaomi-redmi-note-14-4g-gl.jpg |
+| 124 | Honor X9d | honor-x70.jpg (китайский близнец X9d, тот же корпус) |
+| 125 | realme GT 8 Pro | realme-gt8-pro-cn.jpg |
+| 126 | realme 15 Pro | realme-15-pro.jpg |
+| 127 | Tecno Pova 7 Pro | tecno-pova7-pro.jpg |
+| 128 | Huawei Pura 80 Ultra | huawei-pura80-ultra-.jpg |
+| 129 | OnePlus 13R | oneplus-13r.jpg |
+| 130 | Google Pixel 9a | google-pixel-9a.jpg |
+| 131 | Google Pixel 10 Pro XL | google-pixel-10-pro-xl-.jpg |
+| 132 | Moto G56 | motorola-moto-g56.jpg |
+| 133 | Infinix Hot 60 Pro+ | infinix-hot-60-pro-plus.jpg |
+| 134 | Redmi Note 17 | xiaomi-redmi-note-17-4g.jpg |
+| 135 | Redmi 17 | xiaomi-redmi17.jpg |
+| 136 | POCO X8 | xiaomi-poco-x8.jpg |
+| 137 | Xiaomi 17T | xiaomi-17t.jpg |
+| 138 | Galaxy A27 5G | samsung-galaxy-a27.jpg |
