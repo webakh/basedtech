@@ -486,6 +486,10 @@ function render(){
 
  if(animateCards)grid.querySelectorAll(".card").forEach((c,i)=>{c.style.setProperty("--i",Math.min(i,14));c.classList.add("card-enter")});
  $("empty").style.display=list.length?"none":"block";
+ const noFavorites=favoritesOnly&&!favorites.length;
+ $("emptyIcon").textContent=noFavorites?"♡":"⌕";
+ $("emptyTitle").textContent=noFavorites?"В избранном пока пусто":"Ничего не найдено";
+ $("emptyText").textContent=noFavorites?"Нажми ♡ на карточке, чтобы сохранить модель.":"Попробуй изменить запрос или фильтры.";
  $("resultLine").textContent=`Показано ${list.length} из ${phones.length} моделей`;
  $("favCount").textContent=favorites.length;
  $("favButton").firstChild.textContent=favorites.length?"♥ ":"♡ ";
@@ -638,11 +642,16 @@ function comparePhones(){
  `);
 }
 
+/* Номер версии в плашке и подвале берётся из APP_VERSION */
+$("versionPillNum").textContent=APP_VERSION;
+$("footerVersion").textContent=APP_VERSION;
+$("pushTitle").textContent="Вышло обновление "+APP_VERSION;
+
 function showChangelog(){
  markUpdateSeen();
  openModal(`
   <div class="eyebrow">Что нового</div>
-  <h2 id="modalTitle">BasedTech 4.1</h2>
+  <h2 id="modalTitle">BasedTech ${APP_VERSION}</h2>
   <p>Исправлены баги и характеристики моделей.</p>
   <ul class="changelog">${changelog.map(([i,t])=>`<li><i>${i}</i><span>${t}</span></li>`).join("")}</ul>
   <button class="primary" id="changelogOk" style="margin-top:8px">Отлично, к каталогу →</button>
@@ -671,9 +680,9 @@ function showPush(){
  // системное уведомление, если пользователь уже разрешил их для сайта
  try{
   if("Notification" in window&&Notification.permission==="granted"){
-   const n=new Notification("Вышло обновление BasedTech 4.1",{
-    body:"Исправление багов и данных.",
-    tag:"basedtech-4.1"});
+   const n=new Notification("Вышло обновление BasedTech "+APP_VERSION,{
+    body:$("pushText").textContent,
+    tag:"basedtech-"+APP_VERSION});
    n.onclick=()=>{window.focus();showChangelog();n.close()};
   }
  }catch(e){}
