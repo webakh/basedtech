@@ -1,6 +1,7 @@
 "use strict";
 
-const APP_VERSION="4.1";
+const APP_VERSION="4.2";
+const PRICES_DATE="декабрь 2026";
 
 /*
   BASEDTECH DATABASE
@@ -8,196 +9,196 @@ const APP_VERSION="4.1";
   Сегменты — ориентировочная классификация.
 */
 const phones=[
-{id:1,brand:"Apple",name:"iPhone 16",category:"apple",segment:"flagship",img:1,tag:"Apple",price:65000,year:2024,
+{id:1,brand:"Apple",name:"iPhone 16",category:"apple",segment:"flagship",img:1,tag:"Apple",price:70000,year:2024,
  chip:"Apple A18",screen:"6.1″ OLED Super Retina XDR, 2556×1179",hz:"60 Гц",
  camera:"48 МП основная + 12 МП ультраширокая",video:"4K 60 к/с, Dolby Vision",selfie:"12 МП",
- battery:"≈3561 мА·ч",charge:"USB-C, проводная до ≈25 Вт",wireless:"MagSafe до 25 Вт, Qi2",
+ battery:"3561 мА·ч",charge:"USB-C, 50% за 30 мин (адаптер 20 Вт)",wireless:"MagSafe до 25 Вт, Qi2",
  os:"iOS",memory:"8 ГБ RAM; 128/256/512 ГБ",ip:"IP68",weight:"170 г",thick:"7,8 мм",
  extra:"Dynamic Island, Face ID, кнопка «Камера», Ceramic Shield.",
  description:"Компактный смартфон Apple с мощным чипом и качественной камерой."},
-{id:2,brand:"Apple",name:"iPhone 17",category:"apple",segment:"flagship",img:2,tag:"Новое поколение",price:80000,year:2025,
- chip:"Apple A19",screen:"6.3″ OLED Super Retina XDR",hz:"120 Гц ProMotion",
+{id:2,brand:"Apple",name:"iPhone 17",category:"apple",segment:"flagship",img:2,tag:"Новое поколение",price:89000,year:2025,
+ chip:"Apple A19",screen:"6.3″ OLED Super Retina XDR, 2622×1206",hz:"120 Гц ProMotion",
  camera:"48 МП основная + 48 МП ультраширокая",video:"4K 60 к/с, Dolby Vision",selfie:"18 МП Center Stage",
- battery:"3692 мА·ч",charge:"USB-C, проводная до ≈40 Вт",wireless:"MagSafe до 25 Вт, Qi2.2",
+ battery:"3692 мА·ч",charge:"USB-C, 50% за 20 мин (адаптер 40 Вт)",wireless:"MagSafe до 25 Вт, Qi2.2",
  os:"iOS",memory:"8 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"177 г",thick:"7,95 мм",
  extra:"Dynamic Island, Ceramic Shield 2, Always-On дисплей.",
  description:"Новое поколение базового iPhone с плавным 120 Гц экраном."},
-{id:3,brand:"Apple",name:"iPhone 17 Pro",category:"apple",segment:"flagship",img:3,tag:"Pro",price:115000,year:2025,
- chip:"Apple A19 Pro",screen:"6.3″ OLED Super Retina XDR",hz:"120 Гц ProMotion",
+{id:3,brand:"Apple",name:"iPhone 17 Pro",category:"apple",segment:"flagship",img:3,tag:"Pro",price:111000,year:2025,
+ chip:"Apple A19 Pro",screen:"6.3″ OLED Super Retina XDR, 2622×1206",hz:"120 Гц ProMotion",
  camera:"Три модуля по 48 МП, телевик 4x",video:"4K 120 к/с, ProRes RAW",selfie:"18 МП Center Stage",
- battery:"до 4252 мА·ч (версия с eSIM)",charge:"USB-C, проводная до ≈40 Вт",wireless:"MagSafe до 25 Вт, Qi2.2",
+ battery:"до 4252 мА·ч (версия с eSIM)",charge:"USB-C, 50% за 20 мин (адаптер 40 Вт)",wireless:"MagSafe до 25 Вт, Qi2.2",
  os:"iOS",memory:"12 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68",weight:"204 г",thick:"8,75 мм",
  extra:"Алюминиевый unibody, испарительная камера охлаждения, LiDAR.",
  description:"Флагман Apple для фотографии, видео и высокой производительности."},
 {id:4,brand:"Samsung",name:"Galaxy A16 5G",category:"android",segment:"budget",img:4,tag:"Доступный",price:15000,year:2024,
- chip:"Exynos 1330 или Dimensity 6300",screen:"6.7″ Super AMOLED, FHD+",hz:"90 Гц",
+ chip:"Exynos 1330 или Dimensity 6300",screen:"6.7″ Super AMOLED, 2340×1080",hz:"90 Гц",
  camera:"50 МП + 5 МП + 2 МП",video:"Full HD 30 к/с",selfie:"13 МП",
  battery:"5000 мА·ч",charge:"25 Вт",wireless:"Нет",
  os:"Android / One UI",memory:"4–8 ГБ RAM; 128/256 ГБ",ip:"IP54",weight:"200 г",thick:"7,9 мм",
  extra:"Слот microSD, до 6 лет обновлений Android.",
  description:"Доступный Samsung с AMOLED-дисплеем и большой батареей."},
-{id:5,brand:"Samsung",name:"Galaxy A56 5G",category:"android",segment:"mid",img:5,tag:"Средний класс",price:35000,year:2025,
- chip:"Exynos 1580",screen:"6.7″ Super AMOLED, FHD+",hz:"120 Гц",
+{id:5,brand:"Samsung",name:"Galaxy A56 5G",category:"android",segment:"mid",img:5,tag:"Средний класс",price:38000,year:2025,
+ chip:"Exynos 1580",screen:"6.7″ Super AMOLED, 2340×1080",hz:"120 Гц",
  camera:"50 МП + 12 МП + 5 МП",video:"4K 30 к/с",selfie:"12 МП",
  battery:"5000 мА·ч",charge:"45 Вт",wireless:"Нет",
  os:"Android / One UI",memory:"8/12 ГБ RAM; 128/256 ГБ",ip:"IP67",weight:"198 г",thick:"7,4 мм",
  extra:"Оптическая стабилизация, функции Awesome Intelligence.",
  description:"Сбалансированный смартфон с ярким экраном и долгой поддержкой."},
 {id:6,brand:"Samsung",name:"Galaxy S25 Ultra",category:"android",segment:"flagship",img:6,tag:"Флагман",price:95000,year:2025,
- chip:"Snapdragon 8 Elite for Galaxy",screen:"6.9″ Dynamic AMOLED 2X, QHD+",hz:"1–120 Гц",
+ chip:"Snapdragon 8 Elite for Galaxy",screen:"6.9″ Dynamic AMOLED 2X, 3120×1440",hz:"1–120 Гц",
  camera:"200 + 50 + 50 + 10 МП",video:"8K 30 к/с, 4K 120 к/с",selfie:"12 МП",
  battery:"5000 мА·ч",charge:"45 Вт",wireless:"15 Вт",
  os:"Android / One UI",memory:"12 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68",weight:"218 г",thick:"8,2 мм",
  extra:"S Pen, Galaxy AI, титановая рамка, 7 лет обновлений.",
  description:"Флагман Samsung с большим экраном, стилусом и продвинутыми камерами."},
 {id:7,brand:"Vivo",name:"Vivo V50",category:"android",segment:"mid",img:7,tag:"Портреты",price:38000,year:2025,
- chip:"Snapdragon 7 Gen 3",screen:"6.77″ AMOLED, изогнутый",hz:"120 Гц",
+ chip:"Snapdragon 7 Gen 3",screen:"6.77″ AMOLED, изогнутый, 2392×1080",hz:"120 Гц",
  camera:"50 МП основная + 50 МП ультраширокая",video:"4K 30 к/с",selfie:"50 МП",
  battery:"6000 мА·ч",charge:"90 Вт",wireless:"Нет",
- os:"Android / Funtouch OS",memory:"8/12 ГБ RAM; 128/256/512 ГБ",ip:"IP68/IP69",weight:"≈189 г",thick:"7,4 мм",
+ os:"Android / Funtouch OS",memory:"8/12 ГБ RAM; 128/256/512 ГБ",ip:"IP68/IP69",weight:"189 г",thick:"7,39 мм",
  extra:"Оптическая стабилизация, ZEISS-портретные эффекты, Aura Light.",
  description:"Тонкий смартфон с акцентом на портретную съёмку и автономность."},
 {id:8,brand:"Vivo",name:"Vivo X200 Pro",category:"android",segment:"flagship",img:8,tag:"Флагман",price:85000,year:2024,
- chip:"MediaTek Dimensity 9400",screen:"6.78″ LTPO AMOLED",hz:"1–120 Гц",
+ chip:"MediaTek Dimensity 9400",screen:"6.78″ LTPO AMOLED, 2800×1260",hz:"1–120 Гц",
  camera:"50 + 50 + 200 МП, перископ 3,7x",video:"4K 120 к/с, Dolby Vision",selfie:"32 МП",
  battery:"6000 мА·ч",charge:"90 Вт",wireless:"30 Вт",
- os:"Android / Funtouch OS",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68/IP69",weight:"≈223 г",thick:"8,5 мм",
+ os:"Android / Funtouch OS",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68/IP69",weight:"223 г",thick:"8,2 мм",
  extra:"Оптика ZEISS, чип обработки изображений V3+.",
  description:"Флагман Vivo с мощной камерной системой и перископом."},
 {id:9,brand:"Motorola",name:"Moto G86",category:"android",segment:"budget",img:9,tag:"Бюджетный",price:25000,year:2025,
- chip:"MediaTek Dimensity 7300",screen:"6.67″ pOLED, 1.5K",hz:"120 Гц",
+ chip:"MediaTek Dimensity 7300",screen:"6.67″ pOLED, 2712×1220",hz:"120 Гц",
  camera:"50 МП + 8 МП",video:"4K 30 к/с",selfie:"32 МП",
  battery:"5200 мА·ч",charge:"30 Вт",wireless:"Нет",
- os:"Android / Hello UX",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP68/IP69, MIL-STD-810H",weight:"≈185 г",thick:"≈7,8 мм",
+ os:"Android / Hello UX",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP68/IP69, MIL-STD-810H",weight:"185 г",thick:"7,8 мм",
  extra:"Корпус с эко-кожей, стереодинамики Dolby Atmos.",
  description:"Недорогой смартфон с качественным OLED-экраном и защитой."},
 {id:10,brand:"Motorola",name:"Edge 60 Pro",category:"android",segment:"mid",img:10,tag:"Средний класс",price:40000,year:2025,
- chip:"MediaTek Dimensity 8350",screen:"6.7″ pOLED, изогнутый 1.5K",hz:"120 Гц",
+ chip:"MediaTek Dimensity 8350",screen:"6.7″ pOLED, изогнутый, 2712×1220",hz:"120 Гц",
  camera:"50 + 50 + 10 МП, телевик 3x",video:"4K 30 к/с",selfie:"50 МП",
  battery:"6000 мА·ч",charge:"90 Вт",wireless:"15 Вт",
  os:"Android / Hello UX",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP68/IP69, MIL-STD-810H",weight:"186 г",thick:"8,2 мм",
  extra:"Pantone-цвета, функции moto ai.",
  description:"Стильный Motorola с хорошим экраном и телеобъективом."},
 {id:11,brand:"OPPO",name:"OPPO A5 Pro 5G",category:"android",segment:"budget",img:11,tag:"Прочный",price:20000,year:2025,
- chip:"MediaTek Dimensity 6300",screen:"6.67″ LCD, HD+",hz:"120 Гц",
+ chip:"MediaTek Dimensity 6300",screen:"6.67″ LCD, 1604×720",hz:"120 Гц",
  camera:"50 МП + 2 МП",video:"Full HD 30 к/с",selfie:"8 МП",
  battery:"5800 мА·ч",charge:"45 Вт",wireless:"Нет",
- os:"Android / ColorOS",memory:"8 ГБ RAM; 128/256 ГБ",ip:"IP66/IP68/IP69",weight:"≈195 г",thick:"≈7,8 мм",
+ os:"Android / ColorOS",memory:"8 ГБ RAM; 128/256 ГБ",ip:"IP66/IP68/IP69",weight:"194 г",thick:"7,8 мм",
  extra:"Ударопрочный корпус, режим работы в перчатках.",
  description:"Доступный смартфон с упором на прочность и автономность."},
 {id:12,brand:"OPPO",name:"OPPO Reno13 Pro",category:"android",segment:"mid",img:12,tag:"Портреты",price:45000,year:2024,
- chip:"MediaTek Dimensity 8350",screen:"6.83″ AMOLED, 1.5K",hz:"120 Гц",
+ chip:"MediaTek Dimensity 8350",screen:"6.83″ AMOLED, 2800×1272",hz:"120 Гц",
  camera:"50 + 50 + 8 МП, телевик 3,5x",video:"4K 60 к/с",selfie:"50 МП",
- battery:"5800 мА·ч",charge:"80 Вт",wireless:"Зависит от версии",
- os:"Android / ColorOS",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68/IP69",weight:"≈197 г",thick:"7,6 мм",
+ battery:"5800 мА·ч",charge:"80 Вт",wireless:"Нет (в глобальной версии)",
+ os:"Android / ColorOS",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68/IP69",weight:"195 г",thick:"7,6 мм",
  extra:"Съёмка под водой, ИИ-редактор фото.",
  description:"Среднебюджетный камерофон с портретными возможностями."},
 {id:13,brand:"OPPO",name:"OPPO Find X8 Pro",category:"android",segment:"flagship",img:13,tag:"Флагман",price:95000,year:2024,
- chip:"MediaTek Dimensity 9400",screen:"6.78″ LTPO AMOLED, 2K",hz:"1–120 Гц",
+ chip:"MediaTek Dimensity 9400",screen:"6.78″ LTPO AMOLED, 2780×1264",hz:"1–120 Гц",
  camera:"Четыре камеры по 50 МП, 2 перископа",video:"4K 60 к/с, Dolby Vision",selfie:"32 МП",
  battery:"5910 мА·ч",charge:"80 Вт",wireless:"50 Вт",
  os:"Android / ColorOS",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68/IP69",weight:"215 г",thick:"8,2 мм",
  extra:"Оптика Hasselblad, кнопка Quick Button.",
  description:"Премиальный смартфон с универсальной камерной системой."},
 {id:14,brand:"OnePlus",name:"OnePlus Nord CE5",category:"android",segment:"mid",img:14,tag:"Баланс",price:30000,year:2025,
- chip:"MediaTek Dimensity 8350 Apex",screen:"6.77″ AMOLED, FHD+",hz:"120 Гц",
+ chip:"MediaTek Dimensity 8350 Apex",screen:"6.77″ AMOLED, 2392×1080",hz:"120 Гц",
  camera:"50 МП + 8 МП",video:"4K 60 к/с",selfie:"16 МП",
- battery:"≈5200–7100 мА·ч (зависит от рынка)",charge:"80 Вт",wireless:"Нет",
- os:"Android / OxygenOS",memory:"8/12 ГБ RAM; 128/256 ГБ",ip:"IP65",weight:"≈199 г",thick:"≈8,2 мм",
+ battery:"5200 мА·ч (в индийской версии 7100)",charge:"80 Вт",wireless:"Нет",
+ os:"Android / OxygenOS",memory:"8/12 ГБ RAM; 128/256 ГБ",ip:"IP65",weight:"199 г",thick:"8,2 мм",
  extra:"Обходная зарядка в играх, конфигурации батареи отличаются по рынкам.",
  description:"Доступный OnePlus с быстрой зарядкой и производительным чипом."},
 {id:15,brand:"OnePlus",name:"OnePlus 13",category:"android",segment:"flagship",img:15,tag:"Флагман",price:70000,year:2024,
- chip:"Snapdragon 8 Elite",screen:"6.82″ LTPO AMOLED, QHD+",hz:"1–120 Гц",
+ chip:"Snapdragon 8 Elite",screen:"6.82″ LTPO AMOLED, 3168×1440",hz:"1–120 Гц",
  camera:"50 + 50 + 50 МП, телевик 3x",video:"8K 30 к/с, 4K 60 к/с Dolby Vision",selfie:"32 МП",
  battery:"6000 мА·ч",charge:"100 Вт",wireless:"50 Вт",
- os:"Android / OxygenOS",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68/IP69",weight:"≈213 г",thick:"8,9 мм",
+ os:"Android / OxygenOS",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68/IP69",weight:"213 г",thick:"8,5 мм",
  extra:"Оптика Hasselblad, ультразвуковой сканер отпечатков.",
  description:"Мощный флагман с универсальными камерами и быстрой зарядкой."},
 {id:16,brand:"POCO",name:"POCO M7 Pro 5G",category:"android",segment:"budget",img:16,tag:"Бюджет",price:20000,year:2024,
- chip:"MediaTek Dimensity 7025 Ultra",screen:"6.67″ AMOLED, FHD+",hz:"120 Гц",
+ chip:"MediaTek Dimensity 7025 Ultra",screen:"6.67″ AMOLED, 2400×1080",hz:"120 Гц",
  camera:"50 МП + 2 МП",video:"Full HD 30 к/с",selfie:"20 МП",
  battery:"5110 мА·ч",charge:"45 Вт",wireless:"Нет",
- os:"Android / HyperOS",memory:"6/8/12 ГБ RAM; 128/256 ГБ",ip:"IP64",weight:"≈190 г",thick:"8 мм",
+ os:"Android / HyperOS",memory:"6/8/12 ГБ RAM; 128/256 ГБ",ip:"IP64",weight:"190 г",thick:"8 мм",
  extra:"Оптическая стабилизация основной камеры, стереодинамики.",
  description:"Недорогой POCO с AMOLED-экраном и 5G."},
 {id:17,brand:"POCO",name:"POCO X7 Pro",category:"android",segment:"mid",img:17,tag:"Производительность",price:32000,year:2025,
- chip:"MediaTek Dimensity 8400-Ultra",screen:"6.67″ AMOLED, 1.5K",hz:"120 Гц",
+ chip:"MediaTek Dimensity 8400-Ultra",screen:"6.67″ AMOLED, 2712×1220",hz:"120 Гц",
  camera:"50 МП + 8 МП",video:"4K 60 к/с",selfie:"20 МП",
  battery:"6000 мА·ч",charge:"90 Вт",wireless:"Нет",
- os:"Android / HyperOS",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"≈195 г",thick:"8,3 мм",
+ os:"Android / HyperOS",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP68/IP69",weight:"195 г",thick:"8,3 мм",
  extra:"Производительный графический ускоритель, система охлаждения.",
  description:"Мощный смартфон среднего класса для игр и повседневных задач."},
 {id:18,brand:"realme",name:"realme C75",category:"android",segment:"budget",img:18,tag:"Бюджет",price:14000,year:2024,
- chip:"MediaTek Helio G92 Max",screen:"6.72″ IPS LCD, FHD+",hz:"90 Гц",
+ chip:"MediaTek Helio G92 Max",screen:"6.72″ IPS LCD, 2400×1080",hz:"90 Гц",
  camera:"50 МП основная",video:"Full HD 30 к/с",selfie:"8 МП",
  battery:"6000 мА·ч",charge:"45 Вт",wireless:"Нет",
- os:"Android / realme UI",memory:"8 ГБ RAM; 128/256 ГБ",ip:"IP69",weight:"≈196 г",thick:"8 мм",
+ os:"Android / realme UI",memory:"8 ГБ RAM; 128/256 ГБ",ip:"IP69",weight:"196 г",thick:"8 мм",
  extra:"Прочный корпус, обратная проводная зарядка.",
  description:"Практичный смартфон с большой батареей и доступной ценой."},
 {id:19,brand:"realme",name:"realme 14 Pro+",category:"android",segment:"mid",img:19,tag:"Камера",price:38000,year:2025,
- chip:"Snapdragon 7s Gen 3",screen:"6.83″ OLED, 1.5K",hz:"120 Гц",
+ chip:"Snapdragon 7s Gen 3",screen:"6.83″ OLED, 2800×1272",hz:"120 Гц",
  camera:"50 + 50 + 8 МП, перископ 3x",video:"4K 30 к/с",selfie:"32 МП",
  battery:"6000 мА·ч",charge:"80 Вт",wireless:"Нет",
- os:"Android / realme UI",memory:"8/12 ГБ RAM; 128/256/512 ГБ",ip:"IP66/IP68/IP69",weight:"≈194 г",thick:"≈8 мм",
+ os:"Android / realme UI",memory:"8/12 ГБ RAM; 128/256/512 ГБ",ip:"IP66/IP68/IP69",weight:"194 г",thick:"8 мм",
  extra:"Корпус, меняющий цвет от холода.",
  description:"Смартфон среднего класса с перископической камерой."},
 {id:20,brand:"Redmi",name:"Redmi 14C",category:"android",segment:"budget",img:20,tag:"Начальный уровень",price:10000,year:2024,
- chip:"MediaTek Helio G81 Ultra",screen:"6.88″ IPS LCD, HD+",hz:"120 Гц",
+ chip:"MediaTek Helio G81 Ultra",screen:"6.88″ IPS LCD, 1640×720",hz:"120 Гц",
  camera:"50 МП основная",video:"Full HD 30 к/с",selfie:"13 МП",
  battery:"5160 мА·ч",charge:"18 Вт",wireless:"Нет",
- os:"Android / HyperOS",memory:"4/6/8 ГБ RAM; 128/256 ГБ",ip:"Нет данных",weight:"≈204 г",thick:"8,2 мм",
+ os:"Android / HyperOS",memory:"4/6/8 ГБ RAM; 128/256 ГБ",ip:"Защита от брызг (без IP-рейтинга)",weight:"204 г",thick:"8,2 мм",
  extra:"Слот microSD, большой экран, разъём 3,5 мм.",
  description:"Простой смартфон для общения, видео и повседневных задач."},
 {id:21,brand:"Redmi",name:"Redmi Note 14 Pro 5G",category:"android",segment:"mid",img:21,tag:"Средний класс",price:28000,year:2024,
- chip:"MediaTek Dimensity 7300-Ultra",screen:"6.67″ AMOLED, 1.5K",hz:"120 Гц",
+ chip:"MediaTek Dimensity 7300-Ultra",screen:"6.67″ AMOLED, 2712×1220",hz:"120 Гц",
  camera:"200 + 8 + 2 МП",video:"4K 30 к/с",selfie:"20 МП",
  battery:"5110 мА·ч",charge:"45 Вт",wireless:"Нет",
- os:"Android / HyperOS",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"≈190 г",thick:"8,4 мм",
+ os:"Android / HyperOS",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"190 г",thick:"8,4 мм",
  extra:"OIS, стекло Gorilla Glass Victus 2, ИК-порт.",
  description:"Популярный средний класс с камерой высокого разрешения."},
 {id:22,brand:"iQOO",name:"iQOO Z10",category:"android",segment:"mid",img:22,tag:"Автономность",price:25000,year:2025,
- chip:"Snapdragon 7s Gen 3",screen:"6.77″ AMOLED, изогнутый",hz:"120 Гц",
+ chip:"Snapdragon 7s Gen 3",screen:"6.77″ AMOLED, изогнутый, 2392×1080",hz:"120 Гц",
  camera:"50 МП + 2 МП",video:"4K 30 к/с",selfie:"32 МП",
  battery:"7300 мА·ч",charge:"90 Вт",wireless:"Нет",
- os:"Android / Funtouch OS",memory:"8/12 ГБ RAM; 128/256 ГБ",ip:"IP65",weight:"≈199 г",thick:"≈7,9 мм",
+ os:"Android / Funtouch OS",memory:"8/12 ГБ RAM; 128/256 ГБ",ip:"Защита от брызг, MIL-STD-810H",weight:"199 г",thick:"7,9 мм",
  extra:"Огромная батарея в тонком корпусе, версия для индийского рынка.",
  description:"Смартфон с упором на длительную работу без подзарядки."},
 {id:23,brand:"iQOO",name:"iQOO Neo10",category:"android",segment:"flagship",img:23,tag:"Игровой",price:35000,year:2024,
- chip:"Snapdragon 8 Gen 3",screen:"6.78″ AMOLED, 1.5K",hz:"144 Гц",
+ chip:"Snapdragon 8 Gen 3",screen:"6.78″ AMOLED, 2800×1260",hz:"144 Гц",
  camera:"50 МП + 8 МП",video:"4K 60 к/с",selfie:"16 МП",
  battery:"6100 мА·ч",charge:"120 Вт",wireless:"Нет",
- os:"Android / OriginOS",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP65",weight:"≈199 г",thick:"≈8,1 мм",
+ os:"Android / OriginOS",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"Без IP-рейтинга",weight:"199 г",thick:"8 мм",
  extra:"Игровой чип Q2, ориентир на китайскую версию устройства.",
  description:"Производительный смартфон для игр с быстрой зарядкой."},
 {id:24,brand:"Xiaomi",name:"Xiaomi 15T",category:"android",segment:"mid",img:24,tag:"Универсальный",price:50000,year:2025,
- chip:"MediaTek Dimensity 8400-Ultra",screen:"6.83″ AMOLED, 1.5K",hz:"120 Гц",
+ chip:"MediaTek Dimensity 8400-Ultra",screen:"6.83″ AMOLED, 2772×1280",hz:"120 Гц",
  camera:"50 + 50 + 12 МП, телевик 2x",video:"4K 60 к/с",selfie:"32 МП",
  battery:"5500 мА·ч",charge:"67 Вт",wireless:"Нет",
- os:"Android / HyperOS",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"≈194 г",thick:"≈7,5 мм",
- extra:"Оптика Leica, спутниковая связь (зависит от рынка).",
+ os:"Android / HyperOS",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"194 г",thick:"7,5 мм",
+ extra:"Оптика Leica, телеобъектив 2x, защита IP68.",
  description:"Сбалансированный Xiaomi с большим экраном и универсальной камерой."},
 {id:25,brand:"Xiaomi",name:"Xiaomi 15 Ultra",category:"android",segment:"flagship",img:25,tag:"Leica Ultra",price:105000,year:2025,
- chip:"Snapdragon 8 Elite",screen:"6.73″ LTPO AMOLED, WQHD+",hz:"1–120 Гц",
+ chip:"Snapdragon 8 Elite",screen:"6.73″ LTPO AMOLED, 3200×1440",hz:"1–120 Гц",
  camera:"50 + 50 + 50 + 200 МП, 1″ сенсор",video:"8K 30 к/с, 4K 120 к/с",selfie:"32 МП",
  battery:"5410 мА·ч",charge:"90 Вт",wireless:"80 Вт",
- os:"Android / HyperOS",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68",weight:"≈226 г",thick:"9,35 мм",
+ os:"Android / HyperOS",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68",weight:"226 г",thick:"9,4 мм",
  extra:"Leica, перископический телеобъектив 4,3x, фото-кит.",
  description:"Флагманский камерофон с большим модулем камер Leica."},
-{id:26,brand:"Apple",name:"iPhone 18 Pro",category:"apple",segment:"flagship",img:null,tag:"Флагман 2026",price:130000,year:2026,
- chip:"Apple A20 Pro",screen:"6.3″ OLED Super Retina XDR",hz:"120 Гц ProMotion",
- camera:"48 + 48 + 48 МП",video:"4K 120 к/с, ProRes RAW",selfie:"18 МП",
- battery:"4056–4288 мА·ч (зависит от версии SIM)",charge:"USB-C, проводная до 60 Вт",wireless:"MagSafe и Qi2 до 25 Вт",
- os:"iOS 27",memory:"256 ГБ / 512 ГБ / 1 ТБ / 2 ТБ",ip:"IP68",weight:"211 г",thick:"≈8,75 мм",
+{id:26,brand:"Apple",name:"iPhone 18 Pro",category:"apple",segment:"flagship",img:null,tag:"Флагман 2026",price:145000,year:2026,
+ chip:"Apple A20 Pro",screen:"6.3″ OLED Super Retina XDR, 2622×1206",hz:"120 Гц ProMotion",
+ camera:"48 + 48 + 48 МП, телевик 4x",video:"4K 120 к/с, ProRes RAW",selfie:"18 МП",
+ battery:"4056 мА·ч (версия только с eSIM — 4288)",charge:"USB-C, 50% за 15 мин (адаптер 60 Вт)",wireless:"MagSafe и Qi2 до 25 Вт",
+ os:"iOS 27",memory:"256 ГБ / 512 ГБ / 1 ТБ / 2 ТБ",ip:"IP68",weight:"211 г",thick:"8,75 мм",
  extra:"Dynamic Island, ProMotion, Ceramic Shield 2.",
  description:"Компактный профессиональный флагман Apple 2026 года."},
-{id:27,brand:"Apple",name:"iPhone 18 Pro Max",category:"apple",segment:"flagship",img:null,tag:"Большой флагман",price:150000,year:2026,
- chip:"Apple A20 Pro",screen:"6.9″ OLED Super Retina XDR",hz:"120 Гц ProMotion",
- camera:"48 + 48 + 48 МП",video:"4K 120 к/с, ProRes RAW",selfie:"18 МП",
- battery:"5391–5567 мА·ч (зависит от версии SIM)",charge:"USB-C, проводная до 60 Вт",wireless:"MagSafe и Qi2 до 25 Вт",
- os:"iOS 27",memory:"256 ГБ / 512 ГБ / 1 ТБ / 2 ТБ",ip:"IP68",weight:"249 г",thick:"≈8,75 мм",
+{id:27,brand:"Apple",name:"iPhone 18 Pro Max",category:"apple",segment:"flagship",img:null,tag:"Большой флагман",price:145000,year:2026,
+ chip:"Apple A20 Pro",screen:"6.9″ OLED Super Retina XDR, 2868×1320",hz:"120 Гц ProMotion",
+ camera:"48 + 48 + 48 МП, телевик 4x",video:"4K 120 к/с, ProRes RAW",selfie:"18 МП",
+ battery:"5391 мА·ч (версия только с eSIM — 5567)",charge:"USB-C, 50% за 15 мин (адаптер 60 Вт)",wireless:"MagSafe и Qi2 до 25 Вт",
+ os:"iOS 27",memory:"256 ГБ / 512 ГБ / 1 ТБ / 2 ТБ",ip:"IP68",weight:"249 г",thick:"8,75 мм",
  extra:"ProMotion, Ceramic Shield 2, Apple Intelligence.",
  description:"Максимальная версия профессионального iPhone."},
-{id:28,brand:"Xiaomi",name:"Xiaomi 17 Ultra",category:"android",segment:"flagship",img:28,tag:"Leica Ultra",price:115000,year:2025,
+{id:28,brand:"Xiaomi",name:"Xiaomi 17 Ultra",category:"android",segment:"flagship",img:28,tag:"Leica Ultra",price:116000,year:2025,
  chip:"Snapdragon 8 Elite Gen 5",screen:"6.9″ HyperRGB LTPO OLED, 1200×2608",hz:"1–120 Гц",
  camera:"50 + 200 + 50 МП",video:"8K 30 к/с, 4K 120 к/с, Dolby Vision",selfie:"50 МП (автофокус)",
  battery:"6000 мА·ч",charge:"USB-C, проводная 90 Вт",wireless:"50 Вт",
@@ -205,24 +206,24 @@ const phones=[
  extra:"Leica, перископический телеобъектив.",
  description:"Флагманский камерофон Xiaomi с оптикой Leica."},
 {id:29,brand:"Vivo",name:"Vivo X300 Ultra",category:"android",segment:"flagship",img:29,tag:"ZEISS Camera",price:120000,year:2026,
- chip:"Snapdragon 8 Elite Gen 5",screen:"6.82″ AMOLED",hz:"144 Гц",
+ chip:"Snapdragon 8 Elite Gen 5",screen:"6.82″ LTPO AMOLED, 3168×1440",hz:"144 Гц",
  camera:"200 + 50 + 200 + 5 МП",video:"4K 120 к/с, Dolby Vision",selfie:"50 МП",
  battery:"6600 мА·ч",charge:"100 Вт",wireless:"40 Вт",
  os:"Android 16 / OriginOS 6",memory:"16 ГБ RAM; 512 ГБ / 1 ТБ",ip:"IP68/IP69",weight:"232 г",thick:"8,19 мм",
  extra:"Оптика ZEISS, перископический телеобъектив 200 МП.",
  description:"Флагман vivo с продвинутой системой камер ZEISS."},
-{id:30,brand:"Samsung",name:"Galaxy S26 Ultra",category:"android",segment:"flagship",img:30,tag:"Galaxy AI",price:125000,year:2026,
- chip:"Snapdragon 8 Elite Gen 5 for Galaxy",screen:"6.9″ Dynamic AMOLED 2X, QHD+",hz:"1–120 Гц",
+{id:30,brand:"Samsung",name:"Galaxy S26 Ultra",category:"android",segment:"flagship",img:30,tag:"Galaxy AI",price:101000,year:2026,
+ chip:"Snapdragon 8 Elite Gen 5 for Galaxy",screen:"6.9″ Dynamic AMOLED 2X, 3120×1440",hz:"1–120 Гц",
  camera:"200 + 50 + 10 + 50 МП",video:"8K 30 к/с, 4K 120 к/с",selfie:"12 МП",
- battery:"5000 мА·ч",charge:"60 Вт",wireless:"Есть",
- os:"Android 16 / One UI",memory:"12/16 ГБ RAM; 256/512 ГБ / 1 ТБ",ip:"IP68",weight:"≈214 г",thick:"≈7,9 мм",
+ battery:"5000 мА·ч",charge:"60 Вт",wireless:"25 Вт (Qi2.2)",
+ os:"Android 16 / One UI",memory:"12/16 ГБ RAM; 256/512 ГБ / 1 ТБ",ip:"IP68",weight:"214 г",thick:"7,9 мм",
  extra:"S Pen, Galaxy AI, 5-кратный оптический зум, Privacy Display.",
  description:"Топовый смартфон Samsung с универсальной камерой."},
 {id:31,brand:"OPPO",name:"OPPO Find X10",category:"android",segment:"flagship",img:31,tag:"Hasselblad Camera",price:90000,year:2026,
- chip:"MediaTek Dimensity 9600M",screen:"6.59″ LTPO AMOLED, 1272×2772",hz:"1–144 Гц",
- camera:"200 МП + 50 МП + 200 МП (телеобъектив)",video:"8K 30 к/с, 4K 120 к/с, Dolby Vision",selfie:"50 МП",
+ chip:"MediaTek Dimensity 9600M",screen:"6.59″ LTPO AMOLED, 2768×1272",hz:"1–144 Гц",
+ camera:"200 + 200 МП (телевик 2,8x) + 50 МП",video:"8K 30 к/с, 4K 120 к/с, Dolby Vision",selfie:"50 МП",
  battery:"8000 мА·ч",charge:"USB-C, проводная 80 Вт",wireless:"50 Вт",
- os:"Android 17 / ColorOS 17",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68 / IP69",weight:"≈210–216 г",thick:"≈8,35 мм",
+ os:"Android 17 / ColorOS 17",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68 / IP69",weight:"216 г",thick:"8,35 мм",
  extra:"Оптика Hasselblad.",
  description:"Камерофон OPPO с двумя 200-мегапиксельными камерами."},
 {id:32,brand:"OPPO",name:"OPPO Find X10 Pro Max",category:"android",segment:"flagship",img:32,tag:"Triple 200 MP",price:120000,year:2026,
@@ -246,39 +247,121 @@ const phones=[
  os:"Android 17 / OxygenOS",memory:"До 16 ГБ RAM; до 1 ТБ",ip:"IP68 / IP69",weight:"217–220 г",thick:"8,45–8,55 мм",
  extra:"Игровой дисплей, огромная батарея.",
  description:"Производительный флагман OnePlus с огромной батареей."},
-{id:35,brand:"Google",name:"Google Pixel 11 Pro",category:"android",segment:"flagship",img:35,tag:"Tensor G6",price:110000,year:2026,chip:"Google Tensor G6",screen:"6.3″ LTPO OLED Super Actua, 1280×2856",hz:"1–120 Гц",camera:"50 МП + 48 МП + 48 МП (5x)",video:"4K 60 к/с, 8K 30 к/с (Video Boost)",selfie:"42 МП",battery:"4850 мА·ч",charge:"USB-C, проводная ≈30 Вт",wireless:"Pixelsnap, Qi2.2 до 25 Вт",os:"Android 17",memory:"12 ГБ RAM + 256 ГБ; 16 ГБ RAM + 512 ГБ / 1 ТБ",ip:"IP68",weight:"204 г",thick:"8,4 мм",extra:"7 лет обновлений, Gemini Nano, зум Pro Zoom до 120x, индикатор HiLight, Titan M3.",description:"Компактный флагман Google с лучшей computational-камерой и чистым Android."},
-{id:36,brand:"Samsung",name:"Galaxy S26",category:"android",segment:"flagship",img:36,tag:"Galaxy AI",price:95000,year:2026,chip:"Exynos 2600 (в части регионов — Snapdragon 8 Elite Gen 5 for Galaxy)",screen:"6.3″ Dynamic AMOLED 2X, 1080×2340",hz:"120 Гц",camera:"50 МП + 12 МП + 10 МП (3x)",video:"8K 30 к/с, 4K 120 к/с",selfie:"12 МП",battery:"4300 мА·ч",charge:"USB-C, проводная до 25 Вт",wireless:"До 15 Вт",os:"Android 16 / One UI 8.5",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"167 г",thick:"7,2 мм",extra:"Первый 2-нм мобильный чип Exynos, испарительная камера охлаждения, Galaxy AI.",description:"Компактный флагман Samsung: лёгкий корпус и долгая поддержка обновлений."},
-{id:37,brand:"Honor",name:"Honor Magic8 Pro",category:"android",segment:"flagship",img:37,tag:"AiMAGE Camera",price:120000,year:2025,chip:"Snapdragon 8 Elite Gen 5",screen:"6.71″ LTPO OLED, 1256×2808",hz:"120 Гц",camera:"50 МП + 50 МП + 200 МП (3,7x)",video:"4K 60 к/с",selfie:"50 МП + 3D-сканер лица",battery:"7100 мА·ч",charge:"USB-C, проводная 100 Вт",wireless:"80 Вт",os:"Android 16 / MagicOS 10",memory:"12 ГБ RAM; 512 ГБ",ip:"IP68 / IP69 / IP69K",weight:"219 г",thick:"8,3 мм",extra:"Пиковая яркость до 6000 нит, ИИ-кнопка с сенсорным слоем, кремний-углеродный аккумулятор.",description:"Фотофлагман Honor с огромной батареей и перископным телеобъективом на 200 МП."},
-{id:38,brand:"Apple",name:"iPhone Air",category:"apple",segment:"flagship",img:38,tag:"Самый тонкий",price:100000,year:2025,chip:"Apple A19 Pro",screen:"6.5″ OLED Super Retina XDR, 2736×1260",hz:"120 Гц ProMotion",camera:"48 МП Fusion (одна основная камера)",video:"4K 60 к/с, Dolby Vision",selfie:"18 МП Center Stage",battery:"3149 мА·ч",charge:"USB-C, проводная до ≈30 Вт",wireless:"MagSafe / Qi2.2 до 20 Вт",os:"iOS 26",memory:"12 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68",weight:"165 г",thick:"5,64 мм",extra:"Титановая рама, только eSIM, чип N1 (Wi-Fi 7, Bluetooth 6) и модем C1X.",description:"Самый тонкий iPhone: лёгкий корпус из титана и мощный чип A19 Pro."},
+{id:35,brand:"Google",name:"Google Pixel 11 Pro",category:"android",segment:"flagship",img:35,tag:"Tensor G6",price:92000,year:2026,chip:"Google Tensor G6",screen:"6.3″ LTPO OLED Super Actua, 1280×2856",hz:"1–120 Гц",camera:"50 МП + 48 МП + 48 МП (5x)",video:"4K 60 к/с, 8K 30 к/с (Video Boost)",selfie:"42 МП",battery:"4850 мА·ч",charge:"USB-C, 55% за 30 мин (адаптер 30 Вт)",wireless:"Pixelsnap, Qi2.2 до 25 Вт",os:"Android 17",memory:"12 ГБ RAM + 256 ГБ; 16 ГБ RAM + 512 ГБ / 1 ТБ",ip:"IP68",weight:"204 г",thick:"8,4 мм",extra:"7 лет обновлений, Gemini Nano, зум Pro Zoom до 120x, индикатор HiLight, Titan M3.",description:"Компактный флагман Google с лучшей computational-камерой и чистым Android."},
+{id:36,brand:"Samsung",name:"Galaxy S26",category:"android",segment:"flagship",img:36,tag:"Galaxy AI",price:65000,year:2026,chip:"Exynos 2600 (в части регионов — Snapdragon 8 Elite Gen 5 for Galaxy)",screen:"6.3″ Dynamic AMOLED 2X, 1080×2340",hz:"120 Гц",camera:"50 МП + 12 МП + 10 МП (3x)",video:"8K 30 к/с, 4K 120 к/с",selfie:"12 МП",battery:"4300 мА·ч",charge:"USB-C, проводная до 25 Вт",wireless:"До 15 Вт",os:"Android 16 / One UI 8.5",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"167 г",thick:"7,2 мм",extra:"Первый 2-нм мобильный чип Exynos, испарительная камера охлаждения, Galaxy AI.",description:"Компактный флагман Samsung: лёгкий корпус и долгая поддержка обновлений."},
+{id:37,brand:"Honor",name:"Honor Magic8 Pro",category:"android",segment:"flagship",img:37,tag:"AiMAGE Camera",price:97000,year:2025,chip:"Snapdragon 8 Elite Gen 5",screen:"6.71″ LTPO OLED, 1256×2808",hz:"120 Гц",camera:"50 МП + 50 МП + 200 МП (3,7x)",video:"4K 60 к/с",selfie:"50 МП + 3D-сканер лица",battery:"7100 мА·ч",charge:"USB-C, проводная 100 Вт",wireless:"80 Вт",os:"Android 16 / MagicOS 10",memory:"12 ГБ RAM; 512 ГБ",ip:"IP68 / IP69 / IP69K",weight:"219 г",thick:"8,3 мм",extra:"Пиковая яркость до 6000 нит, ИИ-кнопка с сенсорным слоем, кремний-углеродный аккумулятор.",description:"Фотофлагман Honor с огромной батареей и перископным телеобъективом на 200 МП."},
+{id:38,brand:"Apple",name:"iPhone Air",category:"apple",segment:"flagship",img:38,tag:"Самый тонкий",price:100000,year:2025,chip:"Apple A19 Pro",screen:"6.5″ OLED Super Retina XDR, 2736×1260",hz:"120 Гц ProMotion",camera:"48 МП Fusion (одна основная камера)",video:"4K 60 к/с, Dolby Vision",selfie:"18 МП Center Stage",battery:"3149 мА·ч",charge:"USB-C, 50% за 30 мин (адаптер 20 Вт)",wireless:"MagSafe / Qi2.2 до 20 Вт",os:"iOS 26",memory:"12 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68",weight:"165 г",thick:"5,64 мм",extra:"Титановая рама, только eSIM, чип N1 (Wi-Fi 7, Bluetooth 6) и модем C1X.",description:"Самый тонкий iPhone: лёгкий корпус из титана и мощный чип A19 Pro."},
 {id:39,brand:"Nothing",name:"Nothing Phone (3)",category:"android",segment:"flagship",img:39,tag:"Glyph Matrix",price:70000,year:2025,chip:"Snapdragon 8s Gen 4",screen:"6.67″ LTPO AMOLED, 1260×2800",hz:"1–120 Гц",camera:"50 МП + 50 МП (3x) + 50 МП",video:"4K 60 к/с",selfie:"50 МП",battery:"5150 мА·ч",charge:"USB-C, проводная 65 Вт",wireless:"15 Вт",os:"Android 15 / Nothing OS 3.5",memory:"12/16 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"218 г",thick:"8,99 мм",extra:"Матрица Glyph Matrix на задней панели, кнопка Essential Key, прозрачный дизайн.",description:"Необычный флагман Nothing с матричным индикатором и фирменным дизайном."},
-{id:40,brand:"Sony",name:"Sony Xperia 1 VII",category:"android",segment:"flagship",img:40,tag:"Для творцов",price:105000,year:2025,chip:"Snapdragon 8 Elite",screen:"6.5″ OLED 21:9, 1080×2340",hz:"120 Гц",camera:"48 МП + 48 МП + 12 МП (3,5–7,1x)",video:"4K 120 к/с",selfie:"12 МП",battery:"5000 мА·ч",charge:"USB-C, проводная ≈30 Вт",wireless:"15 Вт",os:"Android 15",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP65 / IP68",weight:"197 г",thick:"8,2 мм",extra:"Разъём 3,5 мм, слот microSD, телеобъектив с плавным зумом, оптика ZEISS.",description:"Флагман Sony для фото и видео с разъёмом для наушников и картой памяти."},
+{id:40,brand:"Sony",name:"Sony Xperia 1 VII",category:"android",segment:"flagship",img:40,tag:"Для творцов",price:105000,year:2025,chip:"Snapdragon 8 Elite",screen:"6.5″ OLED 21:9, 1080×2340",hz:"120 Гц",camera:"48 МП + 48 МП + 12 МП (3,5–7,1x)",video:"4K 120 к/с",selfie:"12 МП",battery:"5000 мА·ч",charge:"USB-C, проводная 30 Вт",wireless:"15 Вт",os:"Android 15",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP65 / IP68",weight:"197 г",thick:"8,2 мм",extra:"Разъём 3,5 мм, слот microSD, телеобъектив с плавным зумом, оптика ZEISS.",description:"Флагман Sony для фото и видео с разъёмом для наушников и картой памяти."},
 {id:41,brand:"ASUS",name:"ROG Phone 9 Pro",category:"android",segment:"flagship",img:41,tag:"Игровой",price:100000,year:2024,chip:"Snapdragon 8 Elite",screen:"6.78″ AMOLED, 1080×2400",hz:"165 Гц",camera:"50 МП + 13 МП + 32 МП (3x)",video:"8K 24 к/с, 4K 60 к/с",selfie:"32 МП",battery:"5800 мА·ч",charge:"USB-C, проводная 65 Вт",wireless:"15 Вт",os:"Android 15 / ROG UI",memory:"16 ГБ RAM; 512 ГБ",ip:"IP68",weight:"227 г",thick:"8,9 мм",extra:"Ультразвуковые триггеры AirTrigger, кулер AeroActive Cooler X в комплекте, ROG Vision на задней панели.",description:"Топовый игровой смартфон ASUS с мощным охлаждением и экраном 165 Гц."},
 {id:42,brand:"Xiaomi",name:"Xiaomi 15",category:"android",segment:"flagship",img:42,tag:"Leica Summilux",price:58000,year:2025,chip:"Snapdragon 8 Elite",screen:"6.36″ LTPO OLED, 1200×2670",hz:"1–120 Гц",camera:"50 МП + 50 МП (2,6x) + 50 МП",video:"4K 60 к/с, Dolby Vision, 8K 24 к/с",selfie:"32 МП",battery:"5240 мА·ч",charge:"USB-C, проводная 90 Вт",wireless:"50 Вт",os:"Android 15 / HyperOS 2",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"189 г",thick:"8,08 мм",extra:"Объективы Leica Summilux, пиковая яркость до 3200 нит, компактный размер.",description:"Компактный флагман Xiaomi с камерой Leica и быстрой зарядкой."},
 {id:43,brand:"Samsung",name:"Galaxy Z Fold7",category:"android",segment:"flagship",img:43,tag:"Складной",price:190000,year:2025,chip:"Snapdragon 8 Elite for Galaxy",screen:"8.0″ LTPO Dynamic AMOLED 2X, 1968×2184 + внешний 6,5″",hz:"1–120 Гц",camera:"200 МП + 12 МП + 10 МП (3x)",video:"8K 30 к/с, 4K 60 к/с",selfie:"10 МП (внешний) + 10 МП (внутренний)",battery:"4400 мА·ч",charge:"USB-C, проводная 25 Вт",wireless:"15 Вт",os:"Android 16 / One UI 8",memory:"12/16 ГБ RAM; 256/512 ГБ / 1 ТБ",ip:"IP48",weight:"215 г",thick:"4,2 мм (раскрыт) / 8,9 мм (сложен)",extra:"Самый тонкий складной флагман Samsung, Galaxy AI, внешний экран 6,5″.",description:"Складной флагман Samsung: планшетный экран в корпусе обычного смартфона."},
 {id:44,brand:"RedMagic",name:"RedMagic 10 Pro",category:"android",segment:"flagship",img:44,tag:"Игровой",price:65000,year:2024,chip:"Snapdragon 8 Elite",screen:"6.85″ AMOLED без выреза, 1116×2480",hz:"144 Гц",camera:"50 МП + 50 МП + 2 МП",video:"4K 60 к/с",selfie:"16 МП (под экраном)",battery:"7050 мА·ч",charge:"USB-C, проводная 100 Вт",wireless:"Нет",os:"Android 15 / RedMagic OS 10",memory:"12/16/24 ГБ RAM; 256 ГБ–1 ТБ",ip:"Не заявлена",weight:"229 г",thick:"8,9 мм",extra:"Активное охлаждение с вентилятором, плечевые кнопки, подэкранная камера.",description:"Доступный игровой флагман с активным охлаждением и огромной батареей."},
-{id:45,brand:"Redmi",name:"Redmi Note 14 Pro+ 5G",category:"android",segment:"mid",img:45,tag:"200 МП",price:33000,year:2025,chip:"Snapdragon 7s Gen 3",screen:"6.67″ AMOLED, 1220×2712",hz:"120 Гц",camera:"200 МП + 50 МП (2,5x) + 8 МП",video:"4K 30 к/с",selfie:"20 МП",battery:"6200 мА·ч",charge:"USB-C, проводная 90 Вт",wireless:"Нет",os:"Android / HyperOS",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"≈210 г",thick:"≈8,7 мм",extra:"Камера 200 МП с OIS, стекло Gorilla Glass Victus 2, пиковая яркость до 3000 нит.",description:"Среднеценовой Redmi с камерой на 200 МП, телеобъективом и большой батареей."},
+{id:45,brand:"Redmi",name:"Redmi Note 14 Pro+ 5G",category:"android",segment:"mid",img:45,tag:"200 МП",price:33000,year:2025,chip:"Snapdragon 7s Gen 3",screen:"6.67″ AMOLED, 1220×2712",hz:"120 Гц",camera:"200 + 8 + 2 МП",video:"4K 30 к/с",selfie:"20 МП",battery:"5110 мА·ч",charge:"USB-C, проводная 120 Вт",wireless:"Нет",os:"Android / HyperOS",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"205 г",thick:"8,8 мм",extra:"Камера 200 МП с OIS, стекло Gorilla Glass Victus 2, пиковая яркость до 3000 нит.",description:"Среднеценовой Redmi с камерой на 200 МП и быстрой зарядкой 120 Вт."},
 {id:46,brand:"Nothing",name:"Nothing Phone (3a) Pro",category:"android",segment:"mid",img:46,tag:"Перископ 3x",price:38000,year:2025,chip:"Snapdragon 7s Gen 3",screen:"6.77″ AMOLED, 1080×2392",hz:"120 Гц",camera:"50 МП + 50 МП (3x) + 8 МП",video:"4K 30 к/с",selfie:"50 МП",battery:"5000 мА·ч",charge:"USB-C, проводная 50 Вт",wireless:"Нет",os:"Android 15 / Nothing OS 3.1",memory:"8/12 ГБ RAM; 128/256 ГБ",ip:"IP64",weight:"211 г",thick:"8,4 мм",extra:"Glyph Interface, кнопка Essential Key, перископная камера с 3x зумом.",description:"Стильный смартфон среднего класса с перископом и необычным дизайном."},
 {id:47,brand:"Xiaomi",name:"Xiaomi 17",category:"android",segment:"flagship",img:47,tag:"Leica Light Fusion 950",price:72000,year:2026,chip:"Snapdragon 8 Elite Gen 5",screen:"6.3″ AMOLED, 1220×2656",hz:"1–120 Гц",camera:"50 МП + 50 МП + 50 МП",video:"4K 120 к/с, Dolby Vision",selfie:"50 МП (автофокус)",battery:"6330 мА·ч",charge:"USB-C, проводная 100 Вт (PPS)",wireless:"50 Вт",os:"Android 16 / HyperOS 3",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"191 г",thick:"8,06 мм",extra:"Кремний-углеродный аккумулятор 6330 мА·ч в компактном корпусе, яркость до 3500 нит, камера Leica.",description:"Компактный флагман Xiaomi: мощный чип, большая батарея и камера Leica."},
 {id:48,brand:"Redmi",name:"Redmi Note 15 Pro+ 5G",category:"android",segment:"mid",img:48,tag:"200 МП",price:36000,year:2026,chip:"Snapdragon 7s Gen 4",screen:"6.83″ CrystalRes AMOLED, 1280×2772",hz:"120 Гц",camera:"200 МП + 8 МП",video:"4K 30 к/с",selfie:"32 МП",battery:"6500 мА·ч",charge:"USB-C, проводная 100 Вт",wireless:"Нет",os:"Android / HyperOS",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP66 / IP68 / IP69 / IP69K",weight:"207 г",thick:"7,91 мм",extra:"Главная камера 200 МП с OIS, пиковая яркость экрана 3200 нит, защита от погружения до 2 м.",description:"Самый защищённый Redmi: камера 200 МП, батарея 6500 мА·ч и зарядка 100 Вт."},
-{id:49,brand:"Apple",name:"iPhone 17 Pro Max",category:"apple",segment:"flagship",img:49,tag:"Pro Max",price:130000,year:2025,chip:"Apple A19 Pro",screen:"6.9″ LTPO OLED Super Retina XDR, 2868×1320",hz:"1–120 Гц ProMotion",camera:"48 МП + 48 МП + 48 МП (4x)",video:"4K 120 к/с, Dolby Vision, ProRes RAW",selfie:"18 МП Center Stage",battery:"4823–5088 мА·ч (зависит от версии SIM)",charge:"USB-C, проводная до ≈40 Вт",wireless:"MagSafe / Qi2.2 до 25 Вт",os:"iOS 26",memory:"12 ГБ RAM; 256 ГБ–2 ТБ",ip:"IP68",weight:"233 г",thick:"8,75 мм",extra:"Испарительная камера охлаждения, корпус unibody из алюминия, USB 3 до 10 Гбит/с, Camera Control.",description:"Самый большой и автономный iPhone с телеобъективом на 48 МП и чипом A19 Pro."},
-{id:50,brand:"Samsung",name:"Galaxy S25",category:"android",segment:"flagship",img:50,tag:"Galaxy AI",price:60000,year:2025,chip:"Snapdragon 8 Elite for Galaxy",screen:"6.2″ Dynamic AMOLED 2X, 1080×2340",hz:"1–120 Гц",camera:"50 МП + 12 МП + 10 МП (3x)",video:"8K 30 к/с, 4K 120 к/с",selfie:"12 МП",battery:"4000 мА·ч",charge:"USB-C, проводная 25 Вт",wireless:"15 Вт",os:"Android 16 / One UI 8",memory:"12 ГБ RAM; 128/256/512 ГБ",ip:"IP68",weight:"162 г",thick:"7,2 мм",extra:"7 лет обновлений, Galaxy AI, рамка Armor Aluminum, защитное стекло Gorilla Glass Victus 2.",description:"Компактный и лёгкий флагман Samsung на топовом Snapdragon."},
-{id:51,brand:"Samsung",name:"Galaxy S26+",category:"android",segment:"flagship",img:51,tag:"QHD+",price:110000,year:2026,chip:"Exynos 2600 (в части регионов — Snapdragon 8 Elite Gen 5 for Galaxy)",screen:"6.7″ Dynamic AMOLED 2X, 1440×3120",hz:"1–120 Гц",camera:"50 МП + 12 МП + 10 МП (3x)",video:"8K 30 к/с, 4K 120 к/с",selfie:"12 МП",battery:"4900 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"15 Вт",os:"Android 16 / One UI 8.5",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"190 г",thick:"7,3 мм",extra:"Экран QHD+, 2-нм чип Exynos 2600, 7 лет обновлений, Galaxy AI.",description:"Большой флагман Samsung с экраном QHD+ и батареей 4900 мА·ч."},
+{id:49,brand:"Apple",name:"iPhone 17 Pro Max",category:"apple",segment:"flagship",img:49,tag:"Pro Max",price:122000,year:2025,chip:"Apple A19 Pro",screen:"6.9″ LTPO OLED Super Retina XDR, 2868×1320",hz:"1–120 Гц ProMotion",camera:"48 МП + 48 МП + 48 МП (4x)",video:"4K 120 к/с, Dolby Vision, ProRes RAW",selfie:"18 МП Center Stage",battery:"4823 мА·ч (версия только с eSIM — 5088)",charge:"USB-C, 50% за 20 мин (адаптер 40 Вт)",wireless:"MagSafe / Qi2.2 до 25 Вт",os:"iOS 26",memory:"12 ГБ RAM; 256 ГБ–2 ТБ",ip:"IP68",weight:"233 г",thick:"8,75 мм",extra:"Испарительная камера охлаждения, корпус unibody из алюминия, USB 3 до 10 Гбит/с, Camera Control.",description:"Самый большой и автономный iPhone с телеобъективом на 48 МП и чипом A19 Pro."},
+{id:50,brand:"Samsung",name:"Galaxy S25",category:"android",segment:"flagship",img:50,tag:"Galaxy AI",price:64000,year:2025,chip:"Snapdragon 8 Elite for Galaxy",screen:"6.2″ Dynamic AMOLED 2X, 1080×2340",hz:"1–120 Гц",camera:"50 МП + 12 МП + 10 МП (3x)",video:"8K 30 к/с, 4K 120 к/с",selfie:"12 МП",battery:"4000 мА·ч",charge:"USB-C, проводная 25 Вт",wireless:"15 Вт",os:"Android 16 / One UI 8",memory:"12 ГБ RAM; 128/256/512 ГБ",ip:"IP68",weight:"162 г",thick:"7,2 мм",extra:"7 лет обновлений, Galaxy AI, рамка Armor Aluminum, защитное стекло Gorilla Glass Victus 2.",description:"Компактный и лёгкий флагман Samsung на топовом Snapdragon."},
+{id:51,brand:"Samsung",name:"Galaxy S26+",category:"android",segment:"flagship",img:51,tag:"QHD+",price:91000,year:2026,chip:"Exynos 2600 (в части регионов — Snapdragon 8 Elite Gen 5 for Galaxy)",screen:"6.7″ Dynamic AMOLED 2X, 1440×3120",hz:"1–120 Гц",camera:"50 МП + 12 МП + 10 МП (3x)",video:"8K 30 к/с, 4K 120 к/с",selfie:"12 МП",battery:"4900 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"15 Вт",os:"Android 16 / One UI 8.5",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"190 г",thick:"7,3 мм",extra:"Экран QHD+, 2-нм чип Exynos 2600, 7 лет обновлений, Galaxy AI.",description:"Большой флагман Samsung с экраном QHD+ и батареей 4900 мА·ч."},
 {id:52,brand:"CMF",name:"CMF Phone 2 Pro",category:"android",segment:"mid",img:52,tag:"Сменные панели",price:24000,year:2025,chip:"MediaTek Dimensity 7300 Pro",screen:"6.77″ AMOLED, 1080×2392",hz:"120 Гц",camera:"50 МП + 50 МП (2x) + 8 МП",video:"4K 30 к/с",selfie:"16 МП",battery:"5000 мА·ч",charge:"USB-C, проводная 33 Вт",wireless:"Нет",os:"Android 15 / Nothing OS 3.2",memory:"8 ГБ RAM; 128/256 ГБ",ip:"IP54",weight:"185 г",thick:"7,8 мм",extra:"Сменные задние панели, кнопка Essential Key, видимые винты (ремонтопригодность).",description:"Недорогой смартфон от Nothing с телеобъективом и оригинальным дизайном."},
-{id:53,brand:"Google",name:"Google Pixel 10 Pro",category:"android",segment:"flagship",img:53,tag:"Tensor G5",price:85000,year:2025,chip:"Google Tensor G5",screen:"6.3″ LTPO OLED Super Actua, 1280×2856",hz:"1–120 Гц",camera:"50 МП + 48 МП + 48 МП (5x)",video:"4K 60 к/с, 8K 30 к/с (Video Boost)",selfie:"42 МП",battery:"4870 мА·ч",charge:"USB-C, проводная ≈30 Вт",wireless:"Pixelsnap, Qi2 до 15 Вт",os:"Android 16",memory:"16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68",weight:"207 г",thick:"8,6 мм",extra:"7 лет обновлений, Gemini Nano, Pro Res Zoom до 100x, магниты Pixelsnap.",description:"Предыдущий флагман Google с лучшим ИИ-режимом камеры и чистым Android."},
+{id:53,brand:"Google",name:"Google Pixel 10 Pro",category:"android",segment:"flagship",img:53,tag:"Tensor G5",price:85000,year:2025,chip:"Google Tensor G5",screen:"6.3″ LTPO OLED Super Actua, 1280×2856",hz:"1–120 Гц",camera:"50 МП + 48 МП + 48 МП (5x)",video:"4K 60 к/с, 8K 30 к/с (Video Boost)",selfie:"42 МП",battery:"4870 мА·ч",charge:"USB-C, 55% за 30 мин (адаптер 30 Вт)",wireless:"Pixelsnap, Qi2 до 15 Вт",os:"Android 16",memory:"16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68",weight:"207 г",thick:"8,6 мм",extra:"7 лет обновлений, Gemini Nano, Pro Res Zoom до 100x, магниты Pixelsnap.",description:"Предыдущий флагман Google с лучшим ИИ-режимом камеры и чистым Android."},
 {id:54,brand:"Vivo",name:"Vivo X300 Pro",category:"android",segment:"flagship",img:54,tag:"ZEISS",price:105000,year:2025,chip:"MediaTek Dimensity 9500",screen:"6.78″ LTPO AMOLED, 1260×2800",hz:"1–120 Гц",camera:"50 МП + 50 МП + 200 МП (3,7x APO)",video:"4K 120 к/с, Dolby Vision, 8K 30 к/с",selfie:"50 МП",battery:"6510 мА·ч",charge:"USB-C, проводная 90 Вт",wireless:"40 Вт",os:"Android 16 / OriginOS 6",memory:"12/16 ГБ RAM; 256/512 ГБ",ip:"IP68 / IP69",weight:"226 г",thick:"7,95 мм",extra:"Оптика ZEISS, перископный телеобъектив 200 МП с APO-линзой.",description:"Камерный флагман Vivo с телеобъективом на 200 МП и батареей 6510 мА·ч."},
 {id:55,brand:"POCO",name:"POCO F7 Pro",category:"android",segment:"flagship",img:55,tag:"Цена/качество",price:42000,year:2025,chip:"Snapdragon 8 Gen 3",screen:"6.67″ LTPO AMOLED, 1440×3200",hz:"1–120 Гц",camera:"50 МП + 8 МП",video:"8K 24 к/с, 4K 60 к/с",selfie:"20 МП",battery:"6000 мА·ч",charge:"USB-C, проводная 90 Вт",wireless:"50 Вт",os:"Android 15 / HyperOS 2",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"222 г",thick:"8,12 мм",extra:"Экран 2K с яркостью до 3200 нит, Wi-Fi 7, стереодинамики.",description:"Флагманская производительность по цене среднего класса."},
 {id:56,brand:"Honor",name:"Honor 400",category:"android",segment:"mid",img:56,tag:"200 МП",price:38000,year:2025,chip:"Snapdragon 7 Gen 3",screen:"6.55″ AMOLED, 1200×2736",hz:"120 Гц",camera:"200 МП + 12 МП",video:"4K 30 к/с",selfie:"50 МП",battery:"5300 мА·ч",charge:"USB-C, проводная 66 Вт",wireless:"Нет",os:"Android 15 / MagicOS 9",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP65",weight:"184 г",thick:"7,3 мм",extra:"Камера 200 МП, пиковая яркость экрана до 5300 нит, тонкий корпус.",description:"Тонкий и лёгкий Honor с камерой на 200 МП и ярким экраном."},
 {id:57,brand:"OnePlus",name:"OnePlus Nord 5",category:"android",segment:"mid",img:57,tag:"144 Гц",price:38000,year:2025,chip:"Snapdragon 8s Gen 3",screen:"6.83″ AMOLED, 1272×2800",hz:"144 Гц",camera:"50 МП + 8 МП",video:"4K 60 к/с",selfie:"50 МП",battery:"6800 мА·ч",charge:"USB-C, проводная 80 Вт",wireless:"Нет",os:"Android 15 / OxygenOS 15",memory:"8/12/16 ГБ RAM; 256/512 ГБ",ip:"IP65",weight:"211 г",thick:"8,1 мм",extra:"Экран 144 Гц, ИИ-функции Plus Mind, мощный чип 8s Gen 3.",description:"Производительный Nord с большой батареей и экраном 144 Гц."},
 {id:58,brand:"Samsung",name:"Galaxy A36 5G",category:"android",segment:"mid",img:58,tag:"6 лет обновлений",price:27000,year:2025,chip:"Snapdragon 6 Gen 3",screen:"6.7″ Super AMOLED, 1080×2340",hz:"120 Гц",camera:"50 МП + 8 МП + 5 МП",video:"4K 30 к/с",selfie:"12 МП",battery:"5000 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Нет",os:"Android 15 / One UI 7",memory:"6/8/12 ГБ RAM; 128/256/512 ГБ",ip:"IP67",weight:"195 г",thick:"7,4 мм",extra:"6 лет обновлений, Gorilla Glass Victus+, функции Galaxy AI.",description:"Надёжный смартфон среднего класса с долгой поддержкой от Samsung."},
-{id:59,brand:"Apple",name:"iPhone 16e",category:"apple",segment:"mid",img:59,tag:"Самый доступный",price:52000,year:2025,chip:"Apple A18",screen:"6.1″ OLED Super Retina XDR, 2532×1170",hz:"60 Гц",camera:"48 МП Fusion (одна основная камера)",video:"4K 60 к/с, Dolby Vision",selfie:"12 МП TrueDepth",battery:"4005 мА·ч",charge:"USB-C, проводная до ≈20 Вт",wireless:"Qi до 7,5 Вт (без MagSafe)",os:"iOS 18",memory:"8 ГБ RAM; 128/256/512 ГБ",ip:"IP68",weight:"167 г",thick:"7,8 мм",extra:"Первый собственный модем Apple C1, Apple Intelligence, кнопка действия, Face ID.",description:"Самый доступный iPhone с чипом A18 и Apple Intelligence."},
-{id:60,brand:"Samsung",name:"Galaxy Z Flip7",category:"android",segment:"flagship",img:60,tag:"Раскладушка",price:100000,year:2025,chip:"Exynos 2500",screen:"6.9″ Dynamic AMOLED 2X, 1080×2520 + внешний 4,1″",hz:"1–120 Гц",camera:"50 МП + 12 МП",video:"4K 60 к/с",selfie:"10 МП",battery:"4300 мА·ч",charge:"USB-C, проводная 25 Вт",wireless:"15 Вт",os:"Android 16 / One UI 8",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP48",weight:"188 г",thick:"6,5 мм (раскрыт) / 13,7 мм (сложен)",extra:"Внешний экран 4,1″ на всю переднюю панель, Galaxy AI, Gemini Live.",description:"Компактная раскладушка с большим внешним экраном и камерой 50 МП."}
+{id:59,brand:"Apple",name:"iPhone 16e",category:"apple",segment:"mid",img:59,tag:"Самый доступный",price:52000,year:2025,chip:"Apple A18",screen:"6.1″ OLED Super Retina XDR, 2532×1170",hz:"60 Гц",camera:"48 МП Fusion (одна основная камера)",video:"4K 60 к/с, Dolby Vision",selfie:"12 МП TrueDepth",battery:"4005 мА·ч",charge:"USB-C, 50% за 30 мин (адаптер 20 Вт)",wireless:"Qi до 7,5 Вт (без MagSafe)",os:"iOS 18",memory:"8 ГБ RAM; 128/256/512 ГБ",ip:"IP68",weight:"167 г",thick:"7,8 мм",extra:"Первый собственный модем Apple C1, Apple Intelligence, кнопка действия, Face ID.",description:"Самый доступный iPhone с чипом A18 и Apple Intelligence."},
+{id:60,brand:"Samsung",name:"Galaxy Z Flip7",category:"android",segment:"flagship",img:60,tag:"Раскладушка",price:100000,year:2025,chip:"Exynos 2500",screen:"6.9″ Dynamic AMOLED 2X, 1080×2520 + внешний 4,1″",hz:"1–120 Гц",camera:"50 МП + 12 МП",video:"4K 60 к/с",selfie:"10 МП",battery:"4300 мА·ч",charge:"USB-C, проводная 25 Вт",wireless:"15 Вт",os:"Android 16 / One UI 8",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP48",weight:"188 г",thick:"6,5 мм (раскрыт) / 13,7 мм (сложен)",extra:"Внешний экран 4,1″ на всю переднюю панель, Galaxy AI, Gemini Live.",description:"Компактная раскладушка с большим внешним экраном и камерой 50 МП."},
+{id:61,brand:"Redmi",name:"Redmi Note 15",category:"android",segment:"budget",img:61,tag:"108 МП",price:16000,year:2026,chip:"MediaTek Helio G100 Ultra",screen:"6.77″ AMOLED, 1080×2392",hz:"120 Гц",camera:"108 МП основная",video:"Full HD 60 к/с",selfie:"20 МП",battery:"6000 мА·ч",charge:"USB-C, проводная 33 Вт",wireless:"Нет",os:"Android 15 / HyperOS 2",memory:"6/8 ГБ RAM; 128/256/512 ГБ + microSD",ip:"IP64",weight:"184 г",thick:"7,9 мм",extra:"Стереодинамики с Dolby Atmos, ИК-порт, NFC, сканер отпечатков в экране.",description:"Доступный Redmi с AMOLED-экраном 120 Гц, камерой 108 МП и батареей 6000 мА·ч."},
+{id:62,brand:"Redmi",name:"Redmi 15",category:"android",segment:"budget",img:62,tag:"7000 мА·ч",price:13000,year:2025,chip:"Snapdragon 685",screen:"6.9″ IPS LCD, 1080×2340",hz:"144 Гц",camera:"50 МП + вспомогательная",video:"Full HD 30 к/с",selfie:"8 МП",battery:"7000 мА·ч",charge:"USB-C, проводная 33 Вт",wireless:"Нет",os:"Android 15 / HyperOS 2",memory:"6/8 ГБ RAM; 128/256 ГБ + microSD",ip:"IP64",weight:"224 г",thick:"8,6 мм",extra:"Огромный экран 6,9″ 144 Гц, ИК-порт, NFC, сканер отпечатков сбоку.",description:"Недорогой смартфон-долгожитель с большим экраном и батареей 7000 мА·ч."},
+{id:63,brand:"Redmi",name:"Redmi 15C",category:"android",segment:"budget",img:63,tag:"Бюджет",price:11000,year:2025,chip:"MediaTek Helio G81 Ultra",screen:"6.9″ IPS LCD, 720×1600",hz:"120 Гц",camera:"50 МП + вспомогательная",video:"Full HD 30 к/с",selfie:"8 МП",battery:"6000 мА·ч",charge:"USB-C, проводная 33 Вт",wireless:"Нет",os:"Android 15 / HyperOS 2",memory:"4/6/8 ГБ RAM; 128/256 ГБ + microSD",ip:"IP64",weight:"205 г",thick:"8 мм",extra:"Разъём 3,5 мм, NFC, Gorilla Glass 3, слот microSD.",description:"Простой Redmi с большим экраном 120 Гц и ёмкой батареей."},
+{id:64,brand:"POCO",name:"POCO M8 5G",category:"android",segment:"budget",img:64,tag:"5G",price:19000,year:2026,chip:"Snapdragon 6 Gen 3",screen:"6.77″ AMOLED, 1080×2392",hz:"120 Гц",camera:"50 МП + вспомогательная",video:"4K 30 к/с",selfie:"20 МП",battery:"5520 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Нет",os:"Android 15 / HyperOS 2",memory:"6/8 ГБ RAM; 128/256/512 ГБ",ip:"IP66",weight:"178 г",thick:"7,4 мм",extra:"Стереодинамики с Dolby Atmos, NFC, сканер отпечатков в экране.",description:"Тонкий и лёгкий POCO с 5G, AMOLED-экраном и записью 4K."},
+{id:65,brand:"Tecno",name:"Tecno Spark Slim",category:"android",segment:"budget",img:65,tag:"Самый тонкий",price:18000,year:2025,chip:"MediaTek Helio G200",screen:"6.78″ AMOLED, 1224×2720",hz:"144 Гц",camera:"50 МП основная",video:"1440p 30 к/с",selfie:"13 МП",battery:"5160 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Нет",os:"Android 15 / HiOS 15",memory:"8 ГБ RAM; 256 ГБ",ip:"IP64",weight:"156 г",thick:"5,9 мм",extra:"Корпус 5,9 мм, Gorilla Glass 7i, стереодинамики с Dolby Atmos, NFC.",description:"Ультратонкий смартфон за разумные деньги с ярким AMOLED-экраном 144 Гц."},
+{id:66,brand:"Tecno",name:"Tecno Pova 7 5G",category:"android",segment:"budget",img:66,tag:"Игровой",price:17000,year:2025,chip:"MediaTek Dimensity 7300 Ultimate",screen:"6.78″ IPS LCD, 1080×2460",hz:"144 Гц",camera:"50 МП основная",video:"4K 30 к/с",selfie:"13 МП",battery:"6000 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Магнитная до 30 Вт",os:"Android 15 / HiOS 15",memory:"8 ГБ RAM; 128/256 ГБ + microSD",ip:"IP64",weight:"207 г",thick:"8,9 мм",extra:"Подсветка на задней панели, стереодинамики, ИК-порт, NFC.",description:"Производительный недорогой Tecno с 5G, экраном 144 Гц и беспроводной зарядкой."},
+{id:67,brand:"Infinix",name:"Infinix Note Edge",category:"android",segment:"budget",img:67,tag:"Тонкий",price:22000,year:2026,chip:"MediaTek Dimensity 7100",screen:"6.78″ AMOLED, 1208×2644",hz:"120 Гц",camera:"50 МП основная",video:"1440p 30 к/с",selfie:"13 МП",battery:"6500 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Нет",os:"Android 16 / XOS 16",memory:"8 ГБ RAM; 128/256 ГБ",ip:"IP65",weight:"190 г",thick:"7,2 мм",extra:"Стереодинамики JBL, Gorilla Glass 7i, ИК-порт, NFC, 3 обновления Android.",description:"Тонкий Infinix с изогнутым AMOLED-экраном, 5G и батареей 6500 мА·ч."},
+{id:68,brand:"Infinix",name:"Infinix Hot 60 Pro",category:"android",segment:"budget",img:68,tag:"6,6 мм",price:15000,year:2025,chip:"MediaTek Helio G200",screen:"6.78″ AMOLED, 1224×2720",hz:"144 Гц",camera:"50 МП основная",video:"1440p 30 к/с",selfie:"13 МП",battery:"5160 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Нет",os:"Android 15 / XOS 15.1",memory:"8 ГБ RAM; 128/256 ГБ + microSD",ip:"IP64",weight:"170 г",thick:"6,6 мм",extra:"Стереодинамики, разъём 3,5 мм, ИК-порт, NFC, Gorilla Glass 7i.",description:"Тонкий и лёгкий бюджетник с AMOLED-экраном 144 Гц."},
+{id:69,brand:"Honor",name:"Honor X8d",category:"android",segment:"budget",img:69,tag:"7000 мА·ч",price:19000,year:2025,chip:"Snapdragon 6s 4G Gen 2",screen:"6.77″ AMOLED, 1080×2392",hz:"120 Гц",camera:"108 МП (OIS) + 5 МП ультраширокая",video:"Full HD 30 к/с",selfie:"16 МП",battery:"7000 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Нет",os:"Android 15 / MagicOS 10",memory:"8 ГБ RAM; 128/256/512 ГБ + microSD",ip:"IP65",weight:"188 г",thick:"7,5 мм",extra:"Батарея 7000 мА·ч в корпусе 7,5 мм, стереодинамики, NFC.",description:"Тонкий Honor с огромной батареей и камерой 108 МП со стабилизацией."},
+{id:70,brand:"Samsung",name:"Galaxy A17 4G",category:"android",segment:"budget",img:70,tag:"6 лет обновлений",price:17000,year:2025,chip:"MediaTek Helio G99",screen:"6.7″ Super AMOLED, 1080×2340",hz:"90 Гц",camera:"50 МП (OIS) + 5 МП + 2 МП",video:"Full HD 30 к/с",selfie:"13 МП",battery:"5000 мА·ч",charge:"USB-C, проводная 25 Вт",wireless:"Нет",os:"Android 15 / One UI 7",memory:"4/6/8 ГБ RAM; 128/256 ГБ + microSD",ip:"IP54",weight:"190 г",thick:"7,5 мм",extra:"Gorilla Glass Victus+, 6 лет обновлений Android, NFC.",description:"Недорогой Samsung с AMOLED-экраном, стабилизацией камеры и долгой поддержкой."},
+{id:71,brand:"Samsung",name:"Galaxy A26 5G",category:"android",segment:"budget",img:71,tag:"IP67",price:18000,year:2025,chip:"Exynos 1380",screen:"6.7″ Super AMOLED, 1080×2340",hz:"120 Гц",camera:"50 МП (OIS) + 8 МП + 2 МП",video:"4K 30 к/с",selfie:"13 МП",battery:"5000 мА·ч",charge:"USB-C, проводная 25 Вт",wireless:"Нет",os:"Android 15 / One UI 7",memory:"6/8 ГБ RAM; 128/256 ГБ + microSD",ip:"IP67",weight:"200 г",thick:"7,7 мм",extra:"Стекло Gorilla Glass Victus+ с двух сторон, 6 лет обновлений, NFC.",description:"Защищённый от воды Samsung с 5G, экраном 120 Гц и записью 4K."},
+{id:72,brand:"realme",name:"realme C85 Pro",category:"android",segment:"budget",img:72,tag:"Прочный",price:22000,year:2025,chip:"Snapdragon 685",screen:"6.8″ AMOLED, 1080×2344",hz:"120 Гц",camera:"50 МП основная",video:"Full HD 30 к/с",selfie:"8 МП",battery:"7000 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Нет",os:"Android 15 / realme UI 6",memory:"6/8 ГБ RAM; 128/256 ГБ + microSD",ip:"IP68/IP69K",weight:"205 г",thick:"8,1 мм",extra:"Защита IP69K и MIL-STD-810H, яркость до 4000 нит, RGB-индикатор, NFC.",description:"Защищённый бюджетник с AMOLED-экраном и батареей 7000 мА·ч."},
+{id:73,brand:"Nothing",name:"Nothing Phone (3a) Lite",category:"android",segment:"budget",img:73,tag:"Дизайн",price:17000,year:2025,chip:"MediaTek Dimensity 7300 Pro",screen:"6.77″ AMOLED, 1080×2392",hz:"120 Гц",camera:"50 МП (OIS) + 8 МП + 2 МП",video:"4K 30 к/с",selfie:"16 МП",battery:"5000 мА·ч",charge:"USB-C, проводная 33 Вт",wireless:"Нет",os:"Android 15 / Nothing OS 3.5",memory:"8 ГБ RAM; 128/256 ГБ + microSD",ip:"IP54",weight:"199 г",thick:"8,3 мм",extra:"Прозрачный дизайн со световым индикатором Glyph, NFC, 3 обновления Android.",description:"Самый доступный Nothing с фирменным дизайном и чистой системой."},
+{id:74,brand:"OPPO",name:"OPPO A6 Pro",category:"android",segment:"budget",img:74,tag:"IP69",price:22000,year:2025,chip:"MediaTek Helio G100",screen:"6.57″ AMOLED, 1080×2372",hz:"120 Гц",camera:"50 МП + вспомогательная",video:"Full HD 60 к/с",selfie:"16 МП",battery:"7000 мА·ч",charge:"USB-C, проводная 80 Вт",wireless:"Нет",os:"Android 15 / ColorOS 15",memory:"8 ГБ RAM; 128/256 ГБ + microSD",ip:"IP68/IP69",weight:"188 г",thick:"8 мм",extra:"Компактный корпус, зарядка 80 Вт, стереодинамики, NFC.",description:"Компактный и защищённый OPPO с батареей 7000 мА·ч и быстрой зарядкой."},
+{id:75,brand:"Samsung",name:"Galaxy A07 4G",category:"android",segment:"budget",img:75,tag:"Начальный уровень",price:12000,year:2025,chip:"MediaTek Helio G99",screen:"6.7″ PLS LCD, 720×1600",hz:"90 Гц",camera:"50 МП + 2 МП",video:"Full HD 60 к/с",selfie:"8 МП",battery:"5000 мА·ч",charge:"USB-C, проводная 25 Вт",wireless:"Нет",os:"Android 15 / One UI",memory:"4/6/8 ГБ RAM; 64/128/256 ГБ + microSD",ip:"IP54",weight:"184 г",thick:"7,6 мм",extra:"6 лет обновлений Android, разъём 3,5 мм, без NFC.",description:"Самый доступный Samsung с долгой поддержкой обновлений."},
+{id:76,brand:"Honor",name:"Honor X7d",category:"android",segment:"budget",img:76,tag:"Бюджет",price:14000,year:2025,chip:"Snapdragon 685",screen:"6.77″ TFT LCD, 720×1610",hz:"120 Гц",camera:"108 МП + вспомогательная",video:"Full HD 30 к/с",selfie:"8 МП",battery:"6500 мА·ч",charge:"USB-C, проводная 35 Вт",wireless:"Нет",os:"Android 15 / MagicOS 9",memory:"6/8 ГБ RAM; 128/256/512 ГБ",ip:"IP65",weight:"208 г",thick:"8,2 мм",extra:"Камера 108 МП, защита IP65, NFC, сканер отпечатков сбоку.",description:"Недорогой Honor с камерой 108 МП и батареей 6500 мА·ч."},
+{id:77,brand:"Infinix",name:"Infinix Smart 10",category:"android",segment:"budget",img:77,tag:"Начальный уровень",price:8000,year:2025,chip:"Unisoc T7250",screen:"6.67″ IPS LCD, 720×1600",hz:"120 Гц",camera:"8 МП основная",video:"1440p 30 к/с",selfie:"8 МП",battery:"5000 мА·ч",charge:"USB-C, проводная 15 Вт",wireless:"Нет",os:"Android 15 (Go) / XOS 15.1",memory:"3/4/6/8 ГБ RAM; 64/128/256 ГБ + microSD",ip:"IP64",weight:"187 г",thick:"8,3 мм",extra:"Стереодинамики, разъём 3,5 мм, ИК-порт, FM-радио.",description:"Простой и недорогой смартфон для звонков, мессенджеров и видео."},
+{id:78,brand:"Redmi",name:"Redmi A5",category:"android",segment:"budget",img:78,tag:"Самый доступный",price:8000,year:2025,chip:"Unisoc T7250",screen:"6.88″ IPS LCD, 720×1640",hz:"120 Гц",camera:"32 МП основная",video:"Full HD 30 к/с",selfie:"8 МП",battery:"5200 мА·ч",charge:"USB-C, проводная 15 Вт",wireless:"Нет",os:"Android 15 (Go)",memory:"3/4/6 ГБ RAM; 64/128 ГБ + microSD",ip:"Защита от пыли и брызг (без IP)",weight:"193 г",thick:"8,3 мм",extra:"Большой экран 120 Гц, разъём 3,5 мм, FM-радио.",description:"Один из самых дешёвых смартфонов с большим экраном 120 Гц."},
+{id:79,brand:"POCO",name:"POCO C85",category:"android",segment:"budget",img:79,tag:"Бюджет",price:11000,year:2025,chip:"MediaTek Helio G81 Ultra",screen:"6.9″ IPS LCD, 720×1600",hz:"120 Гц",camera:"50 МП + вспомогательная",video:"Full HD 30 к/с",selfie:"8 МП",battery:"6000 мА·ч",charge:"USB-C, проводная 33 Вт",wireless:"Нет",os:"Android 15 / HyperOS 2",memory:"6/8 ГБ RAM; 128/256 ГБ + microSD",ip:"IP64",weight:"205 г",thick:"8 мм",extra:"Быстрая зарядка 33 Вт и реверсивная 10 Вт, разъём 3,5 мм, NFC.",description:"Недорогой POCO с большим экраном и батареей 6000 мА·ч."},
+{id:80,brand:"Samsung",name:"Galaxy A57",category:"android",segment:"mid",img:80,tag:"6,9 мм",price:39000,year:2026,chip:"Exynos 1680",screen:"6.7″ Super AMOLED+, 1080×2340",hz:"120 Гц",camera:"50 МП (OIS) + 12 МП + 5 МП",video:"4K 30 к/с",selfie:"12 МП",battery:"5000 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Нет",os:"Android 16 / One UI 8.5",memory:"8/12 ГБ RAM; 256 ГБ",ip:"IP68",weight:"179 г",thick:"6,9 мм",extra:"Самый тонкий Galaxy A, стереодинамики, Gorilla Glass Victus+, 6 лет обновлений.",description:"Тонкий и лёгкий Samsung среднего класса с защитой IP68 и долгой поддержкой."},
+{id:81,brand:"Samsung",name:"Galaxy A37",category:"android",segment:"mid",img:81,tag:"IP68",price:31000,year:2026,chip:"Exynos 1480",screen:"6.7″ Super AMOLED, 1080×2340",hz:"120 Гц",camera:"50 МП (OIS) + 8 МП + 5 МП",video:"4K 30 к/с",selfie:"12 МП",battery:"5000 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Нет",os:"Android 16 / One UI 8.5",memory:"6/8/12 ГБ RAM; 128/256 ГБ",ip:"IP68",weight:"196 г",thick:"7,4 мм",extra:"Стереодинамики, Gorilla Glass Victus+ с двух сторон, функции Galaxy AI.",description:"Сбалансированный Samsung с защитой IP68 и быстрой зарядкой 45 Вт."},
+{id:82,brand:"Samsung",name:"Galaxy S25 FE",category:"android",segment:"mid",img:82,tag:"Телевик 3x",price:50000,year:2025,chip:"Exynos 2400",screen:"6.7″ Dynamic AMOLED 2X, 1080×2340",hz:"120 Гц",camera:"50 МП (OIS) + 8 МП телевик 3x + 12 МП",video:"8K 30 к/с, 4K 120 к/с",selfie:"12 МП",battery:"4900 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"15 Вт, Qi2, реверсивная",os:"Android 16 / One UI 8",memory:"8 ГБ RAM; 128/256/512 ГБ",ip:"IP68",weight:"190 г",thick:"7,4 мм",extra:"7 лет обновлений, Samsung DeX, стереодинамики, Galaxy AI.",description:"Почти флагманский Samsung с телевиком 3x и беспроводной зарядкой."},
+{id:83,brand:"Redmi",name:"Redmi Note 15 Pro 5G",category:"android",segment:"mid",img:83,tag:"200 МП",price:30000,year:2026,chip:"MediaTek Dimensity 7400 Ultra",screen:"6.83″ AMOLED, 1280×2772",hz:"120 Гц",camera:"200 МП (OIS) + 8 МП ультраширокая",video:"4K 30 к/с",selfie:"20 МП",battery:"6580 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Нет",os:"Android 15 / HyperOS 2",memory:"8/12 ГБ RAM; 128/256/512 ГБ",ip:"IP68/IP69K",weight:"210 г",thick:"8 мм",extra:"Gorilla Glass Victus 2, стереодинамики с Dolby Atmos, ИК-порт, NFC.",description:"Защищённый Redmi с камерой 200 МП и большой батареей."},
+{id:84,brand:"POCO",name:"POCO X8 Pro",category:"android",segment:"mid",img:84,tag:"Производительность",price:40000,year:2026,chip:"MediaTek Dimensity 8500 Ultra",screen:"6.59″ AMOLED, 1268×2756",hz:"120 Гц",camera:"50 МП Sony IMX882 (OIS) + 8 МП",video:"4K 60 к/с",selfie:"20 МП",battery:"6500 мА·ч",charge:"USB-C, проводная 100 Вт",wireless:"Нет",os:"Android 16 / HyperOS 3",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"201 г",thick:"8,4 мм",extra:"Компактный экран 1.5K с яркостью 3500 нит, стереодинамики, ИК-порт, NFC.",description:"Мощный компактный POCO с быстрой зарядкой 100 Вт."},
+{id:85,brand:"realme",name:"realme 16 Pro+",category:"android",segment:"mid",img:85,tag:"Перископ 3,5x",price:50000,year:2026,chip:"Snapdragon 7 Gen 4",screen:"6.8″ AMOLED, 1280×2800",hz:"144 Гц",camera:"200 МП (OIS) + 50 МП перископ 3,5x + 8 МП",video:"4K 60 к/с",selfie:"50 МП",battery:"7000 мА·ч",charge:"USB-C, проводная 80 Вт",wireless:"Нет",os:"Android 16 / realme UI 7",memory:"8/12 ГБ RAM; 128/256 ГБ",ip:"IP68/IP69K",weight:"198 г",thick:"8,1 мм",extra:"Перископный телевик 3,5x, стереодинамики, ИК-порт, NFC.",description:"Камерофон среднего класса с перископом и батареей 7000 мА·ч."},
+{id:86,brand:"Honor",name:"Honor X9c",category:"android",segment:"mid",img:86,tag:"Прочный",price:27000,year:2024,chip:"Snapdragon 6 Gen 1",screen:"6.78″ AMOLED, 1224×2700",hz:"120 Гц",camera:"108 МП (OIS) + 5 МП ультраширокая",video:"4K 30 к/с",selfie:"16 МП",battery:"6600 мА·ч",charge:"USB-C, проводная 66 Вт",wireless:"Нет",os:"Android 14 / MagicOS 8",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP65M",weight:"189 г",thick:"8 мм",extra:"Ударопрочный корпус и экран, стереодинамики, ИК-порт, NFC.",description:"Прочный Honor с изогнутым экраном, батареей 6600 мА·ч и зарядкой 66 Вт."},
+{id:87,brand:"Infinix",name:"Infinix GT 30 Pro",category:"android",segment:"mid",img:87,tag:"Игровой",price:30000,year:2025,chip:"MediaTek Dimensity 8350 Ultimate",screen:"6.78″ AMOLED, 1224×2720",hz:"144 Гц",camera:"108 МП + 8 МП ультраширокая",video:"4K 60 к/с",selfie:"13 МП",battery:"5500 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"30 Вт",os:"Android 15 / XOS 15",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP64",weight:"189 г",thick:"8 мм",extra:"Сенсорные игровые триггеры, RGB-подсветка, стереодинамики JBL, ИК-порт.",description:"Недорогой игровой смартфон с триггерами и мощным чипом."},
+{id:88,brand:"Nothing",name:"Nothing Phone (3a)",category:"android",segment:"mid",img:88,tag:"Телевик 2x",price:30000,year:2025,chip:"Snapdragon 7s Gen 3",screen:"6.77″ AMOLED, 1080×2392",hz:"120 Гц",camera:"50 МП (OIS) + 50 МП телевик 2x + 8 МП",video:"4K 30 к/с",selfie:"32 МП",battery:"5000 мА·ч",charge:"USB-C, проводная 50 Вт",wireless:"Нет",os:"Android 15 / Nothing OS 3.1",memory:"8/12 ГБ RAM; 128/256 ГБ",ip:"IP64",weight:"201 г",thick:"8,4 мм",extra:"Подсветка Glyph, кнопка Essential Key, стереодинамики, NFC.",description:"Стильный Nothing с телевиком 2x и фирменной подсветкой Glyph."},
+{id:89,brand:"Vivo",name:"Vivo V60",category:"android",segment:"mid",img:89,tag:"ZEISS",price:42000,year:2025,chip:"Snapdragon 7 Gen 4",screen:"6.77″ AMOLED, 1080×2392",hz:"120 Гц",camera:"50 МП (OIS) + 50 МП перископ 3x + 8 МП",video:"4K 30 к/с",selfie:"50 МП",battery:"6500 мА·ч",charge:"USB-C, проводная 90 Вт",wireless:"Нет",os:"Android 15 / Funtouch OS 15",memory:"8/12/16 ГБ RAM; 128/256/512 ГБ",ip:"IP68/IP69",weight:"192 г",thick:"7,5 мм",extra:"Оптика ZEISS, кольцевая вспышка Aura Light, стереодинамики, ИК-порт.",description:"Тонкий портретный vivo с перископом 3x и зарядкой 90 Вт."},
+{id:90,brand:"Huawei",name:"Huawei nova 14 Pro",category:"android",segment:"mid",img:90,tag:"Селфи-камера",price:50000,year:2025,chip:"Kirin 8020",screen:"6.78″ LTPO OLED, 1224×2776",hz:"120 Гц",camera:"50 МП (f/1.4–4.0, OIS) + 12 МП телевик 3x + 8 МП",video:"4K",selfie:"50 МП + 8 МП телевик 2x",battery:"5500 мА·ч",charge:"USB-C, проводная 100 Вт",wireless:"Нет",os:"EMUI 15 (без сервисов Google)",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP65",weight:"207 г",thick:"7,8 мм",extra:"Переменная диафрагма, двойная фронтальная камера, зарядка 100 Вт, ИК-порт.",description:"Huawei для селфи и портретов с телевиком 3x и быстрой зарядкой."},
+{id:91,brand:"OPPO",name:"OPPO Reno14 F",category:"android",segment:"mid",img:91,tag:"IP69",price:33000,year:2025,chip:"Snapdragon 6 Gen 1",screen:"6.57″ AMOLED, 1080×2372",hz:"120 Гц",camera:"50 МП (OIS) + 8 МП + 2 МП",video:"4K 30 к/с",selfie:"32 МП",battery:"6000 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Нет",os:"Android 15 / ColorOS 15",memory:"8/12 ГБ RAM; 256/512 ГБ + microSD",ip:"IP68/IP69",weight:"180 г",thick:"7,7 мм",extra:"Компактный корпус, стереодинамики, вариант с eSIM, NFC.",description:"Компактный и защищённый Reno с батареей 6000 мА·ч."},
+{id:92,brand:"Google",name:"Google Pixel 10a",category:"android",segment:"mid",img:92,tag:"7 лет обновлений",price:42000,year:2026,chip:"Google Tensor G4",screen:"6.3″ pOLED, 1080×2424",hz:"60–120 Гц",camera:"48 МП + 13 МП ультраширокая",video:"4K 60 к/с",selfie:"13 МП",battery:"5100 мА·ч",charge:"USB-C, проводная 30 Вт",wireless:"10 Вт",os:"Android 16",memory:"8 ГБ RAM; 128/256 ГБ",ip:"IP68",weight:"183 г",thick:"9 мм",extra:"7 лет обновлений, Gorilla Glass 7i, яркость до 3000 нит, Gemini и Circle to Search.",description:"Самый доступный Pixel 10 с фирменной камерой Google и долгой поддержкой."},
+{id:93,brand:"Motorola",name:"Moto Edge 60 Fusion",category:"android",segment:"mid",img:93,tag:"Изогнутый экран",price:27000,year:2025,chip:"MediaTek Dimensity 7300",screen:"6.67″ pOLED, 1220×2712",hz:"120 Гц",camera:"50 МП (OIS) + 13 МП ультраширокая",video:"4K 30 к/с",selfie:"32 МП",battery:"5200 мА·ч",charge:"USB-C, проводная 68 Вт",wireless:"Нет",os:"Android 15",memory:"8/12 ГБ RAM; 128/256/512 ГБ + microSD",ip:"IP68/IP69",weight:"180 г",thick:"8 мм",extra:"Стандарт MIL-STD-810H, Gorilla Glass 7i, стереодинамики с Dolby Atmos.",description:"Лёгкий Motorola с изогнутым экраном и защитой IP69."},
+{id:94,brand:"Infinix",name:"Infinix Note 60 Pro",category:"android",segment:"mid",img:94,tag:"Беспроводная зарядка",price:42000,year:2026,chip:"Snapdragon 7s Gen 4",screen:"6.78″ AMOLED, 1208×2644",hz:"144 Гц",camera:"50 МП (OIS) + 8 МП ультраширокая",video:"4K 30 к/с",selfie:"13 МП",battery:"6500 мА·ч",charge:"USB-C, проводная 90 Вт",wireless:"30 Вт",os:"Android 16 / XOS 16",memory:"8/12 ГБ RAM; 128/256 ГБ",ip:"IP64",weight:"202 г",thick:"7,4 мм",extra:"Звук JBL, датчики пульса и SpO2, RGB-индикатор, Gorilla Glass 7i, ИК-порт.",description:"Тонкий Infinix с зарядкой 90 Вт и беспроводной зарядкой 30 Вт."},
+{id:95,brand:"Tecno",name:"Tecno Camon 50 Ultra",category:"android",segment:"mid",img:95,tag:"Телевик 3x",price:33000,year:2026,chip:"MediaTek Dimensity 7400 Ultimate",screen:"6.78″ AMOLED, 1208×2644",hz:"144 Гц",camera:"50 МП + 50 МП телевик 3x + 8 МП",video:"4K 30 к/с",selfie:"50 МП",battery:"6500 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Нет",os:"Android 16 / HiOS 16",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP68/IP69K",weight:"178 г",thick:"7,8 мм",extra:"Стереодинамики с Dolby Atmos, MIL-STD-810H, ИК-порт, NFC.",description:"Лёгкий камерофон Tecno с телевиком 3x и защитой IP69K."},
+{id:96,brand:"Samsung",name:"Galaxy Z Fold8",category:"android",segment:"flagship",img:96,tag:"Складной",price:145000,year:2026,chip:"Snapdragon 8 Elite Gen 5 for Galaxy",screen:"7.6″ Dynamic AMOLED 2X, 1848×2448 + внешний 5,45″",hz:"120 Гц",camera:"50 МП + 50 МП ультраширокая",video:"8K 30 к/с",selfie:"10 МП",battery:"4800 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"До 20 Вт, реверсивная",os:"Android 17 / One UI 9",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP48",weight:"201 г",thick:"4,5 мм (раскрыт) / 9,7 мм (сложен)",extra:"Широкий формат 4:3 во внутреннем экране, удобный внешний экран 5,45″, Galaxy AI.",description:"Широкая книжка Samsung, удобная и в сложенном, и в раскрытом виде."},
+{id:97,brand:"Samsung",name:"Galaxy Z Flip8",category:"android",segment:"flagship",img:97,tag:"Раскладушка",price:105000,year:2026,chip:"Exynos 2600",screen:"6.9″ Dynamic AMOLED 2X, 1080×2520 + внешний 4,1″",hz:"120 Гц",camera:"50 МП + 12 МП ультраширокая",video:"4K 60 к/с",selfie:"10 МП",battery:"4300 мА·ч",charge:"USB-C, проводная 25 Вт",wireless:"15 Вт",os:"Android 17 / One UI 9",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP48",weight:"180 г",thick:"6,1 мм (раскрыт) / 13,1 мм (сложен)",extra:"Самая тонкая и лёгкая раскладушка Samsung, внешний экран 4,1″, 7 лет обновлений.",description:"Лёгкая раскладушка Samsung с большим внешним экраном."},
+{id:98,brand:"OnePlus",name:"OnePlus 15",category:"android",segment:"flagship",img:98,tag:"165 Гц",price:87000,year:2025,chip:"Snapdragon 8 Elite Gen 5",screen:"6.78″ LTPO AMOLED, 1272×2772",hz:"165 Гц",camera:"50 МП + 50 МП перископ 3,5x + 50 МП",video:"8K 30 к/с, 4K 120 к/с",selfie:"32 МП",battery:"7300 мА·ч",charge:"USB-C, проводная 120 Вт",wireless:"50 Вт, реверсивная 10 Вт",os:"Android 16 / OxygenOS 16",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68/IP69K",weight:"211 г",thick:"8,1 мм",extra:"Экран 165 Гц, ультразвуковой сканер отпечатков, ИК-порт, стереодинамики.",description:"Быстрый флагман OnePlus с огромной батареей и зарядкой 120 Вт."},
+{id:99,brand:"Huawei",name:"Huawei Pura 80 Pro",category:"android",segment:"flagship",img:99,tag:"Камера 1″",price:75000,year:2025,chip:"Kirin 9020",screen:"6.8″ LTPO OLED, 1276×2848",hz:"120 Гц",camera:"50 МП 1″ (OIS) + 48 МП телевик 4x + 40 МП",video:"4K",selfie:"13 МП",battery:"5170 мА·ч",charge:"USB-C, проводная 100 Вт",wireless:"80 Вт, реверсивная",os:"EMUI 15 (без сервисов Google)",memory:"12 ГБ RAM; 256/512 ГБ, 1 ТБ",ip:"IP68/IP69",weight:"219 г",thick:"8,3 мм",extra:"Дюймовый сенсор, стекло Kunlun Glass 2, лазерный автофокус, ИК-порт.",description:"Камерофон Huawei с дюймовым сенсором и телевиком 4x."},
+{id:100,brand:"Vivo",name:"Vivo X300",category:"android",segment:"flagship",img:100,tag:"Компактный",price:75000,year:2025,chip:"MediaTek Dimensity 9500",screen:"6.31″ LTPO AMOLED, 1216×2640",hz:"120 Гц",camera:"200 МП (OIS) + 50 МП перископ 3x + 50 МП",video:"4K 120 к/с",selfie:"50 МП",battery:"6040 мА·ч",charge:"USB-C, проводная 90 Вт",wireless:"40 Вт",os:"Android 16 / OriginOS 6",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68/IP69",weight:"190 г",thick:"8 мм",extra:"Оптика ZEISS, ультразвуковой сканер отпечатков, ИК-порт, 5 обновлений Android.",description:"Компактный камерофлагман vivo с камерой 200 МП."},
+{id:101,brand:"Google",name:"Google Pixel 11",category:"android",segment:"flagship",img:101,tag:"Tensor G6",price:78000,year:2026,chip:"Google Tensor G6",screen:"6.3″ Actua OLED, 1080×2424",hz:"60–120 Гц",camera:"48 МП + 13 МП + 10,8 МП телевик 5x",video:"4K 60 к/с",selfie:"10,5 МП",battery:"4985 мА·ч",charge:"USB-C, проводная 30 Вт",wireless:"Pixelsnap Qi2.2 до 25 Вт",os:"Android 17",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"197 г",thick:"8,6 мм",extra:"7 лет обновлений, Gorilla Glass Victus 2, магнитная зарядка Pixelsnap, спутниковый SOS.",description:"Базовый Pixel 2026 года с телевиком 5x и магнитной зарядкой."},
+{id:102,brand:"Google",name:"Google Pixel 11 Pro XL",category:"android",segment:"flagship",img:102,tag:"Pro XL",price:101000,year:2026,chip:"Google Tensor G6",screen:"6.8″ LTPO Super Actua OLED, 1344×2992",hz:"1–120 Гц",camera:"50 МП + 48 МП + 48 МП телевик 5x",video:"8K 30 к/с",selfie:"42 МП",battery:"5115 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Pixelsnap Qi2.2 до 25 Вт",os:"Android 17",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68",weight:"226 г",thick:"8,5 мм",extra:"Pro Zoom до 120x, 7 лет обновлений, Video Boost, спутниковый SOS.",description:"Большой Pixel с лучшей камерой Google и экраном 6,8″."},
+{id:103,brand:"Xiaomi",name:"Xiaomi 18 Pro",category:"android",segment:"flagship",img:103,tag:"Два экрана",price:112000,year:2026,chip:"Snapdragon 8 Elite Gen 6",screen:"6.4″ LTPO OLED, 1120×2436 + задний 2,7″",hz:"1–120 Гц",camera:"200 МП (OIS) + 200 МП телевик + 50 МП",video:"8K 30 к/с",selfie:"50 МП",battery:"6000 мА·ч",charge:"USB-C, проводная 90 Вт",wireless:"50 Вт",os:"Android / HyperOS 4",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"198 г",thick:"8,5 мм",extra:"Второй экран на задней панели, оптика Leica, экран с режимом приватности.",description:"Компактный флагман Xiaomi с двумя камерами по 200 МП и задним дисплеем."},
+{id:104,brand:"Huawei",name:"Huawei Mate 80 Pro",category:"android",segment:"flagship",img:104,tag:"Kirin 9030",price:67000,year:2025,chip:"Kirin 9030",screen:"6.75″ LTPO OLED, 1280×2832",hz:"120 Гц",camera:"50 МП (f/1.4–4.0, OIS) + 48 МП перископ 4x + 40 МП",video:"4K",selfie:"13 МП + 3D ToF",battery:"5750 мА·ч",charge:"USB-C, проводная 100 Вт",wireless:"80 Вт, реверсивная 20 Вт",os:"EMUI 15 (без сервисов Google)",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68/IP69",weight:"219 г",thick:"8 мм",extra:"3D-распознавание лица, стекло Kunlun Glass 2, переменная диафрагма, ИК-порт.",description:"Флагман Huawei с перископом 4x и быстрой зарядкой 100 Вт."},
+{id:105,brand:"OPPO",name:"OPPO Find X9 Pro",category:"android",segment:"flagship",img:105,tag:"Hasselblad",price:95000,year:2025,chip:"MediaTek Dimensity 9500",screen:"6.78″ LTPO AMOLED, 1272×2772",hz:"120 Гц",camera:"50 МП + 200 МП перископ 3x + 50 МП",video:"4K 120 к/с, Dolby Vision",selfie:"50 МП",battery:"7500 мА·ч",charge:"USB-C, проводная 80 Вт",wireless:"50 Вт, реверсивная 10 Вт",os:"Android 16 / ColorOS 16",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68/IP69",weight:"224 г",thick:"8,3 мм",extra:"Цветокоррекция Hasselblad, перископ 200 МП, ультразвуковой сканер, ИК-порт.",description:"Камерофлагман OPPO с перископом 200 МП и батареей 7500 мА·ч."},
+{id:106,brand:"Apple",name:"iPhone 17e",category:"apple",segment:"mid",img:106,tag:"MagSafe",price:70000,year:2026,chip:"Apple A19",screen:"6.1″ OLED Super Retina XDR, 2532×1170",hz:"60 Гц",camera:"48 МП Fusion (одна основная камера)",video:"4K 60 к/с, Dolby Vision",selfie:"12 МП TrueDepth",battery:"4005 мА·ч",charge:"USB-C, 50% за 30 мин (адаптер 20 Вт)",wireless:"MagSafe и Qi2 до 15 Вт",os:"iOS 26",memory:"8 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"170 г",thick:"7,8 мм",extra:"Чип A19, MagSafe, кнопка действия, Face ID, Apple Intelligence.",description:"Доступный iPhone с чипом A19 и магнитной зарядкой MagSafe."},
+{id:107,brand:"iQOO",name:"iQOO 15",category:"android",segment:"flagship",img:107,tag:"Performance Beast",price:70000,year:2025,chip:"Snapdragon 8 Elite Gen 5",screen:"6.85″ LTPO AMOLED, 1440×3168",hz:"144 Гц",camera:"50 МП (OIS) + 50 МП перископ 3x + 50 МП",video:"8K 30 к/с",selfie:"32 МП",battery:"7000 мА·ч",charge:"USB-C, проводная 100 Вт",wireless:"40 Вт",os:"Android 16 / OriginOS 6",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68/IP69",weight:"215 г",thick:"8,1 мм",extra:"Экран 2K 144 Гц, обходная зарядка для игр, стереодинамики, ИК-порт.",description:"Игровой флагман iQOO с экраном 2K и батареей 7000 мА·ч."},
+{id:108,brand:"Motorola",name:"Motorola Razr 60 Ultra",category:"android",segment:"flagship",img:108,tag:"Раскладушка",price:85000,year:2025,chip:"Snapdragon 8 Elite",screen:"7.0″ LTPO AMOLED, 1224×2912 + внешний 4″",hz:"165 Гц",camera:"50 МП (OIS) + 50 МП ультраширокая",video:"8K 30 к/с",selfie:"50 МП",battery:"4700 мА·ч",charge:"USB-C, проводная 68 Вт",wireless:"30 Вт",os:"Android 15",memory:"16 ГБ RAM; 512 ГБ/1 ТБ",ip:"IP48",weight:"199 г",thick:"7,2 мм (раскрыт) / 15,7 мм (сложен)",extra:"Оба экрана 165 Гц, стереодинамики с Dolby Atmos, отделка из эко-кожи или дерева.",description:"Флагманская раскладушка Motorola с большим внешним экраном."},
+{id:109,brand:"Honor",name:"Honor Magic V5",category:"android",segment:"flagship",img:109,tag:"Складной",price:130000,year:2025,chip:"Snapdragon 8 Elite",screen:"7.95″ LTPO AMOLED, 2172×2352 + внешний 6,43″",hz:"120 Гц",camera:"50 МП (OIS) + 64 МП перископ 3x + 50 МП",video:"4K 60 к/с",selfie:"20 МП + 20 МП",battery:"5820 мА·ч",charge:"USB-C, проводная 66 Вт",wireless:"50 Вт",os:"Android 15 / MagicOS 10",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP58/IP59",weight:"217 г",thick:"4,1 мм (раскрыт) / 8,8 мм (сложен)",extra:"Одна из самых тонких книжек, поддержка стилуса, 7 обновлений Android, ИК-порт.",description:"Тонкая складная книжка Honor с перископом и большой батареей."},
+{id:110,brand:"POCO",name:"POCO F8 Ultra",category:"android",segment:"flagship",img:110,tag:"Звук Bose",price:62000,year:2025,chip:"Snapdragon 8 Elite Gen 5",screen:"6.9″ AMOLED, 1200×2608",hz:"120 Гц",camera:"50 МП (OIS) + 50 МП перископ 5x + 50 МП",video:"8K 30 к/с",selfie:"32 МП",battery:"6500 мА·ч",charge:"USB-C, проводная 100 Вт",wireless:"50 Вт",os:"Android 16 / HyperOS 3",memory:"12/16 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"218 г",thick:"7,9 мм",extra:"Стереодинамики с отдельным сабвуфером, настройка Sound by Bose, Dolby Atmos.",description:"Самый мощный POCO с перископом и беспроводной зарядкой 50 Вт."},
+{id:111,brand:"Xiaomi",name:"Xiaomi 17T Pro",category:"android",segment:"flagship",img:111,tag:"Leica",price:67000,year:2026,chip:"MediaTek Dimensity 9500",screen:"6.83″ AMOLED, 1280×2772",hz:"144 Гц",camera:"50 МП (OIS) + 50 МП перископ 5x + 12 МП",video:"8K 30 к/с",selfie:"32 МП",battery:"7000 мА·ч",charge:"USB-C, проводная 100 Вт",wireless:"50 Вт",os:"Android 16 / HyperOS 3",memory:"12 ГБ RAM; 256/512 ГБ, 1 ТБ",ip:"IP68",weight:"219 г",thick:"8,25 мм",extra:"Оптика Leica, перископ 5x, кремний-углеродная батарея 7000 мА·ч.",description:"Флагман Xiaomi по разумной цене с перископом Leica и батареей 7000 мА·ч."},
+{id:112,brand:"Google",name:"Google Pixel 10",category:"android",segment:"flagship",img:112,tag:"Tensor G5",price:60000,year:2025,chip:"Google Tensor G5",screen:"6.3″ OLED, 1080×2424",hz:"60–120 Гц",camera:"48 МП + 13 МП + 10,8 МП телевик 5x",video:"4K 60 к/с",selfie:"10,5 МП",battery:"4970 мА·ч",charge:"USB-C, проводная 30 Вт",wireless:"Qi2 до 15 Вт",os:"Android 16",memory:"12 ГБ RAM; 128/256 ГБ",ip:"IP68",weight:"204 г",thick:"8,6 мм",extra:"Первый базовый Pixel с телевиком 5x, 7 лет обновлений, магнитная зарядка Qi2.",description:"Компактный Pixel с телевиком 5x и долгой поддержкой обновлений."},
+{id:113,brand:"OnePlus",name:"OnePlus 15R",category:"android",segment:"flagship",img:113,tag:"Цена/качество",price:55000,year:2025,chip:"Snapdragon 8 Gen 5",screen:"6.83″ AMOLED, 1272×2800",hz:"165 Гц",camera:"50 МП (OIS) + 8 МП ультраширокая",video:"4K 120 к/с",selfie:"32 МП",battery:"7400 мА·ч",charge:"USB-C, проводная 80 Вт",wireless:"Нет",os:"Android 16 / OxygenOS 16",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68/IP69K",weight:"213 г",thick:"8,1 мм",extra:"Батарея 7400 мА·ч, экран 165 Гц, ультразвуковой сканер, ИК-порт.",description:"Доступный флагман OnePlus с огромной батареей и экраном 165 Гц."},
+{id:114,brand:"Samsung",name:"Galaxy S25 Edge",category:"android",segment:"flagship",img:114,tag:"Самый тонкий",price:70000,year:2025,chip:"Snapdragon 8 Elite for Galaxy",screen:"6.7″ Dynamic AMOLED 2X, 1440×3120",hz:"1–120 Гц",camera:"200 МП (OIS) + 12 МП ультраширокая",video:"8K 30 к/с",selfie:"12 МП",battery:"3900 мА·ч",charge:"USB-C, проводная 25 Вт",wireless:"15 Вт",os:"Android 15 / One UI 7",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"163 г",thick:"5,8 мм",extra:"Титановая рамка, Gorilla Glass Ceramic 2, 7 лет обновлений, Galaxy AI.",description:"Сверхтонкий флагман Samsung толщиной 5,8 мм с камерой 200 МП."},
+{id:115,brand:"Honor",name:"Honor 400 Pro",category:"android",segment:"flagship",img:115,tag:"200 МП",price:60000,year:2025,chip:"Snapdragon 8 Gen 3",screen:"6.7″ AMOLED, 1280×2800",hz:"120 Гц",camera:"200 МП (OIS) + 50 МП телевик 3x + 12 МП",video:"4K 30 к/с",selfie:"50 МП + 2 МП",battery:"5300 мА·ч",charge:"USB-C, проводная 100 Вт",wireless:"50 Вт",os:"Android 15 / MagicOS 9",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68/IP69",weight:"205 г",thick:"8,1 мм",extra:"Камера 200 МП с телевиком 3x, ИИ-функции для фото, ИК-порт, стереодинамики.",description:"Флагманский Honor с камерой 200 МП и беспроводной зарядкой 50 Вт."},
+{id:116,brand:"Apple",name:"iPhone 16 Pro",category:"apple",segment:"flagship",img:116,tag:"Титан и 5x зум",price:90000,year:2024,chip:"Apple A18 Pro",screen:"6.3″ LTPO OLED Super Retina XDR, 2622×1206",hz:"1–120 Гц ProMotion",camera:"48 + 48 + 12 МП, перископ 5x",video:"4K 120 к/с, Dolby Vision, ProRes",selfie:"12 МП",battery:"3582 мА·ч",charge:"USB-C, 50% за 30 мин (адаптер 20 Вт)",wireless:"MagSafe до 25 Вт, Qi2 15 Вт",os:"iOS",memory:"8 ГБ RAM; 128 ГБ–1 ТБ",ip:"IP68",weight:"199 г",thick:"8,25 мм",extra:"Титановая рамка, кнопка «Камера», LiDAR, Always-On дисплей.",description:"Компактный Pro-iPhone прошлого поколения с перископом 5x — заметно дешевле 17 Pro."},
+{id:117,brand:"Apple",name:"iPhone 16 Pro Max",category:"apple",segment:"flagship",img:117,tag:"Большой Pro",price:100000,year:2024,chip:"Apple A18 Pro",screen:"6.9″ LTPO OLED Super Retina XDR, 2868×1320",hz:"1–120 Гц ProMotion",camera:"48 + 48 + 12 МП, перископ 5x",video:"4K 120 к/с, Dolby Vision, ProRes",selfie:"12 МП",battery:"4685 мА·ч",charge:"USB-C, 50% за 30 мин (адаптер 20 Вт)",wireless:"MagSafe до 25 Вт, Qi2 15 Вт",os:"iOS",memory:"8 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68",weight:"227 г",thick:"8,25 мм",extra:"Титановая рамка, кнопка «Камера», LiDAR, спутниковый SOS.",description:"Самый большой iPhone 2024 года с отличной автономностью и перископом."},
+{id:118,brand:"Apple",name:"iPhone 15",category:"apple",segment:"mid",img:118,tag:"Доступный iPhone",price:60000,year:2023,chip:"Apple A16 Bionic",screen:"6.1″ OLED Super Retina XDR, 2556×1179",hz:"60 Гц",camera:"48 МП основная + 12 МП ультраширокая",video:"4K 60 к/с, Dolby Vision",selfie:"12 МП",battery:"3349 мА·ч",charge:"USB-C, 50% за 30 мин (адаптер 20 Вт)",wireless:"MagSafe и Qi2 до 15 Вт",os:"iOS",memory:"6 ГБ RAM; 128/256/512 ГБ",ip:"IP68",weight:"171 г",thick:"7,8 мм",extra:"Dynamic Island, USB-C, Face ID, спутниковый SOS.",description:"Один из самых доступных iPhone с Dynamic Island и камерой 48 МП."},
+{id:119,brand:"Samsung",name:"Galaxy S25+",category:"android",segment:"flagship",img:119,tag:"Большой S",price:72000,year:2025,chip:"Snapdragon 8 Elite for Galaxy",screen:"6.7″ Dynamic AMOLED 2X, 3120×1440",hz:"1–120 Гц",camera:"50 + 12 + 10 МП, телевик 3x",video:"8K 30 к/с, 4K 60 к/с",selfie:"12 МП",battery:"4900 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"15 Вт, реверсивная",os:"Android / One UI",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"190 г",thick:"7,3 мм",extra:"Galaxy AI, 7 лет обновлений, UWB, DeX.",description:"Флагман Samsung с QHD+ экраном и быстрой зарядкой 45 Вт без размеров Ultra."},
+{id:120,brand:"Samsung",name:"Galaxy S24 FE",category:"android",segment:"mid",img:120,tag:"Fan Edition",price:40000,year:2024,chip:"Exynos 2400e",screen:"6.7″ Dynamic AMOLED 2X, 2340×1080",hz:"120 Гц",camera:"50 + 12 + 8 МП, телевик 3x",video:"8K 30 к/с, 4K 60 к/с",selfie:"10 МП",battery:"4700 мА·ч",charge:"USB-C, проводная 25 Вт",wireless:"15 Вт, реверсивная",os:"Android / One UI",memory:"8 ГБ RAM; 128/256/512 ГБ",ip:"IP68",weight:"213 г",thick:"8 мм",extra:"Galaxy AI, 7 лет обновлений, стекло Gorilla Glass Victus+.",description:"Доступный «почти флагман» Samsung с телевиком 3x и защитой IP68."},
+{id:121,brand:"Xiaomi",name:"Xiaomi 15T Pro",category:"android",segment:"flagship",img:121,tag:"Leica 5x",price:55000,year:2025,chip:"MediaTek Dimensity 9400+",screen:"6.83″ AMOLED, 2772×1280",hz:"144 Гц",camera:"50 + 50 + 12 МП, перископ 5x",video:"8K 30 к/с, 4K 120 к/с",selfie:"32 МП",battery:"5500 мА·ч",charge:"USB-C, проводная 90 Вт",wireless:"50 Вт",os:"Android / HyperOS",memory:"12 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68",weight:"210 г",thick:"8 мм",extra:"Оптика Leica, стереодинамики Dolby Atmos, Gorilla Glass 7i.",description:"Флагманский Xiaomi с перископом 5x и беспроводной зарядкой 50 Вт по цене ниже Ultra."},
+{id:122,brand:"POCO",name:"POCO F7",category:"android",segment:"mid",img:122,tag:"Батарея 6500",price:36000,year:2025,chip:"Snapdragon 8s Gen 4",screen:"6.83″ AMOLED, 2772×1280",hz:"120 Гц",camera:"50 МП основная + 8 МП ультраширокая",video:"4K 60 к/с",selfie:"20 МП",battery:"6500 мА·ч",charge:"USB-C, проводная 90 Вт",wireless:"Нет",os:"Android / HyperOS",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"215,7 г",thick:"8,2 мм",extra:"Реверсивная проводная зарядка 22,5 Вт, ИК-порт, стереодинамики.",description:"Производительный POCO для игр с флагманским уровнем чипа и большой батареей."},
+{id:123,brand:"Redmi",name:"Redmi Note 14",category:"android",segment:"budget",img:123,tag:"108 МП",price:17000,year:2025,chip:"MediaTek Helio G99 Ultra",screen:"6.67″ AMOLED, 2400×1080",hz:"120 Гц",camera:"108 + 2 + 2 МП",video:"Full HD 60 к/с",selfie:"20 МП",battery:"5500 мА·ч",charge:"USB-C, проводная 33 Вт",wireless:"Нет",os:"Android / HyperOS",memory:"6/8 ГБ RAM; 128/256 ГБ",ip:"IP54",weight:"196,5 г",thick:"8,2 мм",extra:"Слот microSD, разъём 3,5 мм, NFC (в зависимости от рынка).",description:"Популярный недорогой Redmi с AMOLED-экраном и камерой 108 МП."},
+{id:124,brand:"Honor",name:"Honor X9d",category:"android",segment:"mid",img:124,tag:"8300 мА·ч",price:35000,year:2025,chip:"Snapdragon 6 Gen 4",screen:"6.79″ AMOLED, 2640×1200",hz:"120 Гц",camera:"108 МП основная + 5 МП ультраширокая",video:"4K 30 к/с",selfie:"16 МП",battery:"8300 мА·ч",charge:"USB-C, проводная 66 Вт",wireless:"Нет",os:"Android / MagicOS",memory:"8/12 ГБ RAM; 256/512 ГБ",ip:"IP68/IP69K",weight:"193 г",thick:"7,8 мм",extra:"Защита от падений до 2,5 м, яркость до 6000 нит, NFC.",description:"Тонкий и прочный Honor с рекордной для своего класса батареей."},
+{id:125,brand:"realme",name:"realme GT 8 Pro",category:"android",segment:"flagship",img:125,tag:"Ricoh GR",price:72000,year:2025,chip:"Snapdragon 8 Elite Gen 5",screen:"6.79″ AMOLED, 3136×1440",hz:"144 Гц",camera:"50 + 200 + 50 МП, перископ 3x",video:"8K 30 к/с, 4K 120 к/с",selfie:"32 МП",battery:"7000 мА·ч",charge:"USB-C, проводная 120 Вт",wireless:"50 Вт",os:"Android / realme UI",memory:"12/16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68/IP69",weight:"214 г",thick:"8,2 мм",extra:"Оптика Ricoh GR, ультразвуковой сканер отпечатков, яркость до 7000 нит.",description:"Флагман realme с перископом 200 МП, батареей 7000 мА·ч и официальной гарантией в России."},
+{id:126,brand:"realme",name:"realme 15 Pro",category:"android",segment:"mid",img:126,tag:"7000 мА·ч",price:33000,year:2025,chip:"Snapdragon 7 Gen 4",screen:"6.8″ OLED, 2800×1280",hz:"144 Гц",camera:"50 МП основная + 50 МП ультраширокая",video:"4K 60 к/с",selfie:"50 МП",battery:"7000 мА·ч",charge:"USB-C, проводная 80 Вт",wireless:"Нет",os:"Android / realme UI",memory:"8/12 ГБ RAM; 128/256/512 ГБ",ip:"IP68/IP69, MIL-STD-810H",weight:"187 г",thick:"7,7 мм",extra:"Яркость до 6500 нит, стереодинамики, ИК-порт.",description:"Тонкий средний класс с батареей 7000 мА·ч и защитой IP69."},
+{id:127,brand:"Tecno",name:"Tecno Pova 7 Pro",category:"android",segment:"budget",img:127,tag:"Магнитная зарядка",price:22000,year:2025,chip:"MediaTek Dimensity 7300 Ultimate",screen:"6.78″ AMOLED, 2720×1224",hz:"144 Гц",camera:"64 МП основная + 8 МП ультраширокая",video:"4K 30 к/с",selfie:"13 МП",battery:"6000 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Магнитная до 30 Вт",os:"Android / HiOS",memory:"8/12 ГБ RAM; 128/256 ГБ",ip:"IP64",weight:"195 г",thick:"8,2 мм",extra:"Световая панель Delta на корпусе, ИК-порт, NFC, разъём 3,5 мм.",description:"Недорогой Tecno с AMOLED 144 Гц и редкой для бюджетника беспроводной зарядкой."},
+{id:128,brand:"Huawei",name:"Huawei Pura 80 Ultra",category:"android",segment:"flagship",img:128,tag:"Два телевика",price:110000,year:2025,chip:"Kirin 9020",screen:"6.8″ LTPO OLED, 2848×1276",hz:"1–120 Гц",camera:"50 МП (1″) + 50 МП (3,7x) + 12,5 МП (9,4x) + 40 МП",video:"4K 60 к/с",selfie:"13 МП",battery:"5170 мА·ч",charge:"USB-C, проводная 100 Вт",wireless:"80 Вт, реверсивная 20 Вт",os:"EMUI 15 (без сервисов Google)",memory:"16 ГБ RAM; 512 ГБ / 1 ТБ",ip:"IP68/IP69",weight:"233,5 г",thick:"8,3 мм",extra:"Сенсор 1″, переключаемый телеобъектив 3,7x/9,4x, стекло Kunlun Glass 2.",description:"Камерофон Huawei с двумя телеобъективами и сенсором дюймового формата."},
+{id:129,brand:"OnePlus",name:"OnePlus 13R",category:"android",segment:"mid",img:129,tag:"Флагманский чип",price:45000,year:2025,chip:"Snapdragon 8 Gen 3",screen:"6.78″ LTPO AMOLED, 2780×1264",hz:"1–120 Гц",camera:"50 + 50 + 8 МП, телевик 2x",video:"4K 60 к/с",selfie:"16 МП",battery:"6000 мА·ч",charge:"USB-C, проводная 80 Вт",wireless:"Нет",os:"Android / OxygenOS",memory:"12/16 ГБ RAM; 256/512 ГБ",ip:"IP65",weight:"206 г",thick:"8 мм",extra:"Gorilla Glass 7i с двух сторон, ИК-порт, 4 года обновлений Android.",description:"Доступный OnePlus с флагманским чипом прошлого года и телевиком 2x."},
+{id:130,brand:"Google",name:"Google Pixel 9a",category:"android",segment:"mid",img:130,tag:"Чистый Android",price:40000,year:2025,chip:"Google Tensor G4",screen:"6.3″ pOLED, 2424×1080",hz:"120 Гц",camera:"48 МП основная + 13 МП ультраширокая",video:"4K 60 к/с",selfie:"13 МП",battery:"5100 мА·ч",charge:"USB-C, проводная 23 Вт",wireless:"7,5 Вт",os:"Android",memory:"8 ГБ RAM; 128/256 ГБ",ip:"IP68",weight:"186 г",thick:"8,9 мм",extra:"7 лет обновлений Android, eSIM, функции Gemini, стереодинамики.",description:"Компактный и недорогой Pixel с фирменной обработкой фото и долгой поддержкой."},
+{id:131,brand:"Google",name:"Google Pixel 10 Pro XL",category:"android",segment:"flagship",img:131,tag:"Tensor G5",price:85000,year:2025,chip:"Google Tensor G5",screen:"6.8″ LTPO OLED, 2992×1344",hz:"1–120 Гц",camera:"50 + 48 + 48 МП, перископ 5x",video:"8K 30 к/с (Video Boost), 4K 60 к/с",selfie:"42 МП",battery:"5200 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Pixelsnap, Qi2.2 до 25 Вт",os:"Android",memory:"16 ГБ RAM; 256 ГБ–1 ТБ",ip:"IP68",weight:"232 г",thick:"8,5 мм",extra:"Магниты Pixelsnap, спутниковый SOS, термометр, 7 лет обновлений.",description:"Большой флагман Google с перископом 5x и магнитной беспроводной зарядкой."},
+{id:132,brand:"Motorola",name:"Moto G56",category:"android",segment:"budget",img:132,tag:"IP69",price:18000,year:2025,chip:"MediaTek Dimensity 7060",screen:"6.72″ IPS LCD, 2400×1080",hz:"120 Гц",camera:"50 МП основная + 8 МП ультраширокая",video:"Full HD 60 к/с",selfie:"32 МП",battery:"5200 мА·ч",charge:"USB-C, проводная 30 Вт",wireless:"Нет",os:"Android",memory:"4/8/12 ГБ RAM; 128/256/512 ГБ",ip:"IP68/IP69, MIL-STD-810H",weight:"200 г",thick:"8,4 мм",extra:"Стереодинамики Dolby Atmos, разъём 3,5 мм, слот microSD, Gorilla Glass 7i.",description:"Защищённый бюджетный Motorola с 5G и почти чистым Android."},
+{id:133,brand:"Infinix",name:"Infinix Hot 60 Pro+",category:"android",segment:"budget",img:133,tag:"Толщина 6 мм",price:17000,year:2025,chip:"MediaTek Helio G200",screen:"6.78″ AMOLED, 2720×1224",hz:"144 Гц",camera:"50 МП основная",video:"2K 30 к/с",selfie:"13 МП",battery:"5160 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Нет",os:"Android / XOS",memory:"6/8 ГБ RAM; 128/256 ГБ",ip:"IP65",weight:"155 г",thick:"6 мм",extra:"RGB-подсветка на корпусе, стереодинамики JBL, ИК-порт, FM-радио.",description:"Один из самых тонких смартфонов на рынке по цене бюджетника."},
+{id:134,brand:"Redmi",name:"Redmi Note 17",category:"android",segment:"budget",img:134,tag:"7700 мА·ч",price:20000,year:2026,chip:"Snapdragon 6s 4G Gen 2",screen:"6.99″ AMOLED, 2396×1080",hz:"120 Гц",camera:"50 МП основная",video:"Full HD 30 к/с",selfie:"16 МП",battery:"7700 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Нет",os:"Android / HyperOS 3",memory:"4/6/8 ГБ RAM; 128/256 ГБ",ip:"IP65",weight:"224 г",thick:"8,45 мм",extra:"Слот microSD, NFC, огромный экран почти 7″. Версия 4G.",description:"Свежий бюджетный Redmi 2026 года с огромной батареей и AMOLED-экраном."},
+{id:135,brand:"Redmi",name:"Redmi 17",category:"android",segment:"budget",img:135,tag:"7500 мА·ч",price:17000,year:2026,chip:"MediaTek Helio G91 Ultra",screen:"6.9″ IPS LCD, 1600×720",hz:"120 Гц",camera:"50 МП основная",video:"Full HD 30 к/с",selfie:"8 МП",battery:"7500 мА·ч",charge:"USB-C, проводная 45 Вт",wireless:"Нет",os:"Android / HyperOS 3",memory:"4/6 ГБ RAM; 128/256 ГБ",ip:"IP64",weight:"232 г",thick:"8,8 мм",extra:"NFC, разъём 3,5 мм, слот microSD.",description:"Самый доступный Redmi 2026 года с батареей на 7500 мА·ч."},
+{id:136,brand:"POCO",name:"POCO X8",category:"android",segment:"mid",img:136,tag:"8340 мА·ч",price:29000,year:2026,chip:"Snapdragon 6s Gen 4",screen:"6.83″ AMOLED, 2772×1280",hz:"120 Гц",camera:"50 МП основная + 2 МП",video:"Full HD 30 к/с",selfie:"16 МП",battery:"8340 мА·ч",charge:"USB-C, проводная 67 Вт",wireless:"Нет",os:"Android / HyperOS 3",memory:"6/8/12 ГБ RAM; 128/256 ГБ",ip:"IP68/IP69K",weight:"223 г",thick:"8,6 мм",extra:"Кремний-углеродная батарея, реверсивная зарядка 22,5 Вт, ИК-порт, NFC, Gorilla Glass Victus 2.",description:"Недорогой POCO 2026 года с рекордной батареей и полной защитой от воды."},
+{id:137,brand:"Xiaomi",name:"Xiaomi 17T",category:"android",segment:"mid",img:137,tag:"Leica 5x",price:52000,year:2026,chip:"MediaTek Dimensity 8500-Ultra",screen:"6.59″ AMOLED, 2756×1268",hz:"120 Гц",camera:"50 + 50 + 12 МП, перископ 5x",video:"4K 60 к/с, HDR10+",selfie:"32 МП",battery:"6500 мА·ч",charge:"USB-C, проводная 67 Вт",wireless:"Нет",os:"Android / HyperOS 3",memory:"12 ГБ RAM; 256/512 ГБ",ip:"IP68",weight:"200 г",thick:"8,17 мм",extra:"Оптика Leica, поддержка двух eSIM, Wi-Fi 6E, реверсивная зарядка 22,5 Вт.",description:"Компактный Xiaomi 2026 года с перископом 5x по цене среднего класса."},
+{id:138,brand:"Samsung",name:"Galaxy A27 5G",category:"android",segment:"budget",img:138,tag:"6 лет обновлений",price:27000,year:2026,chip:"Snapdragon 6 Gen 3",screen:"6.7″ Super AMOLED, 2340×1080",hz:"120 Гц",camera:"50 + 5 + 2 МП",video:"4K 30 к/с",selfie:"12 МП",battery:"5000 мА·ч",charge:"USB-C, проводная 25 Вт",wireless:"Нет",os:"Android / One UI 8.5",memory:"6/8 ГБ RAM; 128/256 ГБ",ip:"IP64",weight:"200 г",thick:"7,8 мм",extra:"Оптическая стабилизация, Gorilla Glass Victus+, слот microSD, 6 лет обновлений.",description:"Новый недорогой Samsung 2026 года с 5G, AMOLED и долгой поддержкой."},
 ];
 
 const segmentNames={budget:"Бюджетный",mid:"Средний класс",flagship:"Флагман"};
 
 const changelog=[
- ["🐞","<b>Исправление багов.</b> Страница больше не прыгает наверх после закрытия окон, фокус возвращается на кнопку, которой окно открыли. При сравнении батарей победитель теперь определяется по ёмкости в мА·ч."],
- ["📊","<b>Исправление данных.</b> Указана ёмкость аккумулятора у iPhone 16e, 17, 17 Pro, 17 Pro Max, Air, 18 Pro и 18 Pro Max, у iPhone 18 Pro и 18 Pro Max добавлена мощность зарядки (до 60 Вт)."],
+ ["📱","<b>Новые модели.</b> В каталоге 138 смартфонов: добавлены новинки 2026 года (Redmi Note 17, Redmi 17, POCO X8, Xiaomi 17T, Galaxy A27 5G), а также iPhone 16 Pro и 16 Pro Max, iPhone 15, Galaxy S25+ и S24 FE, Pixel 9a и 10 Pro XL, realme GT 8 Pro, Huawei Pura 80 Ultra и другие."],
+ ["📊","<b>Точные характеристики.</b> Уточнены данные 38 моделей: разрешение экранов, вес, толщина, зарядка и защита. Вместо приблизительных значений — точные."],
+ ["⚙️","<b>Новые фильтры.</b> Компактные, большой экран, батарея от 6000 мА·ч, быстрая и беспроводная зарядка, IP68, складные, новинки и «официально в РФ»."],
+ ["🔗","<b>Ссылка на сравнение.</b> Сравнением и любой моделью можно поделиться: ссылка откроет то же самое у друга."],
+ ["🇷🇺","<b>Теги поддержки в РФ и СНГ.</b> На каждой карточке видно, работает ли модель в России и продаётся ли официально. Нажми «Работает в СНГ», чтобы увидеть страны и правила регистрации IMEI в каждой."],
+ ["🎯","<b>Подбор телефона и свежие цены.</b> Укажи бюджет и что важнее — BasedTech покажет лучшие модели. Цены обновлены по магазинам на декабрь 2026."]
 ];
 
 const $=id=>document.getElementById(id);
@@ -293,6 +376,62 @@ const shortChip=c=>String(c).split(" (")[0];
 const fmtPrice=n=>"≈ "+n.toLocaleString("ru-RU").replace(/,/g," ")+" ₽";
 const num=s=>{const m=String(s).replace(/\s/g,"").match(/\d+/);return m?Number(m[0]):0};
 const batteryCapacity=p=>{const values=[...String(p.battery).matchAll(/\d+/g)].map(m=>Number(m[0]));return values.length?Math.max(...values):0};
+const maxNum=s=>Math.max(0,...(String(s).replace(/(\d)\s(\d)/g,"$1$2").match(/\d+(?:[.,]\d+)?/g)||[]).map(x=>parseFloat(x.replace(",","."))));
+const screenSize=p=>parseFloat(String(p.screen).replace(",","."))||0;
+const maxHz=p=>Math.max(0,...(String(p.hz).match(/\d+/g)||[]).map(Number));
+const chargeW=p=>{const m=String(p.charge).match(/(\d+)\s*Вт/g);return m?Math.max(...m.map(x=>parseInt(x,10))):0};
+const hasWireless=p=>!/^(нет|не поддерживается)/i.test(String(p.wireless).trim());
+const isFoldable=p=>/Fold|Flip|Razr|Magic V\d|Mate X/i.test(p.name);
+
+/* ===== Работа в РФ и СНГ =====
+   OFFICIAL_RU — бренды с официальными поставками и гарантией в России (декабрь 2026).
+   chinaOnly — модели, которые продаются только в китайской версии: нет сервисов Google,
+   может не быть диапазона LTE B20. Остальные модели продаются в глобальной версии
+   и поддерживают LTE-диапазоны операторов России и СНГ (B1/B3/B7/B8/B20). */
+const OFFICIAL_RU=new Set(["Samsung","Xiaomi","Redmi","POCO","Honor","Huawei","Vivo","realme","Tecno","Infinix"]);
+const chinaOnly={23:true};
+const noGoogle=p=>p.brand==="Huawei";
+const CIS=[
+ {code:"by",flag:"🇧🇾",name:"Беларусь",note:"Обязательной регистрации IMEI нет."},
+ {code:"kz",flag:"🇰🇿",name:"Казахстан",note:"Ввезённый телефон нужно зарегистрировать по IMEI (верификация с марта 2025). Бесплатно — до 2 устройств в год из стран ЕАЭС."},
+ {code:"uz",flag:"🇺🇿",name:"Узбекистан",note:"Нужна регистрация IMEI в UzIMEI. С иностранной SIM-картой в роуминге — не нужна."},
+ {code:"kg",flag:"🇰🇬",name:"Кыргызстан",note:"Регистрация IMEI обязательна с 25 июня 2024, бесплатно — до 2 устройств в год."},
+ {code:"tj",flag:"🇹🇯",name:"Таджикистан",note:"Действует своя система регистрации IMEI (с 2023 года)."},
+ {code:"am",flag:"🇦🇲",name:"Армения",note:"Пока без регистрации IMEI; обязательную регистрацию планируют с 1 января 2027."},
+ {code:"az",flag:"🇦🇿",name:"Азербайджан",note:"Ввезённый для себя телефон регистрируют по IMEI через mygov.az."}
+];
+function regionInfo(p){
+ const cn=!!chinaOnly[p.id];
+ const ru=cn?"limited":OFFICIAL_RU.has(p.brand)?"official":"import";
+ return {cn,ru,cis:cn?"limited":"ok"};
+}
+
+/* Дополнительные фильтры каталога */
+const FEATURES={
+ compact:{label:"Компактные до 6,3″",test:p=>screenSize(p)>0&&screenSize(p)<=6.3&&!isFoldable(p)},
+ big:{label:"Экран от 6,7″",test:p=>screenSize(p)>=6.7},
+ battery:{label:"🔋 От 6000 мА·ч",test:p=>batteryCapacity(p)>=6000},
+ fast:{label:"⚡ Зарядка от 65 Вт",test:p=>chargeW(p)>=65},
+ wireless:{label:"Беспроводная зарядка",test:hasWireless},
+ hz:{label:"Экран от 120 Гц",test:p=>maxHz(p)>=120},
+ ip68:{label:"Защита IP68",test:p=>/IP68/.test(p.ip)},
+ fold:{label:"Складные",test:isFoldable},
+ fresh:{label:"Новинки 2026",test:p=>p.year>=2026},
+ ru:{label:"🇷🇺 Официально в РФ",test:p=>regionInfo(p).ru==="official"},
+ global:{label:"Глобальная версия",test:p=>!regionInfo(p).cn}
+};
+let featureFilters=new Set();
+
+/* Оценка производительности по процессору: 10 — топ текущего поколения */
+function perfScore(p){
+ const c=p.chip;
+ if(/A(19|20) Pro|8 Elite|Dimensity 9[45]\d\d|Dimensity 96\d\d|Tensor G[5-9]|Exynos 2[56]\d\d|Kirin 90[3-9]\d/i.test(c))return 10;
+ if(/A1[89]\b|A18 Pro|A19\b|A20\b|8 Gen [2-5]|Dimensity 9[0-3]\d\d|Dimensity 8[4-9]\d\d|8s Gen [34]|Exynos 2400|Tensor G4|Kirin 90[12]\d/i.test(c))return 8;
+ if(/Dimensity 8[0-3]\d\d|7\+ Gen|7s? Gen 4|Exynos 15[5-9]\d|Tensor/i.test(c))return 6.5;
+ if(/7s? Gen [1-3]|Dimensity 7[2-9]\d\d|Exynos 1[45]\d\d|Helio G99|Kirin 8/i.test(c))return 5;
+ if(/Dimensity [67]\d\d\d|Snapdragon [46]|Exynos 13|Helio G9|Kirin/i.test(c))return 3.5;
+ return {flagship:8,mid:5,budget:2.5}[p.segment]||3;
+}
 
 /* Иллюстрация телефона — для моделей без реального фото и как запасной вариант */
 function phoneArt(p){
@@ -321,7 +460,7 @@ function phoneArt(p){
 
 /* Реальные фото, которые скачаны в папку img/phones.
    Ключ — id модели, значение — имя файла (с правильным расширением). */
-const realPhotos={1:"assets/phone-1-fccf425b653f.webp",2:"assets/phone-2-091c12472711.webp",3:"assets/phone-3-4062eb09154c.webp",4:"assets/phone-4-96d72ad11622.webp",5:"assets/phone-5-9e7389b35d08.webp",6:"assets/phone-6-8438bfe7cde8.webp",7:"assets/phone-7-eb365dbbb660.webp",8:"assets/phone-8-0a8d02665182.webp",9:"assets/phone-9-56416dcbc20b.webp",10:"assets/phone-10-670606a1355f.webp",11:"assets/phone-11-1b49936230a6.webp",12:"assets/phone-12-956169b81ffa.webp",13:"assets/phone-13-0fa79332e8c3.webp",14:"assets/phone-14-480daff664e6.webp",15:"assets/phone-15-4e342e9cbed8.webp",16:"assets/phone-16-56babf6a4217.webp",17:"assets/phone-17-22cd088e7e9a.webp",18:"assets/phone-18-b6b5eb665e53.webp",19:"assets/phone-19-5c5a4f9b92df.webp",20:"assets/phone-20-2ea8ef25fbfe.webp",21:"assets/phone-21-b66266fa72d9.webp",22:"assets/phone-22-d353bd17719c.webp",23:"assets/phone-23-31b1666157a2.webp",24:"assets/phone-24-4ca1db4085e3.webp",25:"assets/phone-25-f4162947f6ac.webp",26:"assets/phone-26-64cd91e3eaa0.webp",27:"assets/phone-27-fd1f6109dbf4.webp",28:"assets/phone-28-46b22d0571ce.webp",29:"assets/phone-29-3dfc99bb556f.webp",30:"assets/phone-30-60f94663ec36.webp",31:"assets/phone-31-dc808ab96339.webp",32:"assets/phone-32-490c01cfc10f.webp",33:"assets/phone-33-d7483647a104.webp",34:"assets/phone-34-618ac4944869.webp",35:"assets/phone-35-7d37ac7affc4.webp",36:"assets/phone-36-8d20e5582d91.webp",37:"assets/phone-37-4cc22d171ff3.webp",38:"assets/phone-38-b339c4455594.webp",39:"assets/phone-39-65f5c536f7e3.webp",40:"assets/phone-40-5c4f9dfce262.webp",41:"assets/phone-41-1fc2b4b29dd9.webp",42:"assets/phone-42-61a3b90a7004.webp",43:"assets/phone-43-a5f118c287ea.webp",44:"assets/phone-44-2ba5afdedde9.webp",45:"assets/phone-45-30c0f36f3421.webp",46:"assets/phone-46-6df5206ceca1.webp",47:"assets/phone-47-bb432af928da.webp",48:"assets/phone-48-97bc169bf330.webp",49:"assets/phone-49-1fdeab4044af.webp",50:"assets/phone-50-f0edf044efa2.webp",51:"assets/phone-51-ea88ecc9c4b4.webp",52:"assets/phone-52-45c3158e4946.webp",53:"assets/phone-53-a20d03aead20.webp",54:"assets/phone-54-a86d36ee2d00.webp",55:"assets/phone-55-44204030d42e.webp",56:"assets/phone-56-c174874b7614.webp",57:"assets/phone-57-8f1619eec0ae.webp",58:"assets/phone-58-370ec42f3548.webp",59:"assets/phone-59-6c068756c194.webp",60:"assets/phone-60-f320fbe69170.webp"};
+const realPhotos={1:"assets/phone-1-fccf425b653f.webp",2:"assets/phone-2-091c12472711.webp",3:"assets/phone-3-4062eb09154c.webp",4:"assets/phone-4-96d72ad11622.webp",5:"assets/phone-5-9e7389b35d08.webp",6:"assets/phone-6-8438bfe7cde8.webp",7:"assets/phone-7-eb365dbbb660.webp",8:"assets/phone-8-0a8d02665182.webp",9:"assets/phone-9-56416dcbc20b.webp",10:"assets/phone-10-670606a1355f.webp",11:"assets/phone-11-1b49936230a6.webp",12:"assets/phone-12-956169b81ffa.webp",13:"assets/phone-13-0fa79332e8c3.webp",14:"assets/phone-14-480daff664e6.webp",15:"assets/phone-15-4e342e9cbed8.webp",16:"assets/phone-16-56babf6a4217.webp",17:"assets/phone-17-22cd088e7e9a.webp",18:"assets/phone-18-b6b5eb665e53.webp",19:"assets/phone-19-5c5a4f9b92df.webp",20:"assets/phone-20-2ea8ef25fbfe.webp",21:"assets/phone-21-b66266fa72d9.webp",22:"assets/phone-22-d353bd17719c.webp",23:"assets/phone-23-31b1666157a2.webp",24:"assets/phone-24-4ca1db4085e3.webp",25:"assets/phone-25-f4162947f6ac.webp",26:"assets/phone-26-64cd91e3eaa0.webp",27:"assets/phone-27-fd1f6109dbf4.webp",28:"assets/phone-28-46b22d0571ce.webp",29:"assets/phone-29-3dfc99bb556f.webp",30:"assets/phone-30-60f94663ec36.webp",31:"assets/phone-31-dc808ab96339.webp",32:"assets/phone-32-490c01cfc10f.webp",33:"assets/phone-33-d7483647a104.webp",34:"assets/phone-34-618ac4944869.webp",35:"assets/phone-35-7d37ac7affc4.webp",36:"assets/phone-36-8d20e5582d91.webp",37:"assets/phone-37-4cc22d171ff3.webp",38:"assets/phone-38-b339c4455594.webp",39:"assets/phone-39-65f5c536f7e3.webp",40:"assets/phone-40-5c4f9dfce262.webp",41:"assets/phone-41-1fc2b4b29dd9.webp",42:"assets/phone-42-61a3b90a7004.webp",43:"assets/phone-43-a5f118c287ea.webp",44:"assets/phone-44-2ba5afdedde9.webp",45:"assets/phone-45-30c0f36f3421.webp",46:"assets/phone-46-6df5206ceca1.webp",47:"assets/phone-47-bb432af928da.webp",48:"assets/phone-48-97bc169bf330.webp",49:"assets/phone-49-1fdeab4044af.webp",50:"assets/phone-50-f0edf044efa2.webp",51:"assets/phone-51-ea88ecc9c4b4.webp",52:"assets/phone-52-45c3158e4946.webp",53:"assets/phone-53-a20d03aead20.webp",54:"assets/phone-54-a86d36ee2d00.webp",55:"assets/phone-55-44204030d42e.webp",56:"assets/phone-56-c174874b7614.webp",57:"assets/phone-57-8f1619eec0ae.webp",58:"assets/phone-58-370ec42f3548.webp",59:"assets/phone-59-6c068756c194.webp",60:"assets/phone-60-f320fbe69170.webp",61:"assets/phone-61-8345d3d24e4d.webp",62:"assets/phone-62-45912d80f00f.webp",63:"assets/phone-63-2669fe0cbe19.webp",64:"assets/phone-64-af5647279d54.webp",65:"assets/phone-65-42a49235ad0f.webp",66:"assets/phone-66-907fcf691f91.webp",67:"assets/phone-67-761da209de4b.webp",68:"assets/phone-68-58749f3d3701.webp",69:"assets/phone-69-d4b6ec1ef3d9.webp",70:"assets/phone-70-89da09eb12c1.webp",71:"assets/phone-71-e33cb837b6a8.webp",72:"assets/phone-72-a66e999ba0aa.webp",73:"assets/phone-73-102212e07c1d.webp",74:"assets/phone-74-cbab69970b8d.webp",75:"assets/phone-75-360522a2613f.webp",76:"assets/phone-76-d4a65234614b.webp",77:"assets/phone-77-f7a95bcecc97.webp",78:"assets/phone-78-80fc2e57918d.webp",79:"assets/phone-79-7452ec635263.webp",80:"assets/phone-80-b4ef74326379.webp",81:"assets/phone-81-66ef4b8843db.webp",82:"assets/phone-82-a2cd388ead7a.webp",83:"assets/phone-83-44a0dd2df058.webp",84:"assets/phone-84-c72f227b5203.webp",85:"assets/phone-85-745f089d1c3e.webp",86:"assets/phone-86-077af9d1630c.webp",87:"assets/phone-87-7429954376cd.webp",88:"assets/phone-88-92f81a0e8a2e.webp",89:"assets/phone-89-4f7eb54d20c0.webp",90:"assets/phone-90-64c847677a9a.webp",91:"assets/phone-91-4aff97c596a3.webp",92:"assets/phone-92-9887208bec99.webp",93:"assets/phone-93-2afcaf016239.webp",94:"assets/phone-94-2fcdcdd37238.webp",95:"assets/phone-95-35396e3f2392.webp",96:"assets/phone-96-bf16730f176c.webp",97:"assets/phone-97-f8f970941c1c.webp",98:"assets/phone-98-ba72a563801d.webp",99:"assets/phone-99-17d8f8a2931d.webp",100:"assets/phone-100-35e2baeb72ec.webp",101:"assets/phone-101-c05f2f78c4cd.webp",102:"assets/phone-102-f7a47f614edb.webp",103:"assets/phone-103-69bf88ffa55c.webp",104:"assets/phone-104-983af4d5f7d8.webp",105:"assets/phone-105-8877c088b6a5.webp",106:"assets/phone-106-72d472dffef9.webp",107:"assets/phone-107-17a64b929e5b.webp",108:"assets/phone-108-63d5c5bc23e8.webp",109:"assets/phone-109-f5c380d44e49.webp",110:"assets/phone-110-008ea3b65221.webp",111:"assets/phone-111-28a0ec188f62.webp",112:"assets/phone-112-0b5d9d316390.webp",113:"assets/phone-113-bb1638eaa0df.webp",114:"assets/phone-114-7c4716fb880f.webp",115:"assets/phone-115-a6c18647e0af.webp",116:"assets/phone-116-b830d88b6645.webp",117:"assets/phone-117-6b509f40c02c.webp",118:"assets/phone-118-20faa0682b89.webp",119:"assets/phone-119-b13f8edb86a1.webp",120:"assets/phone-120-7497cea640dc.webp",121:"assets/phone-121-0dae4bf38b49.webp",122:"assets/phone-122-1df64816e8ed.webp",123:"assets/phone-123-23c9fc1eb5a4.webp",124:"assets/phone-124-9605a99c7d16.webp",125:"assets/phone-125-24694c9e35d9.webp",126:"assets/phone-126-295ff0a7cf20.webp",127:"assets/phone-127-67b93507d915.webp",128:"assets/phone-128-c65ff57e4379.webp",129:"assets/phone-129-eafa7c003e58.webp",130:"assets/phone-130-2f2f2a3203f4.webp",131:"assets/phone-131-22d2360fe2c7.webp",132:"assets/phone-132-ff855d2a1fdb.webp",133:"assets/phone-133-2ad173af161d.webp",134:"assets/phone-134-35a6723daef3.webp",135:"assets/phone-135-6b3d773ccb06.webp",136:"assets/phone-136-89a53e3e42e2.webp",137:"assets/phone-137-06532c6afb51.webp",138:"assets/phone-138-c04945a26042.webp"};
 const imgSrc=p=>realPhotos[p.id]?realPhotos[p.id]:phoneArt(p);
 function imgTag(p,cls){
  return `<img class="${cls}" src="${imgSrc(p)}" alt="${p.name}" loading="lazy" decoding="async"
@@ -376,6 +515,7 @@ function getList(){
    &&(categoryFilter==="all"||p.category===categoryFilter)
    &&(!favoritesOnly||favorites.includes(p.id))
    &&p.price>=pMin&&p.price<pMax
+   &&[...featureFilters].every(f=>FEATURES[f].test(p))
    &&tokens.every(t=>text.includes(t));
  });
  const sorters={
@@ -421,8 +561,9 @@ function render(){
      <span class="chip">🔋 ${p.battery}</span>
      <span class="chip">⚡ ${p.charge}</span>
     </div>
+    ${regionBadges(p)}
     <div class="card-bottom">
-     <div class="price"><small>Примерная цена</small>${fmtPrice(p.price)}</div>
+     <div class="price"><small>Цена, ${PRICES_DATE}</small>${fmtPrice(p.price)}</div>
      <button class="details" data-details="${p.id}">Подробнее →</button>
     </div>
    </div>
@@ -431,7 +572,12 @@ function render(){
 
  if(animateCards)grid.querySelectorAll(".card").forEach((c,i)=>{c.style.setProperty("--i",Math.min(i,14));c.classList.add("card-enter")});
  $("empty").style.display=list.length?"none":"block";
+ const noFavorites=favoritesOnly&&!favorites.length;
+ $("emptyIcon").textContent=noFavorites?"♡":"⌕";
+ $("emptyTitle").textContent=noFavorites?"В избранном пока пусто":"Ничего не найдено";
+ $("emptyText").textContent=noFavorites?"Нажми ♡ на карточке, чтобы сохранить модель.":"Попробуй изменить запрос или фильтры.";
  $("resultLine").textContent=`Показано ${list.length} из ${phones.length} моделей`;
+ $("featureCount").textContent=featureFilters.size||"";
  $("favCount").textContent=favorites.length;
  $("favButton").firstChild.textContent=favorites.length?"♥ ":"♡ ";
  updateCompareBar();
@@ -483,6 +629,7 @@ function closeModal(){
  if(!modal.classList.contains("open"))return;
  modal.classList.remove("open");
  unlockScroll();
+ setHash("");
  /* preventScroll: иначе из-за scroll-margin-top страница сдвигается при каждом закрытии окна */
  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
 }
@@ -490,6 +637,7 @@ function closeModal(){
 function openDetails(id){
  const p=phones.find(x=>x.id===id);
  if(!p)return;
+ setHash("phone="+p.id);
  const groups=[
   ["Основное",[["Год выхода",p.year],["Операционная система",p.os],["Процессор",p.chip],["Память",p.memory]]],
   ["Экран",[["Дисплей",p.screen],["Частота обновления",p.hz]]],
@@ -518,7 +666,10 @@ function openDetails(id){
    <div class="spec-group">${title}</div>
    <table class="spec-table">${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table>
   `).join("")}
-  <p class="note">${hasReal?"":"Изображение — иллюстрация. "}Характеристики могут отличаться в зависимости от региона и конфигурации. Цена ориентировочная.</p>
+  <div class="spec-group">Работа в России и СНГ</div>
+  ${regionBadges(p)}
+  ${shareBox("phone="+p.id,"Ссылка на эту модель")}
+  <p class="note">${hasReal?"":"Изображение — иллюстрация. "}Характеристики могут отличаться в зависимости от региона и конфигурации. Цена ориентировочная, по магазинам на ${PRICES_DATE}.</p>
  `);
 }
 
@@ -548,20 +699,21 @@ function toggleCompare(id,checked){
 function comparePhones(){
  if(selectedCompare.length!==2)return;
  const [a,b]=selectedCompare.map(id=>phones.find(p=>p.id===id));
+ setHash("compare="+a.id+","+b.id);
  // для этих параметров подсвечиваем лучшее значение
  const better={price:"low",battery:"high",charge:"high",hz:"high",year:"high"};
  const rows=[
   ["Цена","price"],["Год выхода","year"],["Процессор","chip"],["Дисплей","screen"],["Частота","hz"],
   ["Камеры","camera"],["Видео","video"],["Селфи-камера","selfie"],["Батарея","battery"],
   ["Зарядка","charge"],["Беспроводная","wireless"],["Защита","ip"],["Вес","weight"],
-  ["Толщина","thick"],["Система","os"],["Память","memory"]
+  ["Толщина","thick"],["Система","os"],["Память","memory"],["В России","ru"],["В СНГ","cis"]
  ];
  const cell=(p,o,key)=>{
-  const val=key==="price"?fmtPrice(p.price):p[key];
+  const val=key==="price"?fmtPrice(p.price):key==="ru"?RU_LABEL[regionInfo(p).ru]:key==="cis"?(regionInfo(p).cn?"С ограничениями (китайская версия)":"Работает во всех странах СНГ"):p[key];
   let win=false;
   if(better[key]){
    const val2num=q=>key==="hz"?Math.max(...(String(q[key]).match(/\d+/g)||[0]).map(Number))
-    :key==="battery"?batteryCapacity(q):num(q[key]);
+    :key==="battery"?batteryCapacity(q):key==="charge"?chargeW(q):num(q[key]);
    const x=val2num(p),y=val2num(o);
    if(x&&y&&x!==y)win=better[key]==="low"?x<y:x>y;
   }
@@ -579,16 +731,22 @@ function comparePhones(){
     </tbody>
    </table>
   </div>
+  ${shareBox("compare="+a.id+","+b.id,"Ссылка на это сравнение")}
   <p class="note">Зелёным отмечено лучшее значение. Сравнение характеристик не является рейтингом или рекомендацией к покупке.</p>
  `);
 }
+
+/* Номер версии в плашке и подвале берётся из APP_VERSION */
+$("versionPillNum").textContent=APP_VERSION;
+$("footerVersion").textContent=APP_VERSION;
+$("pushTitle").textContent="Вышло обновление "+APP_VERSION;
 
 function showChangelog(){
  markUpdateSeen();
  openModal(`
   <div class="eyebrow">Что нового</div>
-  <h2 id="modalTitle">BasedTech 4.1</h2>
-  <p>Исправлены баги и характеристики моделей.</p>
+  <h2 id="modalTitle">BasedTech ${APP_VERSION}</h2>
+  <p>Новые модели, точные характеристики, фильтры, ссылка на сравнение и теги поддержки в РФ и СНГ.</p>
   <ul class="changelog">${changelog.map(([i,t])=>`<li><i>${i}</i><span>${t}</span></li>`).join("")}</ul>
   <button class="primary" id="changelogOk" style="margin-top:8px">Отлично, к каталогу →</button>
  `);
@@ -616,9 +774,9 @@ function showPush(){
  // системное уведомление, если пользователь уже разрешил их для сайта
  try{
   if("Notification" in window&&Notification.permission==="granted"){
-   const n=new Notification("Вышло обновление BasedTech 4.1",{
-    body:"Исправление багов и данных.",
-    tag:"basedtech-4.1"});
+   const n=new Notification("Вышло обновление BasedTech "+APP_VERSION,{
+    body:$("pushText").textContent,
+    tag:"basedtech-"+APP_VERSION});
    n.onclick=()=>{window.focus();showChangelog();n.close()};
   }
  }catch(e){}
@@ -760,6 +918,7 @@ document.querySelectorAll("[data-category]").forEach(btn=>
 
 $("resetFilters").addEventListener("click",()=>{
  search.value="";brandSelect.value="all";priceSelect.value="all";sortSelect.value="default";
+ featureFilters.clear();document.querySelectorAll("[data-feature]").forEach(x=>x.classList.remove("active"));
  setSegment("all");setCategory("all");render();
 });
 
@@ -786,8 +945,189 @@ document.addEventListener("keydown",e=>{
 $("compareButton").addEventListener("click",comparePhones);
 $("compareClear").addEventListener("click",()=>{selectedCompare=[];render()});
 
+/* ================= 4.2: РФ/СНГ, ссылки, подбор, фильтры ================= */
+const RU_LABEL={official:"Официально продаётся",import:"Работает (параллельный импорт)",limited:"С ограничениями (китайская версия)"};
+function regionBadges(p){
+ const r=regionInfo(p);
+ const ru=r.ru==="limited"?`<button class="region-badge warn" data-region="ru" data-rid="${p.id}" title="Подробнее о работе в России">⚠ РФ: китайская версия</button>`
+  :`<button class="region-badge ok" data-region="ru" data-rid="${p.id}" title="Подробнее о работе в России">✓ Работает в РФ${r.ru==="official"?" · официально":""}</button>`;
+ const cis=r.cn?`<button class="region-badge warn" data-region="cis" data-rid="${p.id}" title="Страны СНГ">⚠ СНГ: с ограничениями</button>`
+  :`<button class="region-badge ok" data-region="cis" data-rid="${p.id}" title="В каких странах СНГ работает">✓ Работает в СНГ · ${CIS.length}</button>`;
+ return `<div class="region-row">${ru}${cis}</div>`;
+}
+function regionModal(id,kind){
+ const p=phones.find(x=>x.id===id);if(!p)return;
+ const r=regionInfo(p);
+ const caveats=[];
+ if(r.cn)caveats.push("Модель продаётся только в китайской версии: нет сервисов Google и магазина Google Play (ставятся вручную или используются RuStore/APK), русский язык может быть неполным, а LTE-диапазона B20 может не быть — на окраинах и за городом связь будет хуже.");
+ if(noGoogle(p))caveats.push("У Huawei нет сервисов Google: приложения ставятся из AppGallery, RuStore или APK.");
+ const pay=p.brand==="Apple"?"Apple Pay в России не работает: платить телефоном можно через QR-коды и стикеры банков.":"Оплата телефоном в России — через Mir Pay или SberPay, если в модели есть NFC.";
+ const backBtn=`<button class="compare-action ghost" data-back-details="${p.id}" style="margin-top:14px">← К модели</button>`;
+ if(kind==="ru"){
+  openModal(`
+   <div class="eyebrow">Работает в РФ</div>
+   <h2 id="modalTitle">${p.name} в России</h2>
+   <table class="spec-table">
+    <tr><td>Статус</td><td>${RU_LABEL[r.ru]}</td></tr>
+    <tr><td>Связь</td><td>${r.cn?"2G/3G/4G работают, но LTE B20 может отсутствовать":"Поддерживаются LTE-диапазоны российских операторов (B3, B7, B20) и 5G там, где он есть"}</td></tr>
+    <tr><td>Гарантия</td><td>${r.ru==="official"?"Официальная гарантия производителя в России":"Гарантия продавца; сервис — через независимые мастерские"}</td></tr>
+    <tr><td>Оплата</td><td>${pay}</td></tr>
+    <tr><td>Регистрация IMEI</td><td>Пока не требуется. Обязательную регистрацию обсуждают с 1 апреля 2027.</td></tr>
+   </table>
+   ${caveats.map(c=>`<p class="region-caveat">⚠ ${c}</p>`).join("")}
+   ${backBtn}`);
+  return;
+ }
+ openModal(`
+  <div class="eyebrow">Работает в СНГ</div>
+  <h2 id="modalTitle">${p.name} в странах СНГ</h2>
+  <p>${r.cn?"Китайская версия работает в сетях стран СНГ с ограничениями: нет сервисов Google, может не быть LTE B20.":"Глобальная версия поддерживает LTE-диапазоны операторов всех стран СНГ."} Ниже — что нужно знать в каждой стране.</p>
+  <ul class="cis-list">${CIS.map(c=>`
+   <li><span class="cis-flag">${c.flag}</span><div><b>${c.name}</b> <span class="cis-status ${r.cn?"warn":"ok"}">${r.cn?"с ограничениями":"работает"}</span><small>${c.note}</small></div></li>`).join("")}
+  </ul>
+  ${caveats.map(c=>`<p class="region-caveat">⚠ ${c}</p>`).join("")}
+  <p class="note">Правила регистрации IMEI — по данным на декабрь 2026, перед поездкой уточняйте у оператора.</p>
+  ${backBtn}`);
+}
+
+/* Ссылки на модель и сравнение: #phone=ID и #compare=ID,ID */
+function setHash(h){
+ const want=h?"#"+h:"";
+ if(location.hash===want)return;
+ try{history.replaceState(null,"",location.pathname+location.search+want)}catch(e){}
+}
+function shareBox(h,label){
+ const url=location.href.split("#")[0]+"#"+h;
+ return `<div class="share-box"><span>${label}</span><div class="share-row">
+  <input readonly value="${url}" aria-label="${label}" onclick="this.select()">
+  <button class="compare-action" data-copy="${url}">Скопировать</button></div></div>`;
+}
+async function copyLink(url,btn){
+ let ok=false;
+ try{await navigator.clipboard.writeText(url);ok=true}catch(e){
+  const inp=btn.parentElement.querySelector("input");
+  if(inp){inp.select();try{ok=document.execCommand("copy")}catch(_){}}
+ }
+ toast(ok?"Ссылка скопирована":"Выдели ссылку и скопируй вручную");
+ if(ok){btn.textContent="✓ Готово";setTimeout(()=>btn.textContent="Скопировать",1600)}
+}
+function openFromHash(){
+ const h=decodeURIComponent(location.hash.slice(1));
+ let m;
+ if((m=h.match(/^compare=(\d+),(\d+)$/))){
+  const ids=[+m[1],+m[2]].filter(id=>phones.some(p=>p.id===id));
+  if(ids.length===2&&ids[0]!==ids[1]){selectedCompare=ids;render();comparePhones()}
+ }else if((m=h.match(/^phone=(\d+)$/)))openDetails(+m[1]);
+ else if(h==="pick")openPicker();
+}
+
+/* Дополнительные фильтры */
+(function(){
+ const box=$("featureFilters");
+ box.innerHTML=Object.entries(FEATURES).map(([k,f])=>`<button class="filter" data-feature="${k}" aria-pressed="false">${f.label}</button>`).join("");
+ box.addEventListener("click",e=>{
+  const b=e.target.closest("[data-feature]");if(!b)return;
+  const k=b.dataset.feature;
+  featureFilters.has(k)?featureFilters.delete(k):featureFilters.add(k);
+  b.classList.toggle("active",featureFilters.has(k));
+  b.setAttribute("aria-pressed",featureFilters.has(k));
+  render();
+ });
+})();
+
+/* Подбор телефона */
+const PRIORITIES={
+ camera:{label:"📷 Камера",score:p=>Math.min(10,{flagship:6.5,mid:4.5,budget:2.5}[p.segment]+(/телевик|перископ|телеобъектив|\d[,.]?\d?x\b|\dx /i.test(p.camera+" "+p.extra)?2:0)+(/8K/.test(p.video)?.7:0)+(/Leica|Hasselblad|ZEISS|Pro/i.test(p.extra+p.name)?.5:0)+(p.year>=2026?.3:0)),why:"сильная камера"},
+ battery:{label:"🔋 Автономность",score:p=>Math.max(0,Math.min(10,(batteryCapacity(p)-3500)/400)),why:p=>"батарея "+p.battery},
+ perf:{label:"🎮 Игры и скорость",score:p=>perfScore(p)*.85+(maxHz(p)>=144?1.5:maxHz(p)>=120?.8:0),why:p=>shortChip(p.chip)},
+ compact:{label:"🤏 Компактность",score:p=>{const s=screenSize(p);return isFoldable(p)?5:s<=6.1?10:s<=6.3?8.5:s<=6.5?5:s<=6.7?3:1.5},why:p=>"экран "+String(p.screen).split(" ")[0]},
+ charge:{label:"⚡ Быстрая зарядка",score:p=>Math.min(10,chargeW(p)/10)+(hasWireless(p)?1:0),why:p=>"зарядка "+chargeW(p)+" Вт"},
+ tough:{label:"🛡 Защита",score:p=>(/IP69/.test(p.ip)?9:/IP68/.test(p.ip)?8:/IP6[4-7]/.test(p.ip)?5:/IP5/.test(p.ip)?3:1)+(/MIL/.test(p.ip+p.extra)?1:0),why:p=>"защита "+p.ip}
+};
+const BUDGETS=[[15000,"до 15 000 ₽"],[25000,"до 25 000 ₽"],[40000,"до 40 000 ₽"],[60000,"до 60 000 ₽"],[90000,"до 90 000 ₽"],[130000,"до 130 000 ₽"],[Infinity,"Не важно"]];
+let pickState={budget:40000,os:"any",prio:["camera","battery"],official:false};
+function openPicker(){
+ setHash("pick");
+ const st=pickState;
+ openModal(`
+  <div class="eyebrow">Подбор телефона</div>
+  <h2 id="modalTitle">Подберём смартфон</h2>
+  <p>Ответь на три вопроса — покажем лучшие модели из каталога.</p>
+  <div class="pick-q">1. Бюджет</div>
+  <div class="filters">${BUDGETS.map(([v,l])=>`<button class="filter ${st.budget===v?"active":""}" data-pick-budget="${v}">${l}</button>`).join("")}</div>
+  <div class="pick-q">2. Система</div>
+  <div class="filters">${[["any","Любая"],["android","Android"],["apple","iOS (iPhone)"]].map(([v,l])=>`<button class="filter ${st.os===v?"active":""}" data-pick-os="${v}">${l}</button>`).join("")}</div>
+  <div class="pick-q">3. Что важнее всего? <small>(до трёх)</small></div>
+  <div class="filters">${Object.entries(PRIORITIES).map(([k,v])=>`<button class="filter ${st.prio.includes(k)?"active":""}" data-pick-prio="${k}">${v.label}</button>`).join("")}</div>
+  <label class="switch-row"><span>Только с официальной гарантией в РФ<small>Без параллельного импорта и китайских версий</small></span>
+   <input type="checkbox" id="pickOfficial" ${st.official?"checked":""}></label>
+  <div id="pickResults">${pickResultsHtml()}</div>
+ `);
+}
+function pickResults(){
+ const st=pickState;
+ const prio=st.prio.length?st.prio:["perf"];
+ return phones.filter(p=>p.price<=st.budget&&(st.os==="any"||p.category===st.os)&&(!st.official||regionInfo(p).ru==="official"))
+  .map(p=>{
+   const parts=prio.map((k,i)=>({k,v:PRIORITIES[k].score(p)*(i===0?1.3:1)}));
+   let total=parts.reduce((a,x)=>a+x.v,0)/prio.reduce((a,k,i)=>a+(i===0?1.3:1),0);
+   total+=(p.year-2024)*.25;                       // свежие модели чуть выше
+   if(st.budget!==Infinity)total+=Math.min(p.price/st.budget,1)*.6; // бюджет используется полностью
+   return {p,total,best:parts.sort((a,b)=>b.v-a.v)};
+  }).sort((a,b)=>b.total-a.total).slice(0,6);
+}
+function pickResultsHtml(){
+ const res=pickResults();
+ if(!res.length)return `<p class="pick-empty">В этом бюджете ничего не нашлось — попробуй увеличить бюджет или снять ограничения.</p>`;
+ const max=res[0].total;
+ return `<div class="pick-q">Лучше всего подходят</div><ol class="pick-list">${res.map(({p,total,best})=>{
+  const why=best.slice(0,2).map(x=>{const w=PRIORITIES[x.k].why;return typeof w==="function"?w(p):w}).join(" · ");
+  return `<li><button class="pick-item" data-pick-open="${p.id}">
+   ${imgTag(p,"pick-img")}
+   <span class="pick-info"><b>${p.name}</b><small>${why}</small>
+    <span class="pick-bar"><i style="width:${Math.round(total/max*100)}%"></i></span></span>
+   <span class="pick-price">${fmtPrice(p.price)}</span></button></li>`}).join("")}</ol>
+  ${res.length>1?`<button class="compare-action" id="pickCompare" data-a="${res[0].p.id}" data-b="${res[1].p.id}">Сравнить первые два →</button>`:""}
+  ${shareBox("pick","Ссылка на подбор")}`;
+}
+modalContent.addEventListener("click",e=>{
+ const t=e.target;
+ const copy=t.closest("[data-copy]");if(copy){copyLink(copy.dataset.copy,copy);return}
+ const reg=t.closest("[data-region]");if(reg){regionModal(Number(reg.dataset.rid),reg.dataset.region);return}
+ const back=t.closest("[data-back-details]");if(back){openDetails(Number(back.dataset.backDetails));return}
+ const b=t.closest("[data-pick-budget]"),o=t.closest("[data-pick-os]"),pr=t.closest("[data-pick-prio]");
+ if(b||o||pr){
+  if(b)pickState.budget=Number(b.dataset.pickBudget)||Infinity;
+  if(o)pickState.os=o.dataset.pickOs;
+  if(pr){const k=pr.dataset.pickPrio,l=pickState.prio;
+   if(l.includes(k))pickState.prio=l.filter(x=>x!==k);
+   else{if(l.length>=3){toast("Можно выбрать до трёх пунктов");return}l.push(k)}}
+  const group=(b||o||pr).parentElement;
+  group.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",
+   b?Number(x.dataset.pickBudget)===pickState.budget
+   :o?x.dataset.pickOs===pickState.os:pickState.prio.includes(x.dataset.pickPrio)));
+  $("pickResults").innerHTML=pickResultsHtml();
+  return;
+ }
+ const op=t.closest("[data-pick-open]");if(op){openDetails(Number(op.dataset.pickOpen));return}
+ if(t.id==="pickCompare"){selectedCompare=[Number(t.dataset.a),Number(t.dataset.b)];render();comparePhones()}
+});
+modalContent.addEventListener("change",e=>{
+ if(e.target.id!=="pickOfficial")return;
+ pickState.official=e.target.checked;
+ $("pickResults").innerHTML=pickResultsHtml();
+});
+grid.addEventListener("click",e=>{
+ const reg=e.target.closest("[data-region]");
+ if(reg){e.stopPropagation();regionModal(Number(reg.dataset.rid),reg.dataset.region)}
+},true);
+$("pickButton").addEventListener("click",openPicker);
+$("pickHero").addEventListener("click",openPicker);
+window.addEventListener("hashchange",openFromHash);
+
 initStats();
 render();
+openFromHash();
 
 
 /* ================= 4.0: темы, стекло, анимации ================= */
