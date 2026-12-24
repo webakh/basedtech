@@ -196,7 +196,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
 .compare-table th{color:#a9caff}
 .compare-table th img{display:block;height:110px;margin-bottom:8px;border-radius:10px;
  background:#eef2f8;padding:6px;mix-blend-mode:normal}
-.compare-table td:first-child{color:var(--muted)}
+.compare-table tbody th{color:var(--muted);font-weight:500}
 .compare-table td.win{color:var(--green);font-weight:700}
 .compare-wrap{overflow-x:auto}
 
@@ -251,8 +251,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
  .modal-head{grid-template-columns:1fr}.modal-photo{height:190px}
  .compare-table{font-size:10.5px;min-width:0;table-layout:fixed;width:100%}
  .compare-table th,.compare-table td{padding:8px 5px;overflow-wrap:break-word}
- .compare-table th{word-break:normal;overflow-wrap:normal}
- .compare-table th:first-child,.compare-table td:first-child{width:38%}
+ .compare-table th:first-child{width:38%}
  .compare-table th{font-size:10px;padding:8px 4px}
  .compare-table td{padding:8px 4px}
  .compare-table th img{height:64px;padding:4px}
@@ -445,6 +444,30 @@ body:has(.compare-bar.visible) .toast{bottom:calc(96px + env(safe-area-inset-bot
 @media(max-width:580px){body:has(.compare-bar.visible) .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}}
 .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+/* ===== 4.3: сравнение до четырёх, цены, «Где купить» ===== */
+.modal-box.wide{width:min(1000px,100%)}
+.compare-table tbody th{color:var(--muted)}
+.compare-table.n3{min-width:600px}.compare-table.n4{min-width:740px}
+.compare-table thead th{overflow-wrap:normal}
+.compare-remove{display:block;margin-top:6px;padding:6px 0;background:none;border:0;color:var(--muted);font:inherit;font-size:11px;font-weight:500;cursor:pointer}
+.compare-remove:hover{color:var(--text)}
+.cell-note{display:block;margin-top:3px;font-size:10px;font-weight:500;color:var(--muted)}
+.compare-buy .buy-link{display:block;padding:7px 0;border:0;background:none}
+.buy-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.buy-link{color:var(--accent-text);font-size:12px;font-weight:700;text-decoration:none;text-align:center;padding:12px 8px;border:1px solid var(--border);border-radius:10px;background:var(--panel);transition:border-color .2s}
+.compare-buy .buy-link{text-align:left}
+.buy-link:hover{border-color:var(--blue)}
+.compare-buy .buy-link:hover,.src-link:hover{text-decoration:underline}
+.src-link{color:var(--accent-text)}
+.price-note{margin:4px 0 0;font-size:11.5px!important;line-height:1.5!important}
+.price-note.warn{color:#f0b35a!important}
+@media(max-width:580px){
+ /* три-четыре модели не помещаются по ширине: таблица листается вбок, названия строк остаются на месте */
+ .compare-table.n3 th:first-child,.compare-table.n4 th:first-child{position:sticky;left:0;z-index:1;width:92px;background:var(--solid)}
+ .compare-table.n3{min-width:450px}.compare-table.n4{min-width:560px}
+ .buy-link{padding:13px 4px}
+}
+
 /* ===== 4.2: подбор, РФ/СНГ, ссылки, фильтры ===== */
 .hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .primary.secondary{background:var(--panel);color:var(--text);border:1px solid var(--border)}
@@ -518,7 +541,7 @@ body:has(.compare-bar.visible) .toast{bottom:calc(96px + env(safe-area-inset-bot
 <main>
 <section class="hero" id="home">
  <div class="container">
-  <button class="version-pill" id="versionPill"><b id="versionPillNum">4.2</b> Вышло обновление — смотреть, что нового →</button>
+  <button class="version-pill" id="versionPill"><b id="versionPillNum">4.3</b> Вышло обновление — смотреть, что нового →</button>
   <div class="eyebrow">Technology • Innovation • Future</div>
   <h1>Смартфоны.<br><span class="gradient">Без границ.</span></h1>
   <p>BasedTech — каталог смартфонов с фото, подробными характеристиками
@@ -603,7 +626,7 @@ body:has(.compare-bar.visible) .toast{bottom:calc(96px + env(safe-area-inset-bot
  </div>
 
  <div class="compare-bar" id="compareBar">
-  <span id="compareText">Выбрано: 0 из 2</span>
+  <span id="compareText">Выбрано: 0 из 4</span>
   <div class="compare-actions">
    <button class="compare-action ghost" id="compareClear">Очистить</button>
    <button class="compare-action" id="compareButton" disabled>Сравнить</button>
@@ -628,7 +651,7 @@ body:has(.compare-bar.visible) .toast{bottom:calc(96px + env(safe-area-inset-bot
 <footer>
  <div class="container footer-row">
   <div class="logo">Based<span>Tech</span></div>
-  <div>© 2026 BasedTech · версия <span id="footerVersion">4.2</span> · Учебный технологический проект.</div>
+  <div>© 2026 BasedTech · версия <span id="footerVersion">4.3</span> · Учебный технологический проект.</div>
  </div>
 </footer>
 
@@ -644,8 +667,8 @@ body:has(.compare-bar.visible) .toast{bottom:calc(96px + env(safe-area-inset-bot
  <div class="push-icon">🚀</div>
  <div class="push-body">
   <div class="push-app"><span>BasedTech</span><span>сейчас</span></div>
-  <div class="push-title" id="pushTitle">Вышло обновление 4.2</div>
-  <div class="push-text" id="pushText">Новые модели, точные характеристики, фильтры, ссылка на сравнение и теги поддержки в РФ и СНГ.</div>
+  <div class="push-title" id="pushTitle">Вышло обновление 4.3</div>
+  <div class="push-text" id="pushText">Проверенные цены, точный тег «официально в РФ», кнопки «Где купить» и сравнение до четырёх моделей.</div>
   <div class="push-actions">
    <button class="go" id="pushOpen">Что нового</button>
    <button class="later" id="pushLater">Позже</button>
@@ -656,6 +679,6 @@ body:has(.compare-bar.visible) .toast{bottom:calc(96px + env(safe-area-inset-bot
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=4.2.3" defer></script>
+<script src="app.js?v=4.3.0" defer></script>
 </body>
 </html>
